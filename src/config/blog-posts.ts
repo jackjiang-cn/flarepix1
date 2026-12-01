@@ -1022,10 +1022,11 @@ export const blogPosts: BlogPost[] = [
       "hybrid-production-behind-the-scenes",
       "ai-product-videos-cannot-be-fully-automated",
     ],
-    title: "Amazon Product Video Requirements: What Every Seller Needs to Know Before Hiring a Studio",
+    title: "Amazon Product Video Requirements for US Sellers",
     date: "2026-06-04",
+    dateUpdated: "2026-12-01",
     excerpt:
-      "Technical specs, creative best practices, and the questions most sellers forget to ask before committing to a product video studio. A practical guide to getting a video that actually converts.",
+      "Check Amazon US product video upload requirements, compare listing videos with Premium A+ and ads, and use a pre-shoot checklist to brief your studio.",
     heroImage: "/works/photo/products/products_1.jpg",
     heroAlt: "Amazon product video production",
     author: "FlarePix Studio",
@@ -1042,68 +1043,81 @@ export const blogPosts: BlogPost[] = [
     content: [
       {
         type: "paragraph",
-        text: "Most sellers know they need a product video. Fewer know what separates a video that converts from one that looks like every other listing in their category. The difference isn't budget — it's preparation. This guide covers the technical requirements, the creative questions most sellers forget to ask, and the mistakes we see most often when reviewing a new client's brief.",
+        text: "Start your brief with the Amazon.com listing and the one thing shoppers need to see in motion. Then decide where the video needs to run. The product gallery, Premium A+ Content, and Sponsored Brands video each have their own upload process.",
       },
       {
         type: "heading",
         level: 2,
-        text: "Amazon's technical requirements for 2026",
+        text: "Amazon.com product detail page video requirements",
         id: "technical",
       },
       {
-        type: "list",
-        items: [
-          "Format: MP4 (H.264 codec) — most studios deliver this by default",
-          "Resolution: minimum 480p, recommended 1080p or 4K",
-          "Aspect ratio: 16:9 (Amazon's player is optimized for this), though 1:1 and 9:16 are accepted",
-          "Maximum file size: 5GB (far above what any listing video will be)",
-          "Length: 30 seconds minimum, 10 minutes maximum — most brand films are 60-90 seconds",
-          "Color space: sRGB (Amazon's player converts other color spaces, but results vary)",
-          "Audio: AAC, 44100 Hz sample rate — some sellers forget this if they have a voiceover",
-          "File naming: no special characters, underscores or hyphens only",
-        ],
-      },
-      {
         type: "paragraph",
-        text: "The most common technical mistake we see: studios that deliver ProRes or MOV files, or that export at a non-standard frame rate (23.976fps instead of 29.97fps). Amazon accepts these in some regions but rejects them in others — usually right before a product launch, when there's no time to fix it.",
-      },
-      {
-        type: "heading",
-        level: 2,
-        text: "The creative questions most sellers forget to ask",
-        id: "questions",
-      },
-      {
-        type: "paragraph",
-        text: "Before you brief any studio — FlarePix included — answer these five questions: What is the single most important thing this video needs to communicate? (If you can't answer this in one sentence, the brief isn't ready.) Which platforms will this run on, and do they need different aspect ratios? (Amazon, Meta, and TikTok all have different player specs.) Who is the target viewer — a parent looking for a kitchen tool, a fitness enthusiast, a gift buyer? (Different audiences respond to different visual language.) What does your product do that the current listing photos can't show as effectively? (Motion communicates function better than any static image for most products.) What is the production timeline — and does it fit your launch date?",
-      },
-      {
-        type: "paragraph",
-        text: "Studios that ask these questions before quoting are studios that understand how to produce something that converts. Studios that quote without asking are studios that are selling a service, not solving a business problem.",
-      },
-      {
-        type: "heading",
-        level: 2,
-        text: "The production types and when each fits",
-        id: "types",
-      },
-      {
-        type: "paragraph",
-        text: "Not all product videos are the same. Understanding the production type you need before you start getting quotes prevents scope creep, budget surprises, and videos that don't fit your listing.",
+        text: "For a shoppable video on a US product detail page, Amazon's public guidance calls for a Professional selling account, at least three months of selling history, and a live listing. Sellers with and without Brand Registry can be eligible. In Seller Central, open Catalog → Upload and Manage Videos and confirm the target ASIN and upload options for your account.",
       },
       {
         type: "list",
         items: [
-          "Studio product video: product on white or simple background, shot in a studio, 30-60 seconds. Best for: products where the physical form is the primary purchase driver, utility products, kitchen tools, electronics. Cost range: $150-500.",
-          "Lifestyle product video: product in a real setting, often with talent or staging. Best for: apparel, beauty, home goods where context matters as much as the product. Cost range: $500-2,000.",
-          "AI-generated product video: product placed into AI-generated scenes or given AI-assisted motion. Best for: high-volume catalogs, products where lifestyle shooting is impractical, rapid creative iteration. Cost range: $100-300 per video.",
-          "Brand film / hero video: cinematic production with creative direction, script, and full post-production. Best for: flagship products, brand launches, premium positioning. Cost range: $2,000-10,000+.",
+          "File format and size. Amazon accepts MP4 or MOV up to 5 GB, with resolution up to 1080p.",
+          "Duration. Amazon's public specs list 1–12 minutes, and the same guide shows shorter published examples. Confirm the duration accepted by your Seller Central uploader before you approve the final edit.",
+          "Gallery placement. Amazon's public guidance says the main media block requires fewer than six product images. Check where your video appears on the live listing after approval.",
         ],
       },
       {
         type: "link",
-        href: "/work/arboleaf-body-composition-scale",
-        label: "Watch the Arboleaf Amazon listing video",
+        href: "https://sell.amazon.com/blog/amazon-product-video",
+        label: "Amazon's guidance on shoppable video uploads",
+      },
+      {
+        type: "heading",
+        level: 2,
+        text: "Premium A+ Content and Sponsored Brands video",
+        id: "placements",
+      },
+      {
+        type: "paragraph",
+        text: "Premium A+ Content places video in a module farther down the product page. Check that Premium is available in A+ Content Manager and use the file requirements shown for your selected module.",
+      },
+      {
+        type: "link",
+        href: "https://sell.amazon.com/tools/a-content",
+        label: "Amazon's A+ Content features and eligibility",
+      },
+      {
+        type: "paragraph",
+        text: "Sponsored Brands video is a paid placement with its own ad review. Its published specs call for a horizontal 16:9 MP4 or MOV, 6–45 seconds long and no larger than 500 MB. Plan that edit as a separate deliverable if advertising is part of the brief.",
+      },
+      {
+        type: "link",
+        href: "https://advertising.amazon.com/resources/ad-specs/sponsored-brands-video",
+        label: "Official Sponsored Brands video specs",
+      },
+      {
+        type: "heading",
+        level: 2,
+        text: "Pre-shoot checklist for your studio",
+        id: "questions",
+      },
+      {
+        type: "list",
+        ordered: true,
+        items: [
+          "Share the Amazon marketplace, listing URL or ASIN, product variants, video placement, and launch date.",
+          "Pick one buyer question. Show the action that answers it, such as how the handle attaches or what the app displays.",
+          "Send an approved production sample with the accessories shown in the listing. Provide the instructions, label artwork, and approved claims for any on-screen text.",
+          "Agree on the files before filming. Specify the listing edit, any separate ad cut, the thumbnail, language versions, and captions if needed.",
+          "Work backward from launch. Assign one person to approve product details and reserve time for Amazon review and any upload corrections.",
+        ],
+      },
+      {
+        type: "heading",
+        level: 2,
+        text: "Choose a production approach that shows the feature",
+        id: "types",
+      },
+      {
+        type: "paragraph",
+        text: "A studio close-up works well for controls, connections, and what's in the box. A lifestyle setup gives the viewer a sense of scale and shows the order of steps. Cutaway graphics can show an internal process, as in the Momcozy D8 demonstration, which follows bottle loading with a view of the wash cycle.",
       },
       {
         type: "link",
@@ -1112,19 +1126,31 @@ export const blogPosts: BlogPost[] = [
       },
       {
         type: "heading",
+        level: 3,
+        text: "Arboleaf scale video example",
+        id: "arboleaf-example",
+      },
+      {
+        type: "paragraph",
+        text: "The Arboleaf film answers a specific question a shopper might have before buying a body composition scale with a handle. How do you use it and where do the results go? Floor-level shots show foot placement, close-ups show the grip, and the edit follows the result from the scale display to the app. Use the sequence as a model for your brief and confirm the upload settings for your own listing.",
+      },
+      {
+        type: "link",
+        href: "/work/arboleaf-body-composition-scale",
+        label: "Watch the Arboleaf Amazon listing video",
+      },
+      {
+        type: "heading",
         level: 2,
-        text: "Mistakes that kill the video before it launches",
+        text: "What to check before you upload",
         id: "mistakes",
       },
       {
         type: "list",
         items: [
-          "No brief or vague brief: 'make it look professional' doesn't give the studio enough to work with",
-          "Wrong aspect ratio for the platform: delivering 9:16 for an Amazon listing, or 16:9 for a TikTok ad",
-          "Audio issues: voiceover recorded without a noise floor, music that exceeds Amazon's loudness limits",
-          "Color profile mismatch: CMYK export instead of sRGB, or branded assets delivered in the wrong color space",
-          "Not specifying delivery formats: the studio delivers one master file instead of platform-specific exports",
-          "Timeline mismatch: quoting a 2-week turnaround for a project that needs 4 weeks",
+          "Play the export on a phone with the sound off. Make sure the action, labels, and on-screen text are easy to follow.",
+          "Check the file against the selected uploader. Confirm the title, thumbnail, language, and the ASIN or variants it should appear on.",
+          "Check the current status in Upload and Manage Videos. If Amazon rejects the video, review the reason there. If the video is published but absent from the main gallery, verify the ASIN assignment and listing image count.",
         ],
       },
       {
@@ -1135,11 +1161,16 @@ export const blogPosts: BlogPost[] = [
       },
       {
         type: "paragraph",
-        text: "Ask for examples in your specific product category. A studio that makes excellent electronics product videos may not have the lifestyle video expertise your apparel brand needs. Ask what delivery formats they include — you want Amazon MP4, Meta-ready H.264, and if applicable TikTok-ready files in a single project. Ask about their revision policy. Most studios include 1-2 rounds; if you need more, clarify the cost before the project starts. Ask who reviews the final output — and whether that review includes Amazon compliance. A studio that doesn't understand Amazon's spec can produce a beautiful video that gets rejected from your listing.",
+        text: "Ask to see a finished video that demonstrates a similar product function. Confirm which edits are included, how revisions are handled, and who checks the final files against your upload requirements. If your supplier is in China, ask whether they can send the sample directly to the studio.",
       },
       {
         type: "paragraph",
-        text: "If you'd like a pre-brief consultation on your product video project — no commitment — send us your product details and launch timeline to hello@flarepix.com. We'll tell you directly whether our production capability fits your brief, or recommend a better fit if it doesn't.",
+        text: "When you get in touch with FlarePix, share your product link, intended placement, and launch date. We can use those details to discuss the shot list, sample delivery to Qingdao, and the edits to include in your quote.",
+      },
+      {
+        type: "link",
+        href: "/services/product-video-production",
+        label: "See how FlarePix produces Amazon listing videos",
       },
     ],
   },
@@ -1233,11 +1264,12 @@ export const blogPosts: BlogPost[] = [
       },
       {
         type: "paragraph",
-        text: "Brand-registered sellers can upload a product video in the main image slot. Amazon's video specs in 2026: minimum 480p, recommended 1080p, H.264 codec, MP4 format, maximum file size 5GB, length 30 seconds to 10 minutes. The video should auto-play muted in search results and should communicate the product's main benefit within the first 3 seconds.",
+        text: "A product video can show an action the image gallery cannot, such as how a latch closes or what appears on a screen. Amazon.com has different upload paths for product detail page videos, Premium A+ Content, and ads.",
       },
       {
-        type: "paragraph",
-        text: "Listings with video consistently outperform listings without — 30-80% higher conversion depending on category. The video doesn't need to be cinematic; a clean, well-lit 30-second product demo shot on a static camera is enough to capture the lift. For higher budgets, lifestyle video with motion graphics tends to perform even better.",
+        type: "link",
+        href: "/blog/amazon-product-video-requirements-guide",
+        label: "See Amazon US video requirements and the pre-shoot checklist",
       },
       {
         type: "heading",
