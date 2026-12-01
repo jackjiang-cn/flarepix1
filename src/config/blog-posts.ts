@@ -988,6 +988,7 @@ export const blogPosts: BlogPost[] = [
       "FlarePix is a product visual studio working with ecommerce and Amazon brands. Our team handles studio shoots, product video, AI lifestyle imagery, and AI video from one workflow, with delivery for Amazon, Shopify, and direct-to-consumer channels.",
     readTime: "5 min read",
     relatedServices: [
+      { label: "Product Video Production", href: "/services/product-video-production" },
       { label: "AI Video", href: "/services/ai-video" },
       { label: "Brand Film", href: "/services/brand-film" },
       { label: "Pricing", href: "/pricing" },
