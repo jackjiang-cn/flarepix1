@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
-const showreel = "/media/home-showreel-v6.mp4";
+const showreel = "/media/home-showreel-b-v1.mp4";
 const poster = "/media/home-showreel-v6.webp";
 
 export default function HeroShowreel() {
@@ -72,7 +72,7 @@ export default function HeroShowreel() {
       </div>
       <figcaption className="flex items-start justify-between gap-3 border-b border-foreground/15 pb-3 pt-3 text-sm">
         <span className="font-semibold text-foreground">FlarePix showreel</span>
-        <span role="status" className="text-right text-muted">{failed ? "Playback unavailable. Try again." : "11 sec"}</span>
+        <span role="status" className="text-right text-muted">{failed ? "Playback unavailable. Try again." : "29 sec"}</span>
       </figcaption>
     </figure>
   );
