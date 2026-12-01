@@ -1,5 +1,6 @@
 import { industryVideos } from "./cdn";
 import { portfolioVideoSource, portfolioVideoSources } from "./portfolio-videos";
+import { arboleafCaseStudy } from "./work-case-studies";
 
 export type CategoryType = "video" | "photo";
 
@@ -97,6 +98,7 @@ export const videoProductionSources: Record<string, string[]> = {
   ],
   "health-mobility": [
     ...portfolioVideoSources("health-mobility"),
+    arboleafCaseStudy.video.src,
     "/works/video/Electronics/product-video-09.m4v",
     "/works/video/Electronics/product-video-10.m4v",
     "/works/video/Electronics/product-video-06.mp4",

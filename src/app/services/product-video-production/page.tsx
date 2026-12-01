@@ -6,6 +6,7 @@ import CtaButton from "@/components/cta-button";
 import ServiceFaq from "@/components/service-faq";
 import ServiceVideoPreview from "@/components/service-video-preview";
 import { homepageVideos } from "@/config/homepage-videos";
+import { arboleafCaseStudy, momcozyCaseStudy, workCasePath } from "@/config/work-case-studies";
 
 const url = "https://www.flarepix.com/services/product-video-production";
 const title = "Product Video Production for Amazon & Ecommerce | FlarePix";
@@ -87,12 +88,6 @@ const faqs = [
   },
 ];
 
-const arboleaf = {
-  title: "Arboleaf Body Composition Scale",
-  src: "/works/video/Electronics/product-video-09.m4v",
-  poster: "/works/posters/product-video-09.jpg",
-};
-
 export default function ProductVideoProductionPage() {
   return (
     <>
@@ -123,6 +118,9 @@ export default function ProductVideoProductionPage() {
             <figcaption className="mt-3 text-sm leading-relaxed text-[var(--muted)]">
               <strong className="font-semibold text-[var(--foreground)]">Momcozy D8 Baby Bottle Washer</strong>
               <span className="mt-1 block">Loading close-ups and graphics show how the washer fits into a kitchen routine and what happens during the wash cycle.</span>
+              <Link href={workCasePath(momcozyCaseStudy.slug)} className="mt-2 inline-flex min-h-9 items-center font-semibold text-[var(--foreground)] underline underline-offset-4 hover:text-[#896333]">
+                View the Momcozy D8 case study
+              </Link>
             </figcaption>
           </figure>
         </section>
@@ -151,13 +149,13 @@ export default function ProductVideoProductionPage() {
           </div>
           <div className="mt-6 grid gap-8 sm:grid-cols-2">
             <article className="min-w-0">
-              <ServiceVideoPreview {...arboleaf} lazyPoster />
-              <h3 className="mt-4 text-lg font-semibold">{arboleaf.title}</h3>
+              <ServiceVideoPreview title={arboleafCaseStudy.title} src={arboleafCaseStudy.video.src} poster={arboleafCaseStudy.video.poster} lazyPoster />
+              <h3 className="mt-4 text-lg font-semibold">{arboleafCaseStudy.title}</h3>
               <p className="mt-2 text-base leading-relaxed text-[var(--muted)]">
                 Floor-level shots show the electrodes, display, and handle on a living-room set.
               </p>
-              <Link href="/blog/arboleaf-product-video-case-study" className="mt-3 inline-flex min-h-9 items-center text-sm font-semibold underline underline-offset-4 hover:text-[#896333]">
-                Read the Arboleaf case study
+              <Link href={workCasePath(arboleafCaseStudy.slug)} className="mt-3 inline-flex min-h-9 items-center text-sm font-semibold underline underline-offset-4 hover:text-[#896333]">
+                View the Arboleaf case study
               </Link>
             </article>
             <article className="min-w-0">
