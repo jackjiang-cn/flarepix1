@@ -167,6 +167,9 @@ export default function HowWeWorkPage() {
                 <div className="mt-7 border-t border-[#1b3b2f]/15 pt-5">
                   <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#896333]">Confirm together</p>
                   <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">What to send · Where to send it · How receipt and return are handled</p>
+                  <Link href="/services/product-video-production#sample-shipping" className="mt-3 inline-flex min-h-9 items-center text-sm font-semibold underline underline-offset-4 hover:text-[#896333]">
+                    How to send a sample for product video production
+                  </Link>
                 </div>
               </article>
               <article className="bg-[var(--background)] p-7 sm:p-9">

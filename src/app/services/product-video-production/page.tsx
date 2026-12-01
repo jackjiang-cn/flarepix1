@@ -11,7 +11,7 @@ import { arboleafCaseStudy, momcozyCaseStudy, workCasePath } from "@/config/work
 const url = "https://www.flarepix.com/services/product-video-production";
 const title = "Product Video Production for Amazon & Ecommerce | FlarePix";
 const description =
-  "Product video production in Qingdao for Amazon listings and ecommerce. We film real samples, show products in use, and edit for the channels in your brief.";
+  "Product video production for Amazon and ecommerce. See how to send a sample to our Qingdao studio, what files we deliver, and what affects your quote.";
 
 export const metadata: Metadata = {
   title,
@@ -46,7 +46,7 @@ const structuredData = [
 const videoTypes = [
   {
     title: "Amazon listing videos",
-    description: "Show the item, what comes with it, and the steps a shopper needs to see before buying. We agree on the listing placement and delivery format in the brief.",
+    description: "Show what comes in the box and how to use it. We plan the shoot around the questions shoppers are likely to have on your listing.",
   },
   {
     title: "Product demonstrations",
@@ -54,37 +54,70 @@ const videoTypes = [
   },
   {
     title: "Ecommerce and social edits",
-    description: "Plan a main edit for your product page and agree on shorter cuts or alternate aspect ratios for the other places it will run.",
+    description: "Give your Shopify or other product page a clear demo. A shorter cut for ads or social can focus on a single feature.",
   },
 ];
 
-const productionSteps = [
+const shippingSteps = [
   {
-    title: "Set the brief and shot list",
-    description: "Share the SKU, what a shopper should learn, the target launch date, and the channels you need. We agree on what to film and what to deliver.",
+    title: "Confirm what to send",
+    description: "We agree on the model, color, quantity, packaging, and any accessories needed on camera. We send the Qingdao receiving details before dispatch.",
   },
   {
-    title: "Send the sample to Qingdao",
-    description: "If your supplier is in China, they can ship an approved sample directly to our studio. We confirm which product version, packaging, and accessories we need before the shoot.",
+    title: "Ship and share the tracking number",
+    description: "Your supplier can ship an approved sample directly from China. If it is shipping from overseas, confirm the shipping and receiving arrangements with us first.",
   },
   {
-    title: "Review the edit and receive your files",
-    description: "Review the cut for product accuracy and pacing. We deliver the agreed master and channel versions after approval.",
+    title: "Check the sample before filming",
+    description: "On arrival, we check the sample and accessories against the brief. Tell us before shipping if the sample needs to be returned, so we can agree on the arrangements.",
+  },
+];
+
+const briefItems = [
+  "Send the listing link, ASIN, or product sheet and tell us exactly which SKU, color, and accessories to show.",
+  "Tell us what shoppers need to see. A setup step, a moving part, or an app screen can help us plan the shot list.",
+  "Share the brand assets and any approved on-screen wording or product claims. Flag anything that has to read clearly on camera.",
+  "Tell us where each version will run, your launch date, and who will approve the edit.",
+];
+
+const deliverables = [
+  {
+    title: "Main product edit",
+    description: "After you approve the cut, we deliver the finished file for your Amazon listing or ecommerce product page. For a horizontal placement, we can plan a 16:9 MP4 and confirm the specs with you.",
+  },
+  {
+    title: "Separate cuts for other placements",
+    description: "Ask for a shorter ad edit, a 9:16 version for Reels or TikTok, or another ratio for your storefront. We agree on the length and format of each file before filming.",
+  },
+  {
+    title: "Captions and other extras",
+    description: "If you need a thumbnail, captions, voice-over, or a version in another language, tell us where it will run so we can include it in the quote.",
+  },
+];
+
+const quoteFactors = [
+  {
+    title: "Products and demonstrations",
+    description: "A single SKU on a tabletop takes a different setup from several variants, an assembly sequence, or an appliance that needs to run on camera.",
+  },
+  {
+    title: "Shoot setup",
+    description: "The quote accounts for the number of setups or shoot days, plus any talent, location, set, or props the shots need.",
+  },
+  {
+    title: "Edits, reviews, and timing",
+    description: "The number of cuts, formats, languages, and review rounds affects editing time. We also check when the sample will arrive and whether the launch date calls for a tighter schedule.",
   },
 ];
 
 const faqs = [
   {
-    q: "Can my supplier send the sample directly to you?",
-    a: "Yes. If the sample is in China, your supplier can send it to our Qingdao studio. We confirm the model, color, accessories, packaging, and shipping details with you first.",
+    q: "Can we start before my Amazon listing is live?",
+    a: "Yes. Send the product sheet, photos, or a draft listing so we can plan the shots. For filming, we need an approved sample of the version customers will receive.",
   },
   {
     q: "Can you produce video and product photography from the same sample?",
     a: "Yes. Tell us which photos and videos you need when you share the brief. We can plan product angles, props, and styling across both deliverables.",
-  },
-  {
-    q: "What affects the quote and production schedule?",
-    a: "We scope the shoot around the product, sample arrival, set or talent needs, review rounds, and the number of edits. Your proposal sets out what is included and when you can review it.",
   },
 ];
 
@@ -104,12 +137,15 @@ export default function ProductVideoProductionPage() {
               Product Video Production for Amazon &amp; Ecommerce
             </h1>
             <p className="mt-5 max-w-lg text-base leading-relaxed text-[var(--muted)] sm:text-lg">
-              Show shoppers what your product does and how it fits into their day. Our Qingdao studio films real samples for Amazon listings, ecommerce product pages, and social edits.
+              If your supplier is in China, they can send an approved sample to our Qingdao studio. We film how your product works and edit it for your Amazon listing, ecommerce product page, or ads.
             </p>
             <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
               <CtaButton href="/contact">Discuss a Product Video</CtaButton>
               <Link href="#product-video-examples" className="text-sm font-semibold underline underline-offset-4 hover:text-[#896333]">
-                Watch more examples
+                Watch examples
+              </Link>
+              <Link href="#sample-shipping" className="text-sm font-semibold underline underline-offset-4 hover:text-[#896333]">
+                How to send a sample
               </Link>
             </div>
           </div>
@@ -168,16 +204,54 @@ export default function ProductVideoProductionPage() {
           </div>
         </section>
 
-        <section className="mt-16 border-t border-[#1b3b2f]/15 pt-10 sm:pt-12" aria-labelledby="production-process-title">
-          <h2 id="production-process-title" className="text-2xl font-semibold tracking-[-0.035em] sm:text-3xl">From sample to final edit</h2>
-          <ol className="mt-6 grid gap-6 sm:grid-cols-3 sm:gap-9">
-            {productionSteps.map((step) => (
-              <li key={step.title}>
-                <h3 className="text-lg font-semibold">{step.title}</h3>
-                <p className="mt-2 text-base leading-relaxed text-[var(--muted)]">{step.description}</p>
-              </li>
+        <div className="mt-16 grid gap-10 border-t border-[#1b3b2f]/15 pt-10 md:grid-cols-2 md:gap-12 lg:gap-16">
+          <section id="sample-shipping" className="scroll-mt-24" aria-labelledby="sample-shipping-title">
+            <h2 id="sample-shipping-title" className="text-2xl font-semibold tracking-[-0.035em] sm:text-3xl">Send your sample to Qingdao</h2>
+            <ol className="mt-5 list-decimal space-y-4 pl-5 marker:font-semibold marker:text-[#896333]">
+              {shippingSteps.map((step) => (
+                <li key={step.title} className="pl-1">
+                  <h3 className="font-semibold">{step.title}</h3>
+                  <p className="mt-1 text-base leading-relaxed text-[var(--muted)]">{step.description}</p>
+                </li>
+              ))}
+            </ol>
+          </section>
+          <section id="project-brief" className="scroll-mt-24" aria-labelledby="project-brief-title">
+            <h2 id="project-brief-title" className="text-2xl font-semibold tracking-[-0.035em] sm:text-3xl">What to send with your brief</h2>
+            <ul className="mt-5 list-disc space-y-4 pl-5 text-base leading-relaxed text-[var(--muted)] marker:text-[#896333]">
+              {briefItems.map((item) => <li key={item} className="pl-1">{item}</li>)}
+            </ul>
+          </section>
+        </div>
+
+        <section id="deliverables" className="mt-14 scroll-mt-24 border-t border-[#1b3b2f]/15 pt-10 sm:mt-16" aria-labelledby="deliverables-title">
+          <h2 id="deliverables-title" className="text-2xl font-semibold tracking-[-0.035em] sm:text-3xl">Video files you receive</h2>
+          <div className="mt-6 grid gap-6 md:grid-cols-3 md:gap-9">
+            {deliverables.map((item) => (
+              <div key={item.title}>
+                <h3 className="text-lg font-semibold">{item.title}</h3>
+                <p className="mt-2 text-base leading-relaxed text-[var(--muted)]">{item.description}</p>
+              </div>
             ))}
-          </ol>
+          </div>
+        </section>
+
+        <section id="quote" className="mt-14 scroll-mt-24 border-t border-[#1b3b2f]/15 pt-10 sm:mt-16" aria-labelledby="quote-title">
+          <h2 id="quote-title" className="text-2xl font-semibold tracking-[-0.035em] sm:text-3xl">What affects the quote</h2>
+          <div className="mt-6 grid gap-6 md:grid-cols-3 md:gap-9">
+            {quoteFactors.map((factor) => (
+              <div key={factor.title}>
+                <h3 className="text-lg font-semibold">{factor.title}</h3>
+                <p className="mt-2 text-base leading-relaxed text-[var(--muted)]">{factor.description}</p>
+              </div>
+            ))}
+          </div>
+          <p className="mt-6 max-w-3xl text-base leading-relaxed text-[var(--muted)]">
+            Your proposal sets out the shoot scope, files, review rounds, and schedule before we start.
+          </p>
+          <Link href="/pricing#filmed-production" className="mt-2 inline-flex min-h-9 items-center text-sm font-semibold underline underline-offset-4 hover:text-[#896333]">
+            See product video starting prices
+          </Link>
         </section>
 
         <ServiceFaq faqs={faqs} />
