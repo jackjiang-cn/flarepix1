@@ -98,11 +98,15 @@ function requiredString(post, property, context) {
   return value?.trim() ?? "";
 }
 
-function validateInternalLink(link, context) {
+function validateLink(link, context, allowExternal = false) {
   const href = requiredString(link, "href", context);
   requiredString(link, "label", context);
+  if (allowExternal && href.startsWith("https://") && URL.canParse(href) && !href.includes("\\")) {
+    const url = new URL(href);
+    if (!url.username && !url.password) return;
+  }
   if (href && (!href.startsWith("/") || href.startsWith("//") || href.includes("\\") || href.includes(".."))) {
-    fail(context, "has an unsafe internal href");
+    fail(context, allowExternal ? "must use an internal path or an HTTPS URL" : "has an unsafe internal href");
   }
 }
 
@@ -209,7 +213,7 @@ if (!blogPosts) {
       fail(context, "relatedServices must contain at least one link");
     } else {
       relatedServices.forEach((service, serviceIndex) => {
-        validateInternalLink(unwrap(service), `${context} relatedServices[${serviceIndex}]`);
+        validateLink(unwrap(service), `${context} relatedServices[${serviceIndex}]`);
       });
     }
 
@@ -252,7 +256,7 @@ if (!blogPosts) {
         requiredString(object, "title", blockContext);
         validateMediaPath(src, `${blockContext} src`, [".m4v", ".mov", ".mp4", ".webm"]);
       }
-      if (type === "link") validateInternalLink(object, blockContext);
+      if (type === "link") validateLink(object, blockContext, true);
     });
   }
 }
