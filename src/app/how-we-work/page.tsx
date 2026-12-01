@@ -3,6 +3,7 @@ import Link from "next/link";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
 import ServiceVideoPreview from "@/components/service-video-preview";
+import { companionRobotCase } from "@/config/companion-robot-case";
 
 export const metadata: Metadata = {
   title: "How We Work | FlarePix",
@@ -44,6 +45,7 @@ const steps = [
     number: "04",
     title: "Produce and review",
     description: "We create the planned content and share material for feedback at the review stage agreed for the project.",
+    example: `${companionRobotCase.href}#behind-the-scenes`,
   },
   {
     number: "05",
@@ -139,7 +141,14 @@ export default function HowWeWorkPage() {
                 <li key={step.number} className="grid gap-3 border-b border-[#1b3b2f]/20 py-7 sm:grid-cols-[3rem_minmax(12rem,0.65fr)_minmax(0,1fr)] sm:gap-8 sm:py-9">
                   <span className="pt-1 text-xs font-semibold tracking-[0.16em] text-[#896333]">{step.number}</span>
                   <h3 className="text-xl font-semibold tracking-[-0.025em] sm:text-2xl">{step.title}</h3>
-                  <p className="max-w-2xl text-sm leading-relaxed text-[var(--muted)] sm:text-base">{step.description}</p>
+                  <div>
+                    <p className="max-w-2xl text-sm leading-relaxed text-[var(--muted)] sm:text-base">{step.description}</p>
+                    {"example" in step && (
+                      <Link href={step.example} className="mt-2 inline-flex min-h-10 items-center text-sm font-semibold underline underline-offset-4 hover:text-[#896333] focus-visible:outline-2 focus-visible:outline-offset-4">
+                        See a brand film on set
+                      </Link>
+                    )}
+                  </div>
                 </li>
               ))}
             </ol>

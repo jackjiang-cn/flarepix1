@@ -3,6 +3,7 @@ import Link from "next/link";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
 import CtaButton from "@/components/cta-button";
+import CompanionCaseCard from "@/components/companion-case-card";
 import GalleryLightbox from "@/components/gallery-lightbox";
 import ServiceFaq from "@/components/service-faq";
 import ServiceVideoPreview from "@/components/service-video-preview";
@@ -142,7 +143,8 @@ export default function BrandFilmPage() {
               Browse brand films in Work
             </Link>
           </div>
-          <p className="mt-3 max-w-2xl text-base leading-relaxed text-[var(--muted)]">
+          <CompanionCaseCard className="mt-5" />
+          <p className="mt-6 max-w-2xl text-base leading-relaxed text-[var(--muted)]">
             The Quick N Body fitness commercial uses wide gym shots and tight equipment details to show the machine during a workout.
           </p>
           <GalleryLightbox

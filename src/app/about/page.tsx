@@ -5,6 +5,7 @@ import Header from "@/components/header";
 import Footer from "@/components/footer";
 import ServiceVideoPreview from "@/components/service-video-preview";
 import { brandFilm02Web, cdnUrl } from "@/config/cdn";
+import { companionRobotCase } from "@/config/companion-robot-case";
 import { arboleafCaseStudy, workCasePath } from "@/config/work-case-studies";
 
 const description =
@@ -143,6 +144,10 @@ export default function AboutPage() {
                 Commercials, campaign films, demonstrations, and photography built around the product and the story the brand wants to tell.
               </p>
               <p className="mt-8 border-t border-[#1b3b2f]/15 pt-5 text-xs font-semibold uppercase tracking-[0.14em] text-[#896333]">Video production · Photography</p>
+              <Link href={`${companionRobotCase.href}#behind-the-scenes`} className="group mt-5 grid grid-cols-[6.5rem_minmax(0,1fr)] items-center gap-4 rounded-md focus-visible:outline-2 focus-visible:outline-offset-4">
+                <Image src={companionRobotCase.scenes.patio.onSet.src} alt="" width={1280} height={720} sizes="104px" className="aspect-video w-full rounded-sm object-cover" />
+                <span className="text-sm font-semibold underline-offset-4 group-hover:underline">Go behind the scenes of a brand film</span>
+              </Link>
             </article>
             <article className="bg-[var(--surface)] p-7 sm:p-10">
               <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#896333]">02 / AI video production</p>

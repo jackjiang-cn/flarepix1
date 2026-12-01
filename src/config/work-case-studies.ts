@@ -1,4 +1,5 @@
 import { cdnUrl } from "./cdn";
+import { companionRobotCase } from "./companion-robot-case";
 import { homepageVideos } from "./homepage-videos";
 
 export const workSiteUrl = "https://www.flarepix.com";
@@ -77,7 +78,15 @@ export const arboleafCaseStudy: WorkCaseStudy = {
   },
 };
 
-export const workCaseStudies = [momcozyCaseStudy, arboleafCaseStudy];
+const companionRobotCaseStudy: WorkCaseStudy = {
+  slug: companionRobotCase.slug,
+  title: companionRobotCase.title,
+  summary: companionRobotCase.summary,
+  video: companionRobotCase.finishedFilm,
+  approach: Object.values(companionRobotCase.scenes).map(({ title, description }) => ({ title, description })),
+};
+
+export const workCaseStudies = [companionRobotCaseStudy, momcozyCaseStudy, arboleafCaseStudy];
 
 export function workCasePath(slug: string) {
   return `/work/${slug}`;

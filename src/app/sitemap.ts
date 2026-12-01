@@ -71,7 +71,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       videos: [{
         title,
         description: summary,
-        thumbnail_loc: video.poster,
+        thumbnail_loc: new URL(video.poster, workSiteUrl).href,
         content_loc: video.src,
         duration: video.durationSeconds,
         publication_date: video.publishedAt,

@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import CompanionRobotCase from "@/components/companion-robot-case";
 import CtaButton from "@/components/cta-button";
 import Footer from "@/components/footer";
 import Header from "@/components/header";
+import { companionRobotCase } from "@/config/companion-robot-case";
 import { workCasePath, workCaseStudies, workSiteUrl } from "@/config/work-case-studies";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -25,7 +27,8 @@ async function getCaseStudy(params: Props["params"]) {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const project = await getCaseStudy(params);
   const url = `${workSiteUrl}${workCasePath(project.slug)}`;
-  const title = `${project.title} Video | FlarePix`;
+  const title = project.slug === companionRobotCase.slug ? `${project.title} | FlarePix` : `${project.title} Video | FlarePix`;
+  const poster = new URL(project.video.poster, workSiteUrl).href;
 
   return {
     title,
@@ -36,14 +39,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description: project.summary,
       url,
       type: "website",
-      images: [{ url: project.video.poster, alt: project.title }],
-      videos: [{ url: project.video.src, width: project.video.width, height: project.video.height, type: "video/mp4" }],
+      images: [{ url: poster, alt: project.title }],
+      videos: [{ url: new URL(project.video.src, workSiteUrl).href, width: project.video.width, height: project.video.height, type: "video/mp4" }],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description: project.summary,
-      images: [project.video.poster],
+      images: [poster],
     },
   };
 }
@@ -58,7 +61,7 @@ export default async function WorkCaseStudyPage({ params }: Props) {
       "@type": "VideoObject",
       name: project.title,
       description: project.summary,
-      thumbnailUrl: [video.poster],
+      thumbnailUrl: [new URL(video.poster, workSiteUrl).href],
       uploadDate: video.publishedAt,
       duration: `PT${video.durationSeconds}S`,
       contentUrl: video.src,
@@ -76,12 +79,24 @@ export default async function WorkCaseStudyPage({ params }: Props) {
       ],
     },
   ];
+  const schemaMarkup = <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />;
+
+  if (project.slug === companionRobotCase.slug) {
+    return (
+      <>
+        <Header />
+        {schemaMarkup}
+        <CompanionRobotCase />
+        <Footer />
+      </>
+    );
+  }
 
   return (
     <>
       <Header />
       <main className="mx-auto max-w-7xl px-6 pb-20 pt-10 sm:pb-24 sm:pt-14">
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
+        {schemaMarkup}
         <Link href="/work#video-case-studies" className="text-sm text-[var(--muted)] underline-offset-4 hover:underline">
           <span aria-hidden="true">← </span>All work
         </Link>

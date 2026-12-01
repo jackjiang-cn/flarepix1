@@ -143,7 +143,7 @@ export default async function WorkPage({ searchParams }: { searchParams: Promise
 
             <section id="video-case-studies" className="mx-auto max-w-7xl scroll-mt-24 px-6 pb-16 sm:pb-20" aria-labelledby="video-case-studies-title">
               <h2 id="video-case-studies-title" className="text-3xl font-semibold tracking-[-0.045em] sm:text-4xl">Video Case Studies</h2>
-              <div className="mt-6 grid gap-8 sm:grid-cols-2">
+              <div className="mt-6 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
                 {workCaseStudies.map((project) => (
                   <article key={project.slug}>
                     <Link href={workCasePath(project.slug)} className="group block rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--foreground)]">
