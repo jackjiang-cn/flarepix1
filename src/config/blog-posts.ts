@@ -1026,7 +1026,7 @@ export const blogPosts: BlogPost[] = [
     date: "2026-06-04",
     dateUpdated: "2026-12-01",
     excerpt:
-      "Check Amazon US product video upload requirements, compare listing videos with Premium A+ and ads, and use a pre-shoot checklist to brief your studio.",
+      "What Amazon.com asks for when you upload a product video, what to send your studio, and how we filmed the Arboleaf scale in use.",
     heroImage: "/works/photo/products/products_1.jpg",
     heroAlt: "Amazon product video production",
     author: "FlarePix Studio",
@@ -1043,7 +1043,7 @@ export const blogPosts: BlogPost[] = [
     content: [
       {
         type: "paragraph",
-        text: "Start your brief with the Amazon.com listing and the one thing shoppers need to see in motion. Then decide where the video needs to run. The product gallery, Premium A+ Content, and Sponsored Brands video each have their own upload process.",
+        text: "When you brief us, send the listing and tell us what you wish the photos could show. How does the handle come off? What does the screen say when it's on? Those are the shots we can plan around. We also need to know where the video will run on Amazon.com, because the gallery, Premium A+ Content, and Sponsored Brands each have their own upload process.",
       },
       {
         type: "heading",
@@ -1053,14 +1053,14 @@ export const blogPosts: BlogPost[] = [
       },
       {
         type: "paragraph",
-        text: "For a shoppable video on a US product detail page, Amazon's public guidance calls for a Professional selling account, at least three months of selling history, and a live listing. Sellers with and without Brand Registry can be eligible. In Seller Central, open Catalog → Upload and Manage Videos and confirm the target ASIN and upload options for your account.",
+        text: "Amazon's US guidance for shoppable videos calls for a Professional seller account, at least three months of selling history, and a live listing. Sellers with and without Brand Registry can qualify. In Seller Central, go to Catalog, then Upload and Manage Videos. Check that you can select the ASIN for the product you're filming.",
       },
       {
         type: "list",
         items: [
-          "File format and size. Amazon accepts MP4 or MOV up to 5 GB, with resolution up to 1080p.",
-          "Duration. Amazon's public specs list 1–12 minutes, and the same guide shows shorter published examples. Confirm the duration accepted by your Seller Central uploader before you approve the final edit.",
-          "Gallery placement. Amazon's public guidance says the main media block requires fewer than six product images. Check where your video appears on the live listing after approval.",
+          "Amazon accepts MP4 or MOV files up to 5 GB and up to 1080p.",
+          "Amazon's guide lists 1–12 minutes and shows shorter videos as examples. Check what your Seller Central uploader accepts before you sign off on the edit.",
+          "Amazon says a video can appear in the main gallery when the listing has fewer than six product images. Once it's approved, open the listing and check where it landed.",
         ],
       },
       {
@@ -1076,7 +1076,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         type: "paragraph",
-        text: "Premium A+ Content places video in a module farther down the product page. Check that Premium is available in A+ Content Manager and use the file requirements shown for your selected module.",
+        text: "If the video is for a Premium A+ module farther down the product page, check that you have Premium access in A+ Content Manager. Open the module you plan to use and send its file requirements to your editor.",
       },
       {
         type: "link",
@@ -1085,7 +1085,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         type: "paragraph",
-        text: "Sponsored Brands video is a paid placement with its own ad review. Its published specs call for a horizontal 16:9 MP4 or MOV, 6–45 seconds long and no larger than 500 MB. Plan that edit as a separate deliverable if advertising is part of the brief.",
+        text: "For a Sponsored Brands ad, budget for a separate cut. Amazon Ads asks for a horizontal 16:9 MP4 or MOV, 6–45 seconds long and no larger than 500 MB. The ad also goes through its own review.",
       },
       {
         type: "link",
@@ -1095,29 +1095,29 @@ export const blogPosts: BlogPost[] = [
       {
         type: "heading",
         level: 2,
-        text: "Pre-shoot checklist for your studio",
+        text: "What to send the studio before filming",
         id: "questions",
       },
       {
         type: "list",
         ordered: true,
         items: [
-          "Share the Amazon marketplace, listing URL or ASIN, product variants, video placement, and launch date.",
-          "Pick one buyer question. Show the action that answers it, such as how the handle attaches or what the app displays.",
-          "Send an approved production sample with the accessories shown in the listing. Provide the instructions, label artwork, and approved claims for any on-screen text.",
-          "Agree on the files before filming. Specify the listing edit, any separate ad cut, the thumbnail, language versions, and captions if needed.",
-          "Work backward from launch. Assign one person to approve product details and reserve time for Amazon review and any upload corrections.",
+          "Send the listing link or ASIN, the marketplace, the variants to show, and the date the listing needs to go live.",
+          "Write down the one thing a shopper should be able to do or understand after watching. For a scale, that might be where to stand and what to do with the handle.",
+          "Send the sample shoppers will receive, down to the labels and included accessories. Include the instructions and any product claims you've approved for on-screen text.",
+          "Tell the studio where each edit will run and whether you need a thumbnail, captions, or another language version.",
+          "Pick someone to check the product details in the edit. Leave time between sign-off and launch for Amazon to review the upload.",
         ],
       },
       {
         type: "heading",
         level: 2,
-        text: "Choose a production approach that shows the feature",
+        text: "How we filmed two product demos",
         id: "types",
       },
       {
         type: "paragraph",
-        text: "A studio close-up works well for controls, connections, and what's in the box. A lifestyle setup gives the viewer a sense of scale and shows the order of steps. Cutaway graphics can show an internal process, as in the Momcozy D8 demonstration, which follows bottle loading with a view of the wash cycle.",
+        text: "In the Momcozy D8 demo, a shot of the open washer shows where the bottles and small parts go. Once the wash starts, we switch to a cutaway so you can follow the water inside.",
       },
       {
         type: "link",
@@ -1127,12 +1127,12 @@ export const blogPosts: BlogPost[] = [
       {
         type: "heading",
         level: 3,
-        text: "Arboleaf scale video example",
+        text: "The Arboleaf scale and its handle",
         id: "arboleaf-example",
       },
       {
         type: "paragraph",
-        text: "The Arboleaf film answers a specific question a shopper might have before buying a body composition scale with a handle. How do you use it and where do the results go? Floor-level shots show foot placement, close-ups show the grip, and the edit follows the result from the scale display to the app. Use the sequence as a model for your brief and confirm the upload settings for your own listing.",
+        text: "For the Arboleaf scale, we put the camera near the floor so you can see where both feet land. Then we move in on the hand lifting the handle and cut from the scale display to the app. If you're writing a brief for a product like this, list those actions in order. The studio can then plan the shots around what the shopper actually has to do.",
       },
       {
         type: "link",
@@ -1148,24 +1148,24 @@ export const blogPosts: BlogPost[] = [
       {
         type: "list",
         items: [
-          "Play the export on a phone with the sound off. Make sure the action, labels, and on-screen text are easy to follow.",
-          "Check the file against the selected uploader. Confirm the title, thumbnail, language, and the ASIN or variants it should appear on.",
-          "Check the current status in Upload and Manage Videos. If Amazon rejects the video, review the reason there. If the video is published but absent from the main gallery, verify the ASIN assignment and listing image count.",
+          "Watch the export on your phone with the sound off. Can you follow each step and read the text at that size?",
+          "Before you submit, check the title, thumbnail, and language. Make sure the file is attached to the ASIN and variants you intended.",
+          "If the video goes missing, open Upload and Manage Videos. For a rejection, read the reason there. If it's published and you can't see it in the main gallery, check the ASIN and count the listing images.",
         ],
       },
       {
         type: "heading",
         level: 2,
-        text: "What to ask any studio before signing",
+        text: "Before you approve a quote",
         id: "ask",
       },
       {
         type: "paragraph",
-        text: "Ask to see a finished video that demonstrates a similar product function. Confirm which edits are included, how revisions are handled, and who checks the final files against your upload requirements. If your supplier is in China, ask whether they can send the sample directly to the studio.",
+        text: "Ask the studio to show you a finished video for a product with a similar feature. Then check the quote for which edits are included, how revisions work, and who checks the final file against your upload settings.",
       },
       {
         type: "paragraph",
-        text: "When you get in touch with FlarePix, share your product link, intended placement, and launch date. We can use those details to discuss the shot list, sample delivery to Qingdao, and the edits to include in your quote.",
+        text: "If you'd like us to take a look, send your product link and launch date and tell us where the video will run. If your supplier is in China, they can send the approved sample to our studio in Qingdao.",
       },
       {
         type: "link",
