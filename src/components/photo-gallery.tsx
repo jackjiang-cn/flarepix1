@@ -4,11 +4,10 @@ import { useState } from "react";
 import Image from "next/image";
 import Lightbox from "./lightbox";
 import { cdnUrl } from "@/config/cdn";
+import type { PhotoSource } from "@/config/photo-sources";
 
-type Photo = { src: string; alt: string };
-
-export default function PhotoGallery({ photos }: { photos: Photo[] }) {
-  const [lightboxPhoto, setLightboxPhoto] = useState<Photo | null>(null);
+export default function PhotoGallery({ photos }: { photos: PhotoSource[] }) {
+  const [lightboxPhoto, setLightboxPhoto] = useState<PhotoSource | null>(null);
 
   return (
     <>
@@ -24,13 +23,14 @@ export default function PhotoGallery({ photos }: { photos: Photo[] }) {
             }}
             className="group relative mb-4 block w-full break-inside-avoid cursor-zoom-in rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--foreground)]"
           >
-            <div className="relative overflow-hidden rounded-lg bg-[var(--surface)]">
+            <div className={`relative overflow-hidden rounded-lg bg-[var(--surface)]${p.thumbnailPosition ? " aspect-[4/3]" : ""}`}>
               <Image
                 src={cdnUrl(p.src)}
                 alt={p.alt}
                 width={400}
                 height={267}
-                className="w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                className={`w-full object-cover transition-transform duration-300 group-hover:scale-105${p.thumbnailPosition ? " h-full" : ""}`}
+                style={{ objectPosition: p.thumbnailPosition, transformOrigin: p.thumbnailPosition }}
                 loading="lazy"
               />
               {/* Hover overlay */}

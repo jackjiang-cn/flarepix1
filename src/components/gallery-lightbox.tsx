@@ -13,6 +13,7 @@ type GalleryItem = {
   title?: string;
   poster?: string;
   hlsSrc?: string;
+  thumbnailPosition?: string;
 };
 
 export default function GalleryLightbox({ items, columns = 3, masonry = false }: { items: GalleryItem[]; columns?: number; masonry?: boolean }) {
@@ -48,6 +49,7 @@ export default function GalleryLightbox({ items, columns = 3, masonry = false }:
                 fill
                 loading="lazy"
                 sizes={sizes}
+                style={{ objectPosition: item.thumbnailPosition, transformOrigin: item.thumbnailPosition }}
                 className="object-cover transition-transform motion-safe:group-hover:scale-105"
               />
               {isVideo ? (
