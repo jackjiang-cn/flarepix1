@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useRef, useState } from "react";
 import { cdnUrl, resolvePosterUrl } from "@/config/cdn";
 
@@ -7,11 +8,12 @@ type Props = {
   title: string;
   src: string;
   poster: string;
+  lazyPoster?: boolean;
 };
 
 type PlaybackState = "idle" | "loading" | "playing" | "error";
 
-export default function ServiceVideoPreview({ title, src, poster }: Props) {
+export default function ServiceVideoPreview({ title, src, poster, lazyPoster = false }: Props) {
   const [playbackState, setPlaybackState] = useState<PlaybackState>("idle");
   const videoRef = useRef<HTMLVideoElement>(null);
   const playbackAttempt = useRef(0);
@@ -51,13 +53,16 @@ export default function ServiceVideoPreview({ title, src, poster }: Props) {
         controls={playbackState === "playing"}
         playsInline
         preload="none"
-        poster={posterUrl}
+        poster={lazyPoster ? undefined : posterUrl}
         onError={showPlaybackError}
         className={`h-full w-full bg-black ${playbackState === "playing" ? "object-contain" : "object-cover"}`}
       >
         <source src={cdnUrl(src)} type="video/mp4" onError={showPlaybackError} />
         Your browser does not support video playback.
       </video>
+      {lazyPoster && playbackState === "idle" && (
+        <Image src={posterUrl} alt="" fill unoptimized loading="lazy" className="pointer-events-none object-cover" />
+      )}
       <p role="status" className="sr-only">{statusMessage}</p>
       {playbackState !== "playing" && (
         <button
