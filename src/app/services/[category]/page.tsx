@@ -134,7 +134,11 @@ export default async function CategoryPage({
 
           {isPhotoCategory ? (
             <GalleryLightbox
-              items={displayPhotos.map((p, i) => ({ src: p.src, type: "image" as const, alt: p.alt || `${cat.label} photo ${i + 1}` }))}
+              items={displayPhotos.map((photo, index) => ({
+                ...photo,
+                type: "image" as const,
+                alt: photo.alt || `${cat.label} photo ${index + 1}`,
+              }))}
               masonry={true}
             />
           ) : (
