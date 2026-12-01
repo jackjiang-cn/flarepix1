@@ -5,26 +5,29 @@ import Footer from "@/components/footer";
 import CtaButton from "@/components/cta-button";
 import GalleryLightbox from "@/components/gallery-lightbox";
 import ServiceFaq from "@/components/service-faq";
+import ServiceVideoPreview from "@/components/service-video-preview";
+import { brandFilm02Web } from "@/config/cdn";
 import { brandFilmWorkVideos } from "@/config/work-videos";
 import { homepageVideos } from "@/config/homepage-videos";
 
+const title = "Brand Film Production & Commercial Video | FlarePix";
+const description =
+  "Brand film production for consumer brands and product launches. FlarePix develops the concept, films in Qingdao, and delivers the main film and agreed channel edits.";
+
 export const metadata: Metadata = {
-  title: "Commercial Video & Brand Film Production | FlarePix",
-  description:
-    "FlarePix produces commercials, launch films, and brand stories for consumer brands and ecommerce teams, from concept and filming to edit and delivery.",
+  title,
+  description,
   alternates: { canonical: "https://www.flarepix.com/services/brand-film" },
   openGraph: {
-    title: "Commercial Video & Brand Film Production | FlarePix",
-    description:
-      "FlarePix produces commercials, launch films, and brand stories for consumer brands and ecommerce teams, from concept and filming to edit and delivery.",
+    title,
+    description,
     url: "https://www.flarepix.com/services/brand-film",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Commercial Video & Brand Film Production | FlarePix",
-    description:
-      "FlarePix produces commercials, launch films, and brand stories for consumer brands and ecommerce teams, from concept and filming to edit and delivery.",
+    title,
+    description,
     images: ["/og-image.jpg"],
   },
 };
@@ -49,6 +52,21 @@ const brandFilmFaqs = [
   {
     q: "What usage rights will I receive?",
     a: "The proposal states the intended use of the final film and any separate terms for music, talent, or other licensed assets.",
+  },
+];
+
+const filmUses = [
+  {
+    title: "Product launches",
+    description: "Introduce a flagship product with one clear story for your launch page, retail presentation, or campaign.",
+  },
+  {
+    title: "Brand campaigns",
+    description: "Show how your brand fits into a routine, a setting, or a moment that matters to your audience.",
+  },
+  {
+    title: "Commercials and cutdowns",
+    description: "Plan the main film and shorter edits for your website, paid campaigns, or social channels in the same brief.",
   },
 ];
 
@@ -78,51 +96,78 @@ export default function BrandFilmPage() {
           &larr; All services
         </Link>
 
-        <p className="mt-6 text-sm font-medium text-[var(--amber)]">
-          Commercial Video Production
-        </p>
-        <h1 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">
-          Commercials &amp; Brand Films
-        </h1>
-        <p className="mt-4 max-w-2xl text-lg text-[var(--muted)]">
-          Films for campaigns, launches, and brand storytelling. We develop the
-          concept, plan the shoot, and edit the final film for the channels and
-          deliverables agreed in your brief.
-        </p>
+        <section className="mt-7 grid gap-8 lg:grid-cols-[minmax(0,0.86fr)_minmax(0,1.14fr)] lg:items-center lg:gap-14" aria-labelledby="brand-film-title">
+          <div>
+            <h1 id="brand-film-title" className="text-[clamp(2.75rem,5vw,4.75rem)] font-semibold leading-[1.04] tracking-[-0.06em]">
+              Brand Film Production
+            </h1>
+            <p className="mt-5 max-w-lg text-base leading-relaxed text-[var(--muted)] sm:text-lg">
+              Commercials and brand films for consumer brands launching a product or building a campaign.
+              We develop the story, plan the shoot, and edit the film for the places it will run.
+            </p>
+            <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
+              <CtaButton href="/contact">Discuss a Brand Film</CtaButton>
+              <Link href="#brand-film-examples" className="text-sm font-semibold underline underline-offset-4 hover:text-[#896333]">
+                Watch brand film examples
+              </Link>
+            </div>
+          </div>
 
-        <div className="mt-6 flex gap-4">
-          <CtaButton href="/contact">Discuss a Project</CtaButton>
-        </div>
+          <figure className="min-w-0">
+            <ServiceVideoPreview {...brandFilm02Web} title="Familidoo Stroller Brand Film" />
+            <figcaption className="mt-3 text-sm leading-relaxed text-[var(--muted)]">
+              <strong className="font-semibold text-[var(--foreground)]">Familidoo Stroller Brand Film</strong>
+              <span className="mt-1 block">An outing with two parents shows the stroller in use as the family moves through an indoor setting.</span>
+            </figcaption>
+          </figure>
+        </section>
+
+        <section className="mt-16 border-y border-[#1b3b2f]/15 py-9 sm:py-12" aria-labelledby="film-uses-title">
+          <h2 id="film-uses-title" className="text-2xl font-semibold tracking-[-0.035em] sm:text-3xl">Where a brand film fits</h2>
+          <div className="mt-6 grid gap-6 sm:grid-cols-3 sm:gap-9">
+            {filmUses.map((use) => (
+              <div key={use.title}>
+                <h3 className="text-lg font-semibold">{use.title}</h3>
+                <p className="mt-2 text-base leading-relaxed text-[var(--muted)]">{use.description}</p>
+              </div>
+            ))}
+          </div>
+        </section>
 
         {/* Video showcase */}
         <section id="brand-film-examples" className="mt-16 scroll-mt-24">
           <div className="flex flex-wrap items-baseline justify-between gap-3">
-            <h2 className="text-xl font-semibold">Brand film examples</h2>
+            <h2 className="text-2xl font-semibold tracking-[-0.035em] sm:text-3xl">Brand film examples</h2>
             <Link href="/work?videotype=film#browse-video-work" className="text-sm font-semibold underline underline-offset-4 hover:text-[#896333]">
               Browse brand films in Work
             </Link>
           </div>
+          <p className="mt-3 max-w-2xl text-base leading-relaxed text-[var(--muted)]">
+            The Quick N Body fitness commercial uses wide gym shots and tight equipment details to show the machine during a workout.
+          </p>
           <GalleryLightbox
-            items={brandFilmWorkVideos.map((film) => ({
-              src: film.src,
-              type: "video" as const,
-              title: film.title,
-              poster: film.poster,
-              hlsSrc: film.src === homepageVideos.quickNBody.src ? homepageVideos.quickNBody.hlsSrc : undefined,
-            }))}
+            items={brandFilmWorkVideos
+              .filter((film) => film.src !== brandFilm02Web.src)
+              .map((film) => ({
+                src: film.src,
+                type: "video" as const,
+                title: film.title,
+                poster: film.poster,
+                hlsSrc: film.src === homepageVideos.quickNBody.src ? homepageVideos.quickNBody.hlsSrc : undefined,
+              }))}
             columns={2}
           />
         </section>
 
         <section className="mt-16">
-          <h2 className="text-xl font-semibold">A film shaped around your brief.</h2>
+          <h2 className="text-2xl font-semibold tracking-[-0.035em] sm:text-3xl">Production scope and deliverables</h2>
           <div className="mt-6 grid gap-8 sm:grid-cols-2">
             <div>
               <p className="text-[var(--muted)]">
-                We begin with your audience, message, and intended channels. Before production, we agree on the concept, shoot plan, review stages, and final deliverables.
+                We start with your audience, message, and intended channels. Before filming, we agree on the story, shoot plan, review stages, and deliverables.
               </p>
               <p className="mt-4 text-[var(--muted)]">
-                Depending on the project, we may use studio or location filming, talent, motion graphics, sound design, or AI-assisted techniques. The proposal sets out what is included.
+                Depending on the brief, we plan studio or location filming, talent, motion graphics, and sound. We list the main film, cutdowns, usage terms, and agreed formats in the proposal.
               </p>
             </div>
             <div>
@@ -150,7 +195,14 @@ export default function BrandFilmPage() {
         </section>
 
         {/* Cross-links to related services */}
-        <section className="mt-16 grid gap-4 sm:grid-cols-2">
+        <section className="mt-16 grid gap-4 sm:grid-cols-3" aria-label="Related production services">
+          <Link
+            href="/services/product-video-production"
+            className="group rounded-xl border border-black/[0.08] bg-[var(--surface)] p-6 hover:border-[var(--amber)] transition-colors"
+          >
+            <p className="font-semibold group-hover:text-[#896333]">Product Video Production</p>
+            <p className="mt-1 text-base text-[var(--muted)]">Product demonstrations and listing videos for Amazon and ecommerce.</p>
+          </Link>
           <Link
             href="/services/ai-video"
             className="group rounded-xl border border-black/[0.08] bg-[var(--surface)] p-6 hover:border-[var(--amber)] transition-colors"
@@ -178,6 +230,14 @@ export default function BrandFilmPage() {
         </section>
 
         <ServiceFaq faqs={brandFilmFaqs} />
+
+        <section className="mt-16 flex flex-wrap items-center justify-between gap-5 rounded-md bg-[#17382d] px-6 py-8 text-[#f4f2ec] sm:px-9" aria-labelledby="brand-film-contact-title">
+          <div>
+            <h2 id="brand-film-contact-title" className="text-2xl font-semibold">Planning a launch or campaign?</h2>
+            <p className="mt-2 text-base text-[#d5ddd5]">Share the story, where the film will run, and your target launch date.</p>
+          </div>
+          <CtaButton href="/contact">Discuss a Brand Film</CtaButton>
+        </section>
       </main>
       <Footer />
     </>

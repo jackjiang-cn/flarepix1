@@ -76,7 +76,7 @@ const videoServices = [
     number: "03", id: "product-demonstrations", title: "Product Videos & Demonstrations",
     description: "Show how a product works, where it fits into everyday life, and the details that make it worth choosing.",
     outputs: "Feature demos · Use-case videos · Product films",
-    href: "/work?videotype=demonstration#browse-video-work", linkLabel: "View product demonstrations",
+    href: "/services/product-video-production", linkLabel: "Explore product video production",
     video: homepageVideos.boardGameTable,
     guide: { href: "/blog/amazon-product-video-requirements-guide", label: "Amazon product video requirements" },
   },
