@@ -1249,7 +1249,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         type: "video",
-        src: "https://media.flarepix.com/works/Case%20screenshots/Arboleaf%20Smart%20Scale.mp4",
+        src: "https://media.flarepix.com/works/video/case-studies/arboleaf-body-composition-scale-v1.mp4?v=1d95c3ca",
         title: "Arboleaf Smart Scale — FlarePix Product Video",
       },
       {

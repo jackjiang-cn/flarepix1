@@ -4,8 +4,7 @@ import {
   photoCategories,
   videoProductionCategories,
 } from "@/config/categories";
-
-const BASE = "https://www.flarepix.com";
+import { workCasePath, workCaseStudies, workSiteUrl } from "@/config/work-case-studies";
 
 type Entry = {
   path: string;
@@ -60,10 +59,23 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...videoServicePages,
     ...blogPages,
   ];
-  return all.map((e) => ({
-    url: `${BASE}/${e.path}`,
-    ...(e.lastModified ? { lastModified: e.lastModified } : {}),
-    changeFrequency: e.changeFrequency,
-    priority: e.priority,
-  }));
+  return [
+    ...all.map((e) => ({
+      url: `${workSiteUrl}/${e.path}`,
+      ...(e.lastModified ? { lastModified: e.lastModified } : {}),
+      changeFrequency: e.changeFrequency,
+      priority: e.priority,
+    })),
+    ...workCaseStudies.map(({ slug, title, summary, video }) => ({
+      url: `${workSiteUrl}${workCasePath(slug)}`,
+      videos: [{
+        title,
+        description: summary,
+        thumbnail_loc: video.poster,
+        content_loc: video.src,
+        duration: video.durationSeconds,
+        publication_date: video.publishedAt,
+      }],
+    })),
+  ];
 }

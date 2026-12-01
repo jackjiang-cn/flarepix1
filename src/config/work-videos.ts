@@ -3,6 +3,7 @@ import { brandFilm02Web, industryVideos, posterFor } from "./cdn";
 import { homepageVideos } from "./homepage-videos";
 import { newPortfolioVideo } from "./new-portfolio-videos";
 import { portfolioVideoDetails, portfolioVideoSource } from "./portfolio-videos";
+import { arboleafCaseStudy } from "./work-case-studies";
 
 export type WorkVideoType = "film" | "advertising" | "demonstration" | "ai";
 
@@ -51,8 +52,13 @@ function prioritizeVideos(videos: WorkVideo[]): WorkVideo[] {
 
 // Product archive source paths identify projects across the product and brand film galleries.
 const existingVideos: Record<string, VideoDetails> = {
+  [arboleafCaseStudy.video.src]: {
+    title: arboleafCaseStudy.title,
+    types: ["demonstration"],
+    poster: arboleafCaseStudy.video.poster,
+  },
   "/works/video/Electronics/product-video-09.m4v": {
-    title: "Arboleaf Body Composition Scale",
+    title: "GE Body Composition Scale",
     types: ["advertising"],
   },
   "/works/video/Electronics/product-video-10.m4v": {
