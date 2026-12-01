@@ -78,6 +78,7 @@ const videoServices = [
     outputs: "Feature demos · Use-case videos · Product films",
     href: "/work?videotype=demonstration#browse-video-work", linkLabel: "View product demonstrations",
     video: homepageVideos.boardGameTable,
+    guide: { href: "/blog/amazon-product-video-requirements-guide", label: "Amazon product video requirements" },
   },
 ] as const;
 
@@ -129,6 +130,13 @@ export default function ServicesPage() {
                     <Link href={service.href} className="mt-5 inline-flex min-h-9 items-center gap-2 border-b border-[var(--foreground)] text-sm font-semibold transition-colors hover:text-[#896333] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--foreground)]">
                       {service.linkLabel} <span aria-hidden="true">↗</span>
                     </Link>
+                    {"guide" in service && (
+                      <div className="mt-3">
+                        <Link href={service.guide.href} className="inline-flex min-h-9 items-center text-sm font-semibold underline underline-offset-4 hover:text-[#896333]">
+                          {service.guide.label}
+                        </Link>
+                      </div>
+                    )}
                   </div>
                 </article>
               ))}
@@ -170,6 +178,11 @@ export default function ServicesPage() {
               <Link href="/work" className="mt-7 inline-flex min-h-9 items-center gap-2 border-b border-[var(--foreground)] text-sm font-semibold transition-colors hover:text-[#896333] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--foreground)]">
                 View photography work <span aria-hidden="true">↗</span>
               </Link>
+              <div className="mt-3">
+                <Link href="/services/ai-imagery" className="inline-flex min-h-9 items-center text-sm font-semibold underline underline-offset-4 hover:text-[#896333]">
+                  Explore AI-assisted imagery
+                </Link>
+              </div>
             </div>
           </div>
         </section>

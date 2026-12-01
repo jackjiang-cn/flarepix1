@@ -132,7 +132,7 @@ export default async function WorkPage({ searchParams }: { searchParams: Promise
                         </dl>
                       </div>
                       <div>
-                        <ServiceVideoPreview title={project.title} src={project.src} poster={project.poster} />
+                        <ServiceVideoPreview title={project.title} src={project.src} poster={project.poster} lazyPoster />
                       </div>
                     </article>
                   ))}
@@ -158,7 +158,7 @@ export default async function WorkPage({ searchParams }: { searchParams: Promise
                   {photographyPreview.map((photo) => (
                     <Link key={photo.src} href={photo.href} className="group block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--foreground)]">
                       <div className="relative aspect-[4/5] overflow-hidden rounded-md bg-[#d8d6cc]">
-                        <Image src={cdnUrl(photo.src)} alt={photo.alt} fill loading="eager" sizes="(min-width: 1024px) 25vw, 50vw" className="object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.035]" />
+                        <Image src={cdnUrl(photo.src)} alt={photo.alt} fill loading="lazy" sizes="(min-width: 1024px) 25vw, 50vw" className="object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.035]" />
                       </div>
                       <div className="mt-3 flex items-center justify-between gap-2 text-sm font-semibold">
                         {photo.label} <span aria-hidden="true">↗</span>
@@ -262,7 +262,7 @@ function ArchiveView({ archive, params }: { archive: "video" | "photo" | "ai"; p
             <div className="mt-5 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
               {visibleVideos.map((video) => (
                 <div key={video.src}>
-                  <ServiceVideoPreview title={video.title} src={video.src} poster={video.poster} />
+                  <ServiceVideoPreview title={video.title} src={video.src} poster={video.poster} lazyPoster />
                   <div className="mt-3 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
                     <p className="text-sm font-semibold">{video.title}</p>
                     {video.types.includes("ai") && (
@@ -303,7 +303,7 @@ function ArchiveView({ archive, params }: { archive: "video" | "photo" | "ai"; p
             {(aiCategory === "all" || aiCategory === "ai-videos") && (
               <div className="mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                 {aiWorkVideos.map((video) => (
-                  <ServiceVideoPreview key={video.src} title={video.title} src={video.src} poster={video.poster} />
+                  <ServiceVideoPreview key={video.src} title={video.title} src={video.src} poster={video.poster} lazyPoster />
                 ))}
               </div>
             )}
