@@ -5,6 +5,7 @@ import Header from "@/components/header";
 import Footer from "@/components/footer";
 import ServiceVideoPreview from "@/components/service-video-preview";
 import { brandFilm02Web, cdnUrl } from "@/config/cdn";
+import { arboleafCaseStudy, workCasePath } from "@/config/work-case-studies";
 
 const description =
   "FlarePix is a Qingdao-based video and visual production studio for consumer brands and ecommerce teams, creating commercials, advertising creatives, product demonstrations, photography, and AI video.";
@@ -165,8 +166,8 @@ export default function AboutPage() {
                 <p className="mt-5 max-w-md text-base leading-relaxed text-[var(--muted)]">
                   For the Arboleaf body composition scale, we set the camera at floor level to show the electrodes, display, and handle clearly. We filmed on a living-room set to show the scale in a familiar setting.
                 </p>
-                <Link href="/blog/arboleaf-product-video-case-study#produced" className="mt-6 inline-flex min-h-11 items-center gap-2 border-b border-[var(--foreground)] text-sm font-semibold hover:text-[#896333] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--foreground)]">
-                  Read the Arboleaf Case Study <span aria-hidden="true">↗</span>
+                <Link href={workCasePath(arboleafCaseStudy.slug)} className="mt-6 inline-flex min-h-11 items-center gap-2 border-b border-[var(--foreground)] text-sm font-semibold hover:text-[#896333] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--foreground)]">
+                  Watch the Arboleaf Product Video <span aria-hidden="true">↗</span>
                 </Link>
               </div>
               <figure>
