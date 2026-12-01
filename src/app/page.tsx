@@ -12,24 +12,25 @@ import FaqSection from "@/components/faq-section";
 import TrustSignals from "@/components/trust-signals";
 import Footer from "@/components/footer";
 
+const title = "Product Video Production for Consumer Brands | FlarePix";
+const description =
+  "FlarePix produces product demos and ads for consumer brands and ecommerce teams, from product launches and Amazon listings to paid social campaigns.";
+
 export const metadata: Metadata = {
-  title: "Commercial Video & Visual Content for Consumer Brands | FlarePix",
-  description:
-    "FlarePix creates commercial videos, product demonstrations, advertising creatives, and photography for consumer brands and ecommerce teams.",
+  title,
+  description,
   alternates: { canonical: "https://www.flarepix.com" },
   openGraph: {
-    title: "Commercial Video & Visual Content for Consumer Brands | FlarePix",
-    description:
-      "FlarePix creates commercial videos, product demonstrations, advertising creatives, and photography for consumer brands and ecommerce teams.",
+    title,
+    description,
     url: "https://www.flarepix.com",
     type: "website",
-    images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Commercial Video & Visual Content for Consumer Brands | FlarePix" }],
+    images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: title }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Commercial Video & Visual Content for Consumer Brands | FlarePix",
-    description:
-      "FlarePix creates commercial videos, product demonstrations, advertising creatives, and photography for consumer brands and ecommerce teams.",
+    title,
+    description,
     images: ["/og-image.jpg"],
   },
 };

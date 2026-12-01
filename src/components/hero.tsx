@@ -7,13 +7,14 @@ export default function Hero() {
       <div className="mx-auto grid max-w-7xl items-center gap-9 px-6 pb-14 pt-12 sm:gap-12 sm:pb-20 sm:pt-18 lg:grid-cols-[0.85fr_1.15fr] lg:gap-12 lg:py-24 xl:gap-16">
         <div>
           <p className="mb-5 text-sm font-medium text-[#77542d] sm:mb-6">
-            Product Content Studio
+            Video Production Studio
           </p>
-          <h1 id="home-hero-title" className="max-w-[12ch] text-[clamp(2.5rem,5.3vw,4.5rem)] font-semibold leading-[1.02] tracking-[-0.065em] text-foreground">
-            Product videos <span className="text-[#896333]">&amp; photography</span>
+          <h1 id="home-hero-title" className="text-balance text-[clamp(2.5rem,4.3vw,4rem)] font-semibold leading-[1.02] tracking-[-0.065em] text-foreground">
+            Product Videos for{" "}
+            <span className="text-[#896333]">Consumer Brands</span>
           </h1>
           <p className="mt-6 max-w-[39ch] text-base leading-relaxed text-muted sm:text-lg">
-            Commercials, product demos, and photography for consumer brands and ecommerce teams.
+            We produce product demos and ads for launches, Amazon listings, and paid social.
           </p>
           <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3 sm:mt-8 sm:gap-x-7">
             <CtaButton href="/contact" className="min-h-12">Discuss a Project</CtaButton>

@@ -7,7 +7,7 @@ function withPoster(slug: Parameters<typeof newPortfolioVideo>[0], poster: strin
 }
 
 export const homepageVideos = {
-  boardGameTable: withPoster("modular-board-game-table", "/media/home-modular-board-game-table-v1.webp"),
+  boardGameTable: withPoster("modular-board-game-table", "/media/home-modular-board-game-table-v2.webp"),
   donnerDrums: withPoster("donner-electronic-drum-kit", "/media/home-donner-electronic-drum-kit-v1.webp"),
   petWaterFountain: withPoster("cordless-pet-water-fountain", "/media/home-pet-water-fountain-v1.webp"),
   momcozyD8: {
@@ -23,5 +23,6 @@ export const homepageVideos = {
     poster: "/home-commercials-brand-films-v2.webp",
     hlsSrc: "/media/quick-n-body/v1/master.m3u8",
   },
+  aiBabyBlanket: withPoster("ai-lets-make-baby-muslin-blanket", "/media/home-ai-baby-muslin-blanket-v1.webp"),
   aiToaster: withPoster("ai-long-slot-touchscreen-toaster", "/media/home-ai-touchscreen-toaster-v1.webp"),
 } as const;

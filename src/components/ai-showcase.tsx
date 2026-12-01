@@ -2,7 +2,7 @@ import Link from "next/link";
 import { homepageVideos } from "@/config/homepage-videos";
 import ServiceVideoPreview from "./service-video-preview";
 
-const featuredVideo = homepageVideos.aiToaster;
+const featuredVideo = homepageVideos.aiBabyBlanket;
 
 export default function AiShowcase() {
   return (
@@ -20,7 +20,7 @@ export default function AiShowcase() {
             AI Video in Practice
           </h2>
           <p className="mt-5 max-w-sm text-base leading-relaxed text-[#d5ddd5] sm:text-lg">
-            An AI-made product demo shows how to load bread, choose a setting on the touchscreen, and remove the crumb tray for cleaning.
+            In this AI-made ad for Let’s Make, a dad plays peekaboo with his baby using a muslin blanket.
           </p>
           <Link
             href="/services/ai-video#ai-video-examples"
