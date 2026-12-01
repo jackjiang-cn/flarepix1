@@ -21,7 +21,7 @@ const staticPages: Entry[] = [
   { path: "services/ai-imagery", priority: 0.8, changeFrequency: "monthly" },
   { path: "services/ai-video", priority: 0.8, changeFrequency: "monthly" },
   { path: "services/brand-film", priority: 0.8, changeFrequency: "monthly" },
-  { path: "services/product-video-production", priority: 0.8, changeFrequency: "monthly" },
+  { path: "services/product-video-production", priority: 0.8, changeFrequency: "monthly", lastModified: "2026-12-01" },
   { path: "work", priority: 0.9, changeFrequency: "weekly" },
   { path: "about", priority: 0.7, changeFrequency: "monthly" },
   { path: "pricing", priority: 0.8, changeFrequency: "monthly" },
