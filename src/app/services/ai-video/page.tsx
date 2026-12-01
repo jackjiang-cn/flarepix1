@@ -106,8 +106,14 @@ export default function AiVideoPage() {
                 We work from approved product images, specifications, and brand references to plan scenes for the intended channels. Our team generates, edits, and reviews the work against those references.
               </p>
               <p className="mt-4 text-[var(--muted)]">
-                AI video can be useful for contextual scenes and ad variations. If a label, mechanism, or function must be shown exactly, we may recommend filming the real product.
+                AI video can be useful for contextual scenes and ad variations. If a label, mechanism, or function must be shown exactly, we may recommend{" "}
+                <Link href="/services/product-video-production" className="font-semibold underline underline-offset-4 hover:text-[#896333]">
+                  filming the real product
+                </Link>.
               </p>
+              <Link href="/blog/ai-product-videos-cannot-be-fully-automated" className="mt-4 inline-flex min-h-9 items-center text-sm font-semibold underline underline-offset-4 hover:text-[#896333]">
+                How we review AI product videos
+              </Link>
             </div>
             <div>
               <p className="font-medium text-[var(--foreground)]">Two ways to work</p>

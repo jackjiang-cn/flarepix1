@@ -98,6 +98,14 @@ function requiredString(post, property, context) {
   return value?.trim() ?? "";
 }
 
+function validateInternalLink(link, context) {
+  const href = requiredString(link, "href", context);
+  requiredString(link, "label", context);
+  if (href && (!href.startsWith("/") || href.startsWith("//") || href.includes("\\") || href.includes(".."))) {
+    fail(context, "has an unsafe internal href");
+  }
+}
+
 function isIsoDate(value) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
   const date = new Date(`${value}T00:00:00Z`);
@@ -147,6 +155,7 @@ if (!blogPosts) {
   fail("blogPosts", "could not locate the exported array");
 } else {
   const slugs = new Set();
+  const knownSlugs = new Set(blogPosts.elements.map((element) => getString(getProperty(unwrap(element), "slug"))));
   let previousDate = "9999-12-31";
 
   for (const [index, element] of [...blogPosts.elements].entries()) {
@@ -200,14 +209,19 @@ if (!blogPosts) {
       fail(context, "relatedServices must contain at least one link");
     } else {
       relatedServices.forEach((service, serviceIndex) => {
-        const href = getString(getProperty(unwrap(service), "href"));
-        const label = getString(getProperty(unwrap(service), "label"));
-        if (!label?.trim()) fail(context, `relatedServices[${serviceIndex}] needs a label`);
-        if (!href?.startsWith("/") || href.startsWith("//") || href.includes("..")) {
-          fail(context, `relatedServices[${serviceIndex}] has an unsafe internal href`);
-        }
+        validateInternalLink(unwrap(service), `${context} relatedServices[${serviceIndex}]`);
       });
     }
+
+    const relatedPostSlugs = getArray(getProperty(post, "relatedPostSlugs"));
+    const linkedPosts = new Set();
+    relatedPostSlugs?.forEach((element, relatedIndex) => {
+      const target = getString(element);
+      const linkContext = `${context} relatedPostSlugs[${relatedIndex}]`;
+      if (!target || !knownSlugs.has(target)) fail(linkContext, "must reference an existing post");
+      if (target === slug || linkedPosts.has(target)) fail(linkContext, "must reference a different post only once");
+      linkedPosts.add(target);
+    });
 
     const content = getArray(getProperty(post, "content"));
     if (!content?.length) {
@@ -238,6 +252,7 @@ if (!blogPosts) {
         requiredString(object, "title", blockContext);
         validateMediaPath(src, `${blockContext} src`, [".m4v", ".mov", ".mp4", ".webm"]);
       }
+      if (type === "link") validateInternalLink(object, blockContext);
     });
   }
 }

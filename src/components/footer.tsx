@@ -3,10 +3,10 @@ import { contact, navigation } from "@/config/contact";
 import AnalyticsSettingsButton from "@/components/analytics-settings-button";
 
 const footerServices = [
-  { label: "Commercials & Brand Films", href: "/services#brand-film" },
+  { label: "Commercials & Brand Films", href: "/services/brand-film" },
   { label: "Advertising Creatives", href: "/services#advertising-creatives" },
-  { label: "Product Videos & Demos", href: "/services#product-demonstrations" },
-  { label: "AI Video Production", href: "/services#ai-video" },
+  { label: "Product Videos & Demos", href: "/services/product-video-production" },
+  { label: "AI Video Production", href: "/services/ai-video" },
   { label: "Product Photography", href: "/services#product-photography" },
 ];
 

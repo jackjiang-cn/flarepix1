@@ -43,6 +43,10 @@ export const momcozyCaseStudy: WorkCaseStudy = {
     durationSeconds: 106,
     publishedAt: "2026-06-02T05:49:12Z",
   },
+  article: {
+    href: "/blog/amazon-product-video-requirements-guide",
+    label: "Plan an Amazon listing video",
+  },
 };
 
 export const arboleafCaseStudy: WorkCaseStudy = {

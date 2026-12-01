@@ -2,6 +2,7 @@ import { cdnUrl } from "@/config/cdn";
 
 export type ContentBlock =
   | { type: "paragraph"; text: string }
+  | { type: "link"; href: string; label: string }
   | { type: "heading"; level: 2 | 3; text: string; id?: string }
   | { type: "list"; ordered?: boolean; items: string[] }
   | { type: "quote"; text: string; cite?: string }
@@ -25,6 +26,7 @@ export type BlogPost = {
   readTime: string;
   content: ContentBlock[];
   relatedServices: RelatedService[];
+  relatedPostSlugs?: string[];
   dateUpdated?: string; // YYYY-MM-DD — set when content is refreshed (feeds dateModified)
   faq?: { question: string; answer: string }[];
 };
@@ -32,6 +34,11 @@ export type BlogPost = {
 export const blogPosts: BlogPost[] = [
   {
     slug: "ai-product-images-vs-traditional-photography-amazon",
+    relatedPostSlugs: [
+      "how-we-keep-ai-product-images-accurate",
+      "ai-product-images-convert-better-2026",
+      "amazon-product-photography-requirements-2026",
+    ],
     title: "AI Product Images vs Traditional Photography for Amazon",
     date: "2026-07-31",
     excerpt:
@@ -46,7 +53,7 @@ export const blogPosts: BlogPost[] = [
     readTime: "6 min read",
     relatedServices: [
       { label: "AI Imagery", href: "/services/ai-imagery" },
-      { label: "Product Photography", href: "/services" },
+      { label: "Product Photography", href: "/services#product-photography" },
       { label: "View Our Work", href: "/work" },
     ],
     content: [
@@ -237,6 +244,11 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "how-we-keep-ai-product-images-accurate",
+    relatedPostSlugs: [
+      "ai-product-images-vs-traditional-photography-amazon",
+      "ai-product-images-convert-better-2026",
+      "prepare-products-for-photo-shoot",
+    ],
     title: "How We Keep AI Product Images Accurate",
     date: "2026-07-28",
     excerpt:
@@ -252,7 +264,7 @@ export const blogPosts: BlogPost[] = [
     relatedServices: [
       { label: "AI Imagery", href: "/services/ai-imagery" },
       { label: "AI Video", href: "/services/ai-video" },
-      { label: "Product Photography", href: "/services" },
+      { label: "Product Photography", href: "/services#product-photography" },
     ],
     content: [
       {
@@ -401,6 +413,11 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "ai-product-videos-cannot-be-fully-automated",
+    relatedPostSlugs: [
+      "hybrid-production-behind-the-scenes",
+      "amazon-product-video-requirements-guide",
+      "arboleaf-product-video-case-study",
+    ],
     title: "Why AI-Generated Product Videos Can't Be Fully Automated (And Why That Matters for Your Amazon Listing)",
     date: "2026-06-04",
     excerpt:
@@ -414,8 +431,7 @@ export const blogPosts: BlogPost[] = [
     readTime: "5 min read",
     relatedServices: [
       { label: "AI Video", href: "/services/ai-video" },
-      { label: "Brand Film", href: "/services/brand-film" },
-      { label: "AI Imagery", href: "/services/ai-imagery" },
+      { label: "Product Video Production", href: "/services/product-video-production" },
     ],
     content: [
       {
@@ -502,6 +518,11 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "hybrid-production-behind-the-scenes",
+    relatedPostSlugs: [
+      "arboleaf-product-video-case-study",
+      "amazon-product-video-requirements-guide",
+      "ai-product-videos-cannot-be-fully-automated",
+    ],
     title: "How We Shot a Real Amazon Product Video: A Behind-the-Scenes Look at Our Hybrid Production Process",
     date: "2026-06-04",
     excerpt:
@@ -514,7 +535,7 @@ export const blogPosts: BlogPost[] = [
       "FlarePix is a product visual studio working with ecommerce and Amazon brands. Our team handles studio shoots, product video, AI lifestyle imagery, and AI video from one workflow, with delivery for Amazon, Shopify, and direct-to-consumer channels.",
     readTime: "6 min read",
     relatedServices: [
-      { label: "Brand Film", href: "/services/brand-film" },
+      { label: "Product Video Production", href: "/services/product-video-production" },
       { label: "AI Video", href: "/services/ai-video" },
       { label: "Pricing", href: "/pricing" },
     ],
@@ -585,6 +606,11 @@ export const blogPosts: BlogPost[] = [
         text: "It doesn't work when you have the wrong product shot to begin with. A product shot with inaccurate color, wrong proportions, or poor lighting will produce an AI extension that amplifies those problems rather than solving them. The AI layer requires accurate source material — it extends what's there, it doesn't fix what's wrong.",
       },
       {
+        type: "link",
+        href: "/work/arboleaf-body-composition-scale",
+        label: "Watch the Arboleaf scale video filmed on a living-room set",
+      },
+      {
         type: "heading",
         level: 2,
         text: "Delivery and client response",
@@ -621,6 +647,11 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "ai-product-images-convert-better-2026",
+    relatedPostSlugs: [
+      "ai-product-images-vs-traditional-photography-amazon",
+      "how-we-keep-ai-product-images-accurate",
+      "amazon-product-photography-requirements-2026",
+    ],
     title: "AI Product Images: Why They Convert Better in 2026",
     date: "2026-06-02",
     excerpt:
@@ -749,6 +780,11 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "ghost-mannequin-vs-flat-lay",
+    relatedPostSlugs: [
+      "prepare-products-for-photo-shoot",
+      "amazon-product-photography-requirements-2026",
+      "ai-product-images-vs-traditional-photography-amazon",
+    ],
     title: "Ghost Mannequin vs Flat Lay: Which One for Your Brand?",
     date: "2026-05-25",
     excerpt:
@@ -862,6 +898,11 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "prepare-products-for-photo-shoot",
+    relatedPostSlugs: [
+      "amazon-product-photography-requirements-2026",
+      "ghost-mannequin-vs-flat-lay",
+      "ai-product-images-vs-traditional-photography-amazon",
+    ],
     title: "How to Prepare Your Products for a Photo Shoot",
     date: "2026-05-15",
     excerpt:
@@ -976,6 +1017,11 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "amazon-product-video-requirements-guide",
+    relatedPostSlugs: [
+      "arboleaf-product-video-case-study",
+      "hybrid-production-behind-the-scenes",
+      "ai-product-videos-cannot-be-fully-automated",
+    ],
     title: "Amazon Product Video Requirements: What Every Seller Needs to Know Before Hiring a Studio",
     date: "2026-06-04",
     excerpt:
@@ -1055,6 +1101,16 @@ export const blogPosts: BlogPost[] = [
         ],
       },
       {
+        type: "link",
+        href: "/work/arboleaf-body-composition-scale",
+        label: "Watch the Arboleaf Amazon listing video",
+      },
+      {
+        type: "link",
+        href: "/work/momcozy-d8-baby-bottle-washer",
+        label: "Watch the Momcozy D8 kitchen demonstration",
+      },
+      {
         type: "heading",
         level: 2,
         text: "Mistakes that kill the video before it launches",
@@ -1089,6 +1145,11 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "amazon-product-photography-requirements-2026",
+    relatedPostSlugs: [
+      "prepare-products-for-photo-shoot",
+      "ai-product-images-vs-traditional-photography-amazon",
+      "ghost-mannequin-vs-flat-lay",
+    ],
     title: "Amazon Product Photography Requirements in 2026",
     date: "2026-05-05",
     excerpt:
@@ -1208,6 +1269,10 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "arboleaf-product-video-case-study",
+    relatedPostSlugs: [
+      "hybrid-production-behind-the-scenes",
+      "amazon-product-video-requirements-guide",
+    ],
     title: "Arboleaf Body Composition Scale — Product Video Case Study",
     date: "2026-06-06",
     excerpt:
@@ -1220,8 +1285,7 @@ export const blogPosts: BlogPost[] = [
       "FlarePix is a product visual studio working with ecommerce and Amazon brands. Our team handles studio shoots, product video, AI lifestyle imagery, and AI video from one workflow, with delivery for Amazon, Shopify, and direct-to-consumer channels.",
     readTime: "5 min read",
     relatedServices: [
-      { label: "AI Video", href: "/services/ai-video" },
-      { label: "Brand Film", href: "/services/brand-film" },
+      { label: "Product Video Production", href: "/services/product-video-production" },
       { label: "Pricing", href: "/pricing" },
     ],
     content: [
@@ -1251,6 +1315,11 @@ export const blogPosts: BlogPost[] = [
         type: "video",
         src: "https://media.flarepix.com/works/video/case-studies/arboleaf-body-composition-scale-v1.mp4?v=1d95c3ca",
         title: "Arboleaf Smart Scale — FlarePix Product Video",
+      },
+      {
+        type: "link",
+        href: "/work/arboleaf-body-composition-scale",
+        label: "Open the Arboleaf product video case study",
       },
       {
         type: "paragraph",
@@ -1305,5 +1374,7 @@ export const blogPosts: BlogPost[] = [
 export const getPostBySlug = (slug: string) =>
   blogPosts.find((p) => p.slug === slug);
 
-export const getRelatedPosts = (slug: string, limit = 3) =>
-  blogPosts.filter((p) => p.slug !== slug).slice(0, limit);
+export function getRelatedPosts(slug: string, limit = 3) {
+  const relatedSlugs = getPostBySlug(slug)?.relatedPostSlugs ?? [];
+  return relatedSlugs.map(getPostBySlug).filter((post) => post !== undefined).slice(0, limit);
+}

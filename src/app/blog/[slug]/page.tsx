@@ -4,7 +4,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
-import { blogPosts, getPostBySlug, getRelatedPosts, type ContentBlock, type RelatedService } from "@/config/blog-posts";
+import { blogPosts, getPostBySlug, getRelatedPosts, type ContentBlock } from "@/config/blog-posts";
 import { cdnUrl } from "@/config/cdn";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -47,12 +47,29 @@ const formatDate = (iso: string) => {
   return d.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
 };
 
+function blogCtaHref(href: string, slug: string, medium: "internal_link" | "cta") {
+  const url = new URL(href, "https://www.flarepix.com");
+  url.searchParams.set("utm_source", "blog");
+  url.searchParams.set("utm_medium", medium);
+  url.searchParams.set("utm_content", slug);
+  url.searchParams.set("utm_campaign", "blog_cta");
+  return `${url.pathname}${url.search}${url.hash}`;
+}
+
 const renderBlock = (block: ContentBlock, i: number) => {
   switch (block.type) {
     case "paragraph":
       return (
         <p key={i} className="mt-5 text-base leading-relaxed text-[var(--muted)] sm:text-lg">
           {block.text}
+        </p>
+      );
+    case "link":
+      return (
+        <p key={i} className="mt-5 text-base leading-relaxed sm:text-lg">
+          <Link href={block.href} className="font-semibold underline underline-offset-4 hover:text-[#896333]">
+            {block.label}
+          </Link>
         </p>
       );
     case "heading":
@@ -270,10 +287,10 @@ export default async function BlogPostPage({ params }: Props) {
                 Related services
               </p>
               <div className="mt-3 flex flex-wrap gap-2">
-                {post.relatedServices.map((s: RelatedService) => (
+                {post.relatedServices.map((s) => (
                   <Link
                     key={s.href}
-                    href={`${s.href}?utm_source=blog&utm_medium=internal_link&utm_content=${post.slug}&utm_campaign=blog_cta`}
+                    href={blogCtaHref(s.href, post.slug, "internal_link")}
                     className="rounded-full border border-black/[0.12] bg-[var(--background)] px-4 py-2 text-sm font-medium text-[var(--foreground)] transition-colors hover:border-[var(--amber)] hover:text-[var(--amber)]"
                   >
                     {s.label}
@@ -290,7 +307,7 @@ export default async function BlogPostPage({ params }: Props) {
             </p>
             <div className="mt-6">
               <Link
-                href={`/contact?utm_source=blog&utm_medium=cta&utm_content=${post.slug}&utm_campaign=blog_cta`}
+                href={blogCtaHref("/contact", post.slug, "cta")}
                 className="inline-flex items-center justify-center rounded-lg bg-[var(--amber)] px-7 py-3 text-sm font-medium text-black transition-colors hover:bg-[#a37e4a]"
               >
                 Get a quote
