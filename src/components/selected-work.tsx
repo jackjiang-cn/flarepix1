@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { resolvePosterUrl } from "@/config/cdn";
 import { homepageVideos } from "@/config/homepage-videos";
+import { newPortfolioVideo } from "@/config/new-portfolio-videos";
 import CompanionCaseCard from "./companion-case-card";
 import Lightbox from "./lightbox";
 import VideoDialogPlayer from "./video-dialog-player";
@@ -15,7 +16,8 @@ const featuredVideos = [
     category: "Product demonstration",
   },
   {
-    ...homepageVideos.donnerDrums,
+    ...newPortfolioVideo("dreame-r20-tanglex-cordless-vacuum"),
+    poster: "/media/home-dreame-r20-v1.webp",
     category: "Product commercial",
   },
   {
