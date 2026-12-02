@@ -55,6 +55,19 @@ const featuredWork = [
   },
 ] as const;
 
+const laterVideoSources = new Set([
+  homepageVideos.donnerDrums.src,
+  homepageVideos.aiToaster.src,
+]);
+const otherWorkVideos = workVideos.filter(({ src }) => !laterVideoSources.has(src));
+const laterWorkVideos = workVideos.filter(({ src }) => laterVideoSources.has(src));
+const insertionIndex = Math.ceil(otherWorkVideos.length * 2 / 3);
+const browseWorkVideos = [
+  ...otherWorkVideos.slice(0, insertionIndex),
+  ...laterWorkVideos,
+  ...otherWorkVideos.slice(insertionIndex),
+];
+
 const photographyPreview = [
   { label: "Fashion", href: "/work?category=womens-fashion", src: "/works/photo/womens-fashion/womens-fashion_19.jpg", alt: "Fashion photography preview" },
   { label: "Accessories", href: "/work?category=accessories", src: "/works/photo/accessories/accessories_1.jpg", alt: "Accessory photography preview" },
@@ -161,7 +174,7 @@ export default async function WorkPage({ searchParams }: { searchParams: Promise
               </div>
             </section>
 
-            <WorkVideoGallery key={params.videotype} videos={workVideos} initialFilter={params.videotype} />
+            <WorkVideoGallery key={params.videotype} videos={browseWorkVideos} initialFilter={params.videotype} />
 
             <section id="photography-work" className="border-t border-[#1b3b2f]/15 py-16 sm:py-20" aria-labelledby="photography-work-title">
               <div className="mx-auto max-w-7xl px-6">
