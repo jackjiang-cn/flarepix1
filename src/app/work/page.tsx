@@ -11,6 +11,7 @@ import { photoSources } from "@/config/photo-sources";
 import { aiWorkVideos, workVideos, workVideosForCategory } from "@/config/work-videos";
 import { cdnUrl } from "@/config/cdn";
 import { homepageVideos } from "@/config/homepage-videos";
+import { newPortfolioVideo } from "@/config/new-portfolio-videos";
 import { workCasePath, workCaseStudies } from "@/config/work-case-studies";
 
 export const metadata: Metadata = {
@@ -44,13 +45,13 @@ const featuredWork = [
     featuredCut: "1:51 · 16:9",
   },
   {
-    ...homepageVideos.donnerDrums,
+    ...newPortfolioVideo("sweekar-interactive-digital-pet"),
     type: "Product commercial",
     description:
-      "A drummer puts the Donner electronic kit through a full performance in a white studio.",
+      "Three owners get to know Sweekar, a pocket-sized digital pet that grows through everyday interactions.",
     approach:
-      "The edit cuts between the full kit and close-ups of the drummer’s hands, cymbals, and pads to follow the rhythm.",
-    featuredCut: "0:56 · 16:9",
+      "On-screen day markers track the pet’s growth. Close-ups show its changing expressions and interchangeable outfits.",
+    featuredCut: "2:46 · 16:9",
   },
 ] as const;
 
