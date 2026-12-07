@@ -19,7 +19,7 @@ export const homepageVideos = {
   robotDog: withPoster("companion-robot-dog", "/media/home-companion-robot-dog-v1.webp"),
   quickNBody: {
     title: "Quick N Body Fitness Commercial",
-    src: "/works/brand-film/QuiikBody-Fitness-Equipment-Commercial-4K.mp4",
+    src: "/works/brand-film/quiikbody-fitness-commercial-4k-hls-v1.mp4",
     poster: "/home-commercials-brand-films-v2.webp",
     hlsSrc: "/media/quick-n-body/v2/master.m3u8",
   },
