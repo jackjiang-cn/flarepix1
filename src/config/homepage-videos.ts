@@ -19,9 +19,9 @@ export const homepageVideos = {
   robotDog: withPoster("companion-robot-dog", "/media/home-companion-robot-dog-v1.webp"),
   quickNBody: {
     title: "Quick N Body Fitness Commercial",
-    src: "/works/brand-film/brand-film-07.m4v",
+    src: "/works/brand-film/QuiikBody-Fitness-Equipment-Commercial-4K.mp4",
     poster: "/home-commercials-brand-films-v2.webp",
-    hlsSrc: "/media/quick-n-body/v1/master.m3u8",
+    hlsSrc: "/media/quick-n-body/v2/master.m3u8",
   },
   aiBabyBlanket: withPoster("ai-lets-make-baby-muslin-blanket", "/media/home-ai-baby-muslin-blanket-v1.webp"),
   aiToaster: withPoster("ai-long-slot-touchscreen-toaster", "/media/home-ai-touchscreen-toaster-v1.webp"),

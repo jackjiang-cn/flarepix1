@@ -1,6 +1,15 @@
 import type { NextConfig } from "next";
+import { cdnUrl } from "./src/config/cdn";
 
 const nextConfig: NextConfig = {
+  async rewrites() {
+    return [
+      {
+        source: "/media/quick-n-body/v2/quiikbody-fitness-commercial-4k-hls-v1.mp4",
+        destination: cdnUrl("/works/brand-film/quiikbody-fitness-commercial-4k-hls-v1.mp4"),
+      },
+    ];
+  },
   async headers() {
     return [
       {
