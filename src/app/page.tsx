@@ -11,6 +11,7 @@ import WhyUs from "@/components/why-us";
 import FaqSection from "@/components/faq-section";
 import TrustSignals from "@/components/trust-signals";
 import Footer from "@/components/footer";
+import WhatsAppLink from "@/components/whatsapp-link";
 
 const title = "Product Video Production for Consumer Brands | FlarePix";
 const description =
@@ -52,6 +53,7 @@ export default function Home() {
         <TrustSignals />
       </main>
       <Footer />
+      <WhatsAppLink placement="floating" />
     </>
   );
 }

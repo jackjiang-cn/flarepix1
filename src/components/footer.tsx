@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { contact, navigation } from "@/config/contact";
 import AnalyticsSettingsButton from "@/components/analytics-settings-button";
+import WhatsAppLink from "@/components/whatsapp-link";
 
 const footerServices = [
   { label: "Commercials & Brand Films", href: "/services/brand-film" },
@@ -101,6 +102,7 @@ export default function Footer() {
                 </a>
               ))}
             </nav>
+            <WhatsAppLink placement="footer" />
           </div>
         </div>
 
