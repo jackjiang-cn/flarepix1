@@ -26,6 +26,10 @@ export const gagakuCarrierCase = {
         src: cdnUrl(`${videoRoot}/gagaku-baby-carrier-living-room-bts-v1.mp4`),
         duration: "0:24",
       },
+      finishedScene: {
+        src: cdnUrl(`${videoRoot}/gagaku-baby-carrier-living-room-finished-v1.mp4`),
+        duration: "0:11",
+      },
       description: "We started wide to show the mother moving through the room with the carrier. On the sofa, a closer angle keeps the baby’s reaction and the front of the carrier in view.",
       onSet: {
         src: `${frameRoot}/gagaku-baby-carrier-living-room-on-set-v1.webp`,
@@ -44,6 +48,10 @@ export const gagakuCarrierCase = {
       behindTheScenes: {
         src: cdnUrl(`${videoRoot}/gagaku-baby-carrier-kitchen-bts-v1.mp4`),
         duration: "0:24",
+      },
+      finishedScene: {
+        src: cdnUrl(`${videoRoot}/gagaku-baby-carrier-kitchen-finished-v1.mp4`),
+        duration: "0:07",
       },
       description: "A wide shot establishes the kitchen. The edit cuts closer during food prep so the mother’s hands and the carrier can be seen together.",
       onSet: {

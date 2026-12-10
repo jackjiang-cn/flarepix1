@@ -15,6 +15,7 @@ export default function GagakuCarrierDetails() {
               <SceneFrames
                 scene={scene}
                 onSetLabel={`Behind the Scenes · ${scene.behindTheScenes.duration}`}
+                finishedLabel={`Finished Scene · ${scene.finishedScene.duration}`}
                 onSetPreview={(
                   <ServiceVideoPreview
                     title={`${scene.title} behind the scenes`}
@@ -22,6 +23,15 @@ export default function GagakuCarrierDetails() {
                     poster={scene.onSet.src}
                     lazyPoster
                     casePlayback={{ slug: gagakuCarrierCase.slug, version: `bts-${scene.id}`, placement: "case_page" }}
+                  />
+                )}
+                finishedPreview={(
+                  <ServiceVideoPreview
+                    title={`${scene.title} finished scene`}
+                    src={scene.finishedScene.src}
+                    poster={scene.finished.src}
+                    lazyPoster
+                    casePlayback={{ slug: gagakuCarrierCase.slug, version: `finished-${scene.id}`, placement: "case_page" }}
                   />
                 )}
               />
