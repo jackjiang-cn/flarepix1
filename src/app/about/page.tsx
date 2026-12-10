@@ -4,9 +4,9 @@ import Link from "next/link";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
 import ServiceVideoPreview from "@/components/service-video-preview";
-import { brandFilm02Web, cdnUrl } from "@/config/cdn";
+import { brandFilm02Web } from "@/config/cdn";
 import { companionRobotCase } from "@/config/companion-robot-case";
-import { arboleafCaseStudy, workCasePath } from "@/config/work-case-studies";
+import { aDayAtPlayAnchor } from "@/config/work-videos";
 
 const description =
   "FlarePix is a Qingdao-based video and visual production studio for consumer brands and ecommerce teams, creating commercials, advertising creatives, product demonstrations, photography, and AI video.";
@@ -169,23 +169,23 @@ export default function AboutPage() {
               <div>
                 <h2 id="team-title" className="max-w-md text-3xl font-semibold tracking-[-0.045em] sm:text-4xl">How We Film in Qingdao</h2>
                 <p className="mt-5 max-w-md text-base leading-relaxed text-[var(--muted)]">
-                  For the Arboleaf body composition scale, we set the camera at floor level to show the electrodes, display, and handle clearly. We filmed on a living-room set to show the scale in a familiar setting.
+                  For A Day at Play, we framed the mother and both children together on the sofa. The wider shot lets you see what each child is doing and how they react to one another.
                 </p>
-                <Link href={workCasePath(arboleafCaseStudy.slug)} className="mt-6 inline-flex min-h-11 items-center gap-2 border-b border-[var(--foreground)] text-sm font-semibold hover:text-[#896333] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--foreground)]">
-                  Watch the Arboleaf Product Video <span aria-hidden="true">↗</span>
+                <Link href={`/work?videotype=film#${aDayAtPlayAnchor}`} className="mt-6 inline-flex min-h-11 items-center gap-2 border-b border-[var(--foreground)] text-sm font-semibold hover:text-[#896333] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--foreground)]">
+                  Watch A Day at Play <span aria-hidden="true">↗</span>
                 </Link>
               </div>
               <figure>
                 <div className="relative aspect-video overflow-hidden rounded-md bg-[#d8d6cc]">
                   <Image
-                    src={cdnUrl("/works/Case screenshots/Arboleaf-Smart-Scale-compressed.jpg")}
-                    alt="The Arboleaf scale beside a yoga mat on the living-room set"
+                    src="/media/cases/a-day-at-play/family-sofa-v1.webp"
+                    alt="A mother leans over the sofa as her daughter and son play together."
                     fill
                     sizes="(min-width: 1280px) 700px, (min-width: 1024px) 55vw, 100vw"
                     className="object-cover"
                   />
                 </div>
-                <figcaption className="mt-3 text-xs uppercase tracking-[0.14em] text-[var(--muted)]">Frame from the finished Arboleaf product video</figcaption>
+                <figcaption className="mt-3 text-xs uppercase tracking-[0.14em] text-[var(--muted)]">Frame from A Day at Play</figcaption>
               </figure>
             </div>
             <ol className="mt-12 grid gap-7 border-t border-[#1b3b2f]/20 pt-8 md:grid-cols-3">

@@ -6,6 +6,8 @@ import { newPortfolioVideo } from "./new-portfolio-videos";
 import { portfolioVideoDetails, portfolioVideoSource } from "./portfolio-videos";
 import { arboleafCaseStudy } from "./work-case-studies";
 
+export const aDayAtPlayAnchor = "a-day-at-play";
+
 export type WorkVideoType = "film" | "advertising" | "demonstration" | "ai";
 
 type VideoDetails = {
@@ -13,6 +15,7 @@ type VideoDetails = {
   types: readonly WorkVideoType[];
   poster?: string;
   preferredSource?: string;
+  anchorId?: string;
 };
 
 export type WorkVideo = {
@@ -21,6 +24,7 @@ export type WorkVideo = {
   category: string;
   src: string;
   poster: string;
+  anchorId?: string;
 };
 
 const featuredPosters = new Map<string, string>(
@@ -92,6 +96,7 @@ const existingVideos: Record<string, VideoDetails> = {
   },
   "/works/video/Kids & Toys/product-video-13.m4v": {
     title: "A Day at Play",
+    anchorId: aDayAtPlayAnchor,
     types: ["film", "advertising"],
     poster: "/work-a-day-at-play-v1.webp",
   },
@@ -181,6 +186,7 @@ function productWorkVideo(src: string, category: string): WorkVideo {
     category,
     src: playbackSource,
     poster: featuredPosters.get(playbackSource) ?? details.poster ?? posterFor(src),
+    anchorId: details.anchorId,
   };
 }
 
