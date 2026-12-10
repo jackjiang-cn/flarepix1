@@ -169,7 +169,7 @@ export default function AboutPage() {
               <div>
                 <h2 id="team-title" className="max-w-md text-3xl font-semibold tracking-[-0.045em] sm:text-4xl">How We Film in Qingdao</h2>
                 <p className="mt-5 max-w-md text-base leading-relaxed text-[var(--muted)]">
-                  For A Day at Play, we framed the mother and both children together on the sofa. The wider shot lets you see what each child is doing and how they react to one another.
+                  For A Day at Play, we moved in close to catch the girl’s laugh as she played. The soft background draws attention to her expression and the toy in the foreground.
                 </p>
                 <Link href={`/work?videotype=film#${aDayAtPlayAnchor}`} className="mt-6 inline-flex min-h-11 items-center gap-2 border-b border-[var(--foreground)] text-sm font-semibold hover:text-[#896333] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--foreground)]">
                   Watch A Day at Play <span aria-hidden="true">↗</span>
@@ -178,8 +178,8 @@ export default function AboutPage() {
               <figure>
                 <div className="relative aspect-video overflow-hidden rounded-md bg-[#d8d6cc]">
                   <Image
-                    src="/media/cases/a-day-at-play/family-sofa-v1.webp"
-                    alt="A mother leans over the sofa as her daughter and son play together."
+                    src="/media/cases/a-day-at-play/child-laughing-v1.webp"
+                    alt="A girl laughs while playing with a pink toy in A Day at Play."
                     fill
                     sizes="(min-width: 1280px) 700px, (min-width: 1024px) 55vw, 100vw"
                     className="object-cover"
