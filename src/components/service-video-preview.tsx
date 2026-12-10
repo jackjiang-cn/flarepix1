@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { trackWorkCasePlayback, type WorkCasePlayback } from "@/lib/analytics";
 import { useRef, useState } from "react";
 import { cdnUrl, resolvePosterUrl } from "@/config/cdn";
 
@@ -8,15 +9,17 @@ type Props = {
   title: string;
   src: string;
   poster: string;
+  casePlayback?: WorkCasePlayback;
   lazyPoster?: boolean;
 };
 
 type PlaybackState = "idle" | "loading" | "playing" | "error";
 
-export default function ServiceVideoPreview({ title, src, poster, lazyPoster = false }: Props) {
+export default function ServiceVideoPreview({ title, src, poster, lazyPoster = false, casePlayback }: Props) {
   const [playbackState, setPlaybackState] = useState<PlaybackState>("idle");
   const videoRef = useRef<HTMLVideoElement>(null);
   const playbackAttempt = useRef(0);
+  const reportedPlayback = useRef(false);
   const posterUrl = resolvePosterUrl(poster);
   const loading = playbackState === "loading";
   const failed = playbackState === "error";
@@ -54,6 +57,11 @@ export default function ServiceVideoPreview({ title, src, poster, lazyPoster = f
         playsInline
         preload="none"
         poster={lazyPoster ? undefined : posterUrl}
+        onPlaying={() => {
+          if (!casePlayback || reportedPlayback.current) return;
+          reportedPlayback.current = true;
+          trackWorkCasePlayback(casePlayback);
+        }}
         onError={showPlaybackError}
         className={`h-full w-full bg-black ${playbackState === "playing" ? "object-contain" : "object-cover"}`}
       >

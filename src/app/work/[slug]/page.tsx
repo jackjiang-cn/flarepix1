@@ -4,8 +4,11 @@ import { notFound } from "next/navigation";
 import CompanionRobotCase from "@/components/companion-robot-case";
 import CtaButton from "@/components/cta-button";
 import Footer from "@/components/footer";
+import GagakuCarrierDetails from "@/components/gagaku-carrier-details";
+import ServiceVideoPreview from "@/components/service-video-preview";
 import Header from "@/components/header";
 import { companionRobotCase } from "@/config/companion-robot-case";
+import { gagakuCarrierCase } from "@/config/gagaku-carrier-case";
 import { workCasePath, workCaseStudies, workSiteUrl } from "@/config/work-case-studies";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -27,7 +30,8 @@ async function getCaseStudy(params: Props["params"]) {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const project = await getCaseStudy(params);
   const url = `${workSiteUrl}${workCasePath(project.slug)}`;
-  const title = project.slug === companionRobotCase.slug ? `${project.title} | FlarePix` : `${project.title} Video | FlarePix`;
+  const isCommercial = project.slug === companionRobotCase.slug || project.slug === gagakuCarrierCase.slug;
+  const title = `${project.title}${isCommercial ? "" : " Video"} | FlarePix`;
   const poster = new URL(project.video.poster, workSiteUrl).href;
 
   return {
@@ -54,6 +58,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function WorkCaseStudyPage({ params }: Props) {
   const project = await getCaseStudy(params);
   const { video } = project;
+  const isGagakuCarrier = project.slug === gagakuCarrierCase.slug;
   const url = `${workSiteUrl}${workCasePath(project.slug)}`;
   const schema = [
     {
@@ -103,41 +108,54 @@ export default async function WorkCaseStudyPage({ params }: Props) {
         <h1 className="mb-5 mt-4 max-w-4xl text-[clamp(2.1rem,5vw,4rem)] font-semibold leading-[1.06] tracking-[-0.055em] sm:mb-7">
           {project.title}
         </h1>
-        <video
-          controls
-          playsInline
-          preload="none"
-          poster={video.poster}
-          width={video.width}
-          height={video.height}
-          aria-label={project.title}
-          style={{ aspectRatio: `${video.width} / ${video.height}` }}
-          className="block h-auto w-full max-w-[60rem] rounded-md bg-[#142e25] object-contain focus-visible:outline-2 focus-visible:outline-offset-4"
-        >
-          <source src={video.src} type="video/mp4" />
-          Your browser does not support video playback.
-        </video>
+        {isGagakuCarrier ? (
+          <div className="max-w-[60rem]">
+            <ServiceVideoPreview
+              title={project.title}
+              src={video.src}
+              poster={video.poster}
+              casePlayback={{ slug: project.slug, version: "main", placement: "case_page" }}
+            />
+          </div>
+        ) : (
+          <video
+            controls
+            playsInline
+            preload="none"
+            poster={video.poster}
+            width={video.width}
+            height={video.height}
+            aria-label={project.title}
+            style={{ aspectRatio: `${video.width} / ${video.height}` }}
+            className="block h-auto w-full max-w-[60rem] rounded-md bg-[#142e25] object-contain focus-visible:outline-2 focus-visible:outline-offset-4"
+          >
+            <source src={video.src} type="video/mp4" />
+            Your browser does not support video playback.
+          </video>
+        )}
         <p className="mt-5 max-w-3xl text-base leading-relaxed text-[var(--muted)] sm:text-lg">{project.summary}</p>
 
-        <section className="mt-12 max-w-[60rem] border-t border-[#1b3b2f]/15 pt-8 sm:mt-14" aria-labelledby="production-approach">
-          <h2 id="production-approach" className="text-2xl font-semibold tracking-[-0.035em] sm:text-3xl">Production approach</h2>
-          <div className="mt-5 grid gap-6 sm:grid-cols-2 sm:gap-10">
-            {project.approach.map((step) => (
-              <div key={step.title}>
-                <h3 className="text-lg font-semibold">{step.title}</h3>
-                <p className="mt-2 leading-relaxed text-[var(--muted)]">{step.description}</p>
-              </div>
-            ))}
-          </div>
-          {project.article && (
-            <Link href={project.article.href} className="mt-6 inline-flex min-h-10 items-center text-sm font-semibold underline underline-offset-4 hover:text-[#896333]">
-              {project.article.label}
-            </Link>
-          )}
-        </section>
+        {isGagakuCarrier ? <GagakuCarrierDetails /> : (
+          <section className="mt-12 max-w-[60rem] border-t border-[#1b3b2f]/15 pt-8 sm:mt-14" aria-labelledby="production-approach">
+            <h2 id="production-approach" className="text-2xl font-semibold tracking-[-0.035em] sm:text-3xl">Production approach</h2>
+            <div className="mt-5 grid gap-6 sm:grid-cols-2 sm:gap-10">
+              {project.approach.map((step) => (
+                <div key={step.title}>
+                  <h3 className="text-lg font-semibold">{step.title}</h3>
+                  <p className="mt-2 leading-relaxed text-[var(--muted)]">{step.description}</p>
+                </div>
+              ))}
+            </div>
+            {project.article && (
+              <Link href={project.article.href} className="mt-6 inline-flex min-h-10 items-center text-sm font-semibold underline underline-offset-4 hover:text-[#896333]">
+                {project.article.label}
+              </Link>
+            )}
+          </section>
+        )}
 
         <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3">
-          <CtaButton href="/contact">Discuss a Product Video</CtaButton>
+          <CtaButton href={isGagakuCarrier ? `/contact?case_study=${project.slug}` : "/contact"}>Discuss a Product Video</CtaButton>
           <Link href="/services/product-video-production" className="inline-flex min-h-10 items-center text-sm font-semibold underline underline-offset-4 hover:text-[#896333]">
             Explore product video production
           </Link>

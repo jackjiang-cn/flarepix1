@@ -6,13 +6,14 @@ import Footer from "@/components/footer";
 import PhotoGallery from "@/components/photo-gallery";
 import ServiceVideoPreview from "@/components/service-video-preview";
 import WorkVideoGallery from "@/components/work-video-gallery";
+import WorkCaseLink from "@/components/work-case-link";
 import { legacyOtherVideoCategory, photoCategories, videoProductionCategories } from "@/config/categories";
 import { photoSources } from "@/config/photo-sources";
 import { aiWorkVideos, workVideos, workVideosForCategory } from "@/config/work-videos";
 import { cdnUrl } from "@/config/cdn";
 import { homepageVideos } from "@/config/homepage-videos";
 import { newPortfolioVideo } from "@/config/new-portfolio-videos";
-import { workCasePath, workCaseStudies } from "@/config/work-case-studies";
+import { featuredWorkCaseStudies, workCasePath } from "@/config/work-case-studies";
 
 export const metadata: Metadata = {
   title: "Selected Work | FlarePix",
@@ -158,16 +159,16 @@ export default async function WorkPage({ searchParams }: { searchParams: Promise
             <section id="video-case-studies" className="mx-auto max-w-7xl scroll-mt-24 px-6 pb-16 sm:pb-20" aria-labelledby="video-case-studies-title">
               <h2 id="video-case-studies-title" className="text-3xl font-semibold tracking-[-0.045em] sm:text-4xl">Video Case Studies</h2>
               <div className="mt-6 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-                {workCaseStudies.map((project) => (
+                {featuredWorkCaseStudies.map((project) => (
                   <article key={project.slug}>
-                    <Link href={workCasePath(project.slug)} className="group block rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--foreground)]">
+                    <WorkCaseLink href={workCasePath(project.slug)} slug={project.slug} placement="work_case_studies" className="group block rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--foreground)]">
                       <div className="relative aspect-video overflow-hidden rounded-md bg-[#d8d6cc]">
                         <Image src={project.video.poster} alt="" fill unoptimized loading="lazy" className="object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.035]" />
                       </div>
                       <h3 className="mt-4 flex justify-between gap-3 text-xl font-semibold tracking-[-0.025em] group-hover:underline group-hover:underline-offset-4">
                         {project.title} <span aria-hidden="true">↗</span>
                       </h3>
-                    </Link>
+                    </WorkCaseLink>
                     <p className="mt-2 max-w-lg text-sm leading-relaxed text-[var(--muted)] sm:text-base">{project.summary}</p>
                   </article>
                 ))}

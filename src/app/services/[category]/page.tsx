@@ -7,6 +7,7 @@ import CtaButton from "@/components/cta-button";
 import GalleryLightbox from "@/components/gallery-lightbox";
 import { photoCategories, videoProductionCategories } from "@/config/categories";
 import { photoSources } from "@/config/photo-sources";
+import { gagakuCarrierCase } from "@/config/gagaku-carrier-case";
 import { workVideosForCategory } from "@/config/work-videos";
 
 export function generateStaticParams() {
@@ -144,7 +145,15 @@ export default async function CategoryPage({
           ) : (
             <>
               <GalleryLightbox
-                items={displayVideos.slice(0, 6).map(({ src, title, poster }) => ({ src, type: "video" as const, title, poster }))}
+                items={displayVideos.slice(0, 6).map(({ src, title, poster }) => ({
+                  src,
+                  type: "video" as const,
+                  title,
+                  poster,
+                  ...(src === gagakuCarrierCase.video.src && {
+                    caseStudy: { slug: gagakuCarrierCase.slug, href: gagakuCarrierCase.href, placement: "baby_and_kids" },
+                  }),
+                }))}
               />
               {displayVideos.length > 6 && (
                 <Link href={`/work?videocategory=${category}`} className="mt-5 inline-flex text-sm font-semibold underline underline-offset-4 hover:text-[#896333]">

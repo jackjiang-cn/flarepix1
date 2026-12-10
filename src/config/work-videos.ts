@@ -1,5 +1,6 @@
 import { legacyOtherVideoCategory, videoProductionCategories, videoProductionSources } from "./categories";
 import { brandFilm02Web, industryVideos, posterFor } from "./cdn";
+import { gagakuCarrierCase } from "./gagaku-carrier-case";
 import { homepageVideos } from "./homepage-videos";
 import { newPortfolioVideo } from "./new-portfolio-videos";
 import { portfolioVideoDetails, portfolioVideoSource } from "./portfolio-videos";
@@ -183,10 +184,19 @@ function productWorkVideo(src: string, category: string): WorkVideo {
   };
 }
 
-const categoryVideos = new Map(videoProductionCategories.map(({ slug, label }) => [
-  slug,
-  prioritizeVideos(videoProductionSources[slug].map((src) => productWorkVideo(src, label))),
-]));
+const categoryVideos = new Map(videoProductionCategories.map(({ slug, label }) => {
+  const videos = prioritizeVideos(videoProductionSources[slug].map((src) => productWorkVideo(src, label)));
+  if (slug === "video-kids") {
+    videos.unshift({
+      title: gagakuCarrierCase.title,
+      types: ["advertising"],
+      category: label,
+      src: gagakuCarrierCase.video.src,
+      poster: gagakuCarrierCase.video.poster,
+    });
+  }
+  return [slug, videos] as const;
+}));
 
 function uniquePrioritizedVideos(videos: WorkVideo[]): WorkVideo[] {
   const uniqueVideos = new Map<string, WorkVideo>();

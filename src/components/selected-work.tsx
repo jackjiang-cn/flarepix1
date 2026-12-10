@@ -4,9 +4,11 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { resolvePosterUrl } from "@/config/cdn";
+import { companionRobotCase } from "@/config/companion-robot-case";
 import { homepageVideos } from "@/config/homepage-videos";
 import { newPortfolioVideo } from "@/config/new-portfolio-videos";
-import CompanionCaseCard from "./companion-case-card";
+import { gagakuCarrierCase } from "@/config/gagaku-carrier-case";
+import FilmedCaseCard from "./filmed-case-card";
 import Lightbox from "./lightbox";
 import VideoDialogPlayer from "./video-dialog-player";
 
@@ -49,8 +51,24 @@ export default function SelectedWork() {
             <VideoCard video={featuredVideos[2]} index={2} onSelect={setActiveIndex} />
           </div>
         </div>
-        <div id="filmed-case-study" className="mt-6 scroll-mt-24">
-          <CompanionCaseCard />
+        <div id="filmed-case-study" className="mt-6 grid scroll-mt-24 gap-5 sm:grid-cols-2">
+          <FilmedCaseCard
+            href={companionRobotCase.href}
+            title={companionRobotCase.title}
+            slug={companionRobotCase.slug}
+            placement="homepage_filmed_case"
+            scene={companionRobotCase.scenes.kitchen}
+            layout="stacked"
+          />
+          <FilmedCaseCard
+            href={`${gagakuCarrierCase.href}#behind-the-scenes`}
+            title={gagakuCarrierCase.title}
+            slug={gagakuCarrierCase.slug}
+            placement="homepage_filmed_case"
+            scene={gagakuCarrierCase.scenes.livingRoom}
+            layout="stacked"
+            onSetLabel="Behind the Scenes"
+          />
         </div>
         <div className="mt-5 border-t border-foreground/15 pt-2">
           <Link

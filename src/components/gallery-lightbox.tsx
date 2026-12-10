@@ -5,6 +5,7 @@ import Image from "next/image";
 import { cdnUrl, posterFor, resolvePosterUrl } from "@/config/cdn";
 import Lightbox from "./lightbox";
 import VideoDialogPlayer from "./video-dialog-player";
+import WorkCaseLink from "./work-case-link";
 
 type GalleryItem = {
   src: string;
@@ -14,6 +15,7 @@ type GalleryItem = {
   poster?: string;
   hlsSrc?: string;
   thumbnailPosition?: string;
+  caseStudy?: { slug: string; href: string; placement: string };
 };
 
 export default function GalleryLightbox({ items, columns = 3, masonry = false }: { items: GalleryItem[]; columns?: number; masonry?: boolean }) {
@@ -31,7 +33,7 @@ export default function GalleryLightbox({ items, columns = 3, masonry = false }:
           const previewSrc = isVideo ? resolvePosterUrl(item.poster ?? posterFor(item.src)) : cdnUrl(item.src);
           const tileShape = masonry && !isVideo ? "aspect-[4/3]" : "aspect-video";
 
-          return (
+          const tile = (
             <button
               type="button"
               key={item.src + "-" + index}
@@ -69,6 +71,22 @@ export default function GalleryLightbox({ items, columns = 3, masonry = false }:
               )}
             </button>
           );
+          if (!item.caseStudy) return tile;
+
+          return (
+            <div key={item.src}>
+              {tile}
+              <WorkCaseLink
+                href={item.caseStudy.href}
+                slug={item.caseStudy.slug}
+                placement={item.caseStudy.placement}
+                className="mt-2 inline-flex min-h-10 items-center gap-2 text-sm font-semibold underline underline-offset-4 hover:text-[#896333]"
+                aria-label={`View case study: ${item.title}`}
+              >
+                View case study <span aria-hidden="true">↗</span>
+              </WorkCaseLink>
+            </div>
+          );
         })}
       </div>
       <Lightbox
@@ -78,7 +96,14 @@ export default function GalleryLightbox({ items, columns = 3, masonry = false }:
         closeLabel={selected?.type === "video" ? "Close video" : "Close image"}
       >
         {selected?.type === "video" && (
-          <VideoDialogPlayer key={selected.src} title={label} src={selected.src} hlsSrc={selected.hlsSrc} poster={selected.poster ?? posterFor(selected.src)} />
+          <VideoDialogPlayer
+            key={selected.src}
+            title={label}
+            src={selected.src}
+            hlsSrc={selected.hlsSrc}
+            poster={selected.poster ?? posterFor(selected.src)}
+            casePlayback={selected.caseStudy && { slug: selected.caseStudy.slug, version: "main", placement: selected.caseStudy.placement }}
+          />
         )}
         {selected?.type === "image" && (
           <figure className="max-w-5xl">

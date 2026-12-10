@@ -1,5 +1,6 @@
 import { cdnUrl } from "./cdn";
 import { companionRobotCase } from "./companion-robot-case";
+import { gagakuCarrierCase } from "./gagaku-carrier-case";
 import { homepageVideos } from "./homepage-videos";
 
 export const workSiteUrl = "https://www.flarepix.com";
@@ -86,7 +87,16 @@ const companionRobotCaseStudy: WorkCaseStudy = {
   approach: Object.values(companionRobotCase.scenes).map(({ title, description }) => ({ title, description })),
 };
 
-export const workCaseStudies = [companionRobotCaseStudy, momcozyCaseStudy, arboleafCaseStudy];
+const gagakuCarrierCaseStudy: WorkCaseStudy = {
+  slug: gagakuCarrierCase.slug,
+  title: gagakuCarrierCase.title,
+  summary: gagakuCarrierCase.summary,
+  video: gagakuCarrierCase.video,
+  approach: Object.values(gagakuCarrierCase.scenes),
+};
+
+export const featuredWorkCaseStudies = [gagakuCarrierCaseStudy, companionRobotCaseStudy, arboleafCaseStudy];
+export const workCaseStudies = [...featuredWorkCaseStudies, momcozyCaseStudy];
 
 export function workCasePath(slug: string) {
   return `/work/${slug}`;

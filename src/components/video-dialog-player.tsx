@@ -2,18 +2,21 @@
 
 import { useEffect, useRef, useState } from "react";
 import type Hls from "hls.js";
+import { trackWorkCasePlayback, type WorkCasePlayback } from "@/lib/analytics";
 import { cdnUrl, resolvePosterUrl } from "@/config/cdn";
 
 type Props = {
   src: string;
   hlsSrc?: string;
   poster: string;
+  casePlayback?: WorkCasePlayback;
   title: string;
 };
 
-export default function VideoDialogPlayer({ src, hlsSrc, poster, title }: Props) {
+export default function VideoDialogPlayer({ src, hlsSrc, poster, title, casePlayback }: Props) {
   const playerRef = useRef<HTMLVideoElement>(null);
   const hlsFallbackRef = useRef<(() => void) | null>(null);
+  const reportedPlayback = useRef(false);
   const [playbackState, setPlaybackState] = useState<"loading" | "ready" | "error">("loading");
   const posterUrl = resolvePosterUrl(poster);
   const failed = playbackState === "error";
@@ -112,6 +115,11 @@ export default function VideoDialogPlayer({ src, hlsSrc, poster, title }: Props)
           preload="metadata"
           poster={posterUrl}
           onCanPlay={() => setPlaybackState((state) => state === "loading" ? "ready" : state)}
+          onPlaying={() => {
+            if (!casePlayback || reportedPlayback.current) return;
+            reportedPlayback.current = true;
+            trackWorkCasePlayback(casePlayback);
+          }}
           onError={showPlaybackError}
           className="block aspect-video max-h-[76dvh] w-full bg-black object-contain"
         >
