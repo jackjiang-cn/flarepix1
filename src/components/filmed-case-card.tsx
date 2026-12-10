@@ -10,10 +10,11 @@ type Props = {
   placement: string;
   scene: { onSet: Frame; finished: Frame };
   layout?: "inline" | "stacked";
+  onSetLabel?: string;
   className?: string;
 };
 
-export default function FilmedCaseCard({ href, title, slug, placement, scene, layout = "inline", className = "" }: Props) {
+export default function FilmedCaseCard({ href, title, slug, placement, scene, layout = "inline", onSetLabel = "On set", className = "" }: Props) {
   const isStacked = layout === "stacked";
   const layoutClass = isStacked
     ? "flex flex-col"
@@ -31,7 +32,7 @@ export default function FilmedCaseCard({ href, title, slug, placement, scene, la
     >
       <div className="grid grid-cols-2 gap-px bg-[#142d24] text-[#f4f2ec]">
         {[
-          { ...scene.onSet, label: "On set" },
+          { ...scene.onSet, label: onSetLabel },
           { ...scene.finished, label: "Finished frame" },
         ].map(({ src, alt, width, height, label }) => (
           <figure key={src} className="min-w-0">

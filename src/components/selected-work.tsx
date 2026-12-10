@@ -67,6 +67,7 @@ export default function SelectedWork() {
             placement="homepage_filmed_case"
             scene={gagakuCarrierCase.scenes.livingRoom}
             layout="stacked"
+            onSetLabel="Behind the Scenes"
           />
         </div>
         <div className="mt-5 border-t border-foreground/15 pt-2">

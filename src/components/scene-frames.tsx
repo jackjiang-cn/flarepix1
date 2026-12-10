@@ -1,27 +1,32 @@
 import Image from "next/image";
+import type { ReactNode } from "react";
 
 type SceneFrame = { src: string; alt: string; width: number; height: number };
 
-export default function SceneFrames({ scene, eager = false }: {
+export default function SceneFrames({ scene, eager = false, onSetLabel = "On set", onSetPreview }: {
   scene: { onSet: SceneFrame; finished: SceneFrame };
   eager?: boolean;
+  onSetLabel?: string;
+  onSetPreview?: ReactNode;
 }) {
   return (
     <div className="grid gap-3 sm:grid-cols-2 sm:gap-4">
       {[
-        { ...scene.onSet, label: "On set" },
-        { ...scene.finished, label: "Finished frame" },
-      ].map(({ src, alt, width, height, label }) => (
+        { ...scene.onSet, label: onSetLabel, preview: onSetPreview },
+        { ...scene.finished, label: "Finished frame", preview: undefined },
+      ].map(({ src, alt, width, height, label, preview }) => (
         <figure key={src} className="overflow-hidden rounded-md bg-black/15">
-          <Image
-            src={src}
-            alt={alt}
-            width={width}
-            height={height}
-            unoptimized
-            loading={eager ? "eager" : "lazy"}
-            className="block h-auto w-full"
-          />
+          {preview ?? (
+            <Image
+              src={src}
+              alt={alt}
+              width={width}
+              height={height}
+              unoptimized
+              loading={eager ? "eager" : "lazy"}
+              className="block h-auto w-full"
+            />
+          )}
           <figcaption className="border-t border-current/15 px-4 py-3 text-sm font-medium">{label}</figcaption>
         </figure>
       ))}

@@ -6,13 +6,25 @@ export default function GagakuCarrierDetails() {
   return (
     <>
       <section id="behind-the-scenes" className="mt-12 max-w-[60rem] scroll-mt-24 border-t border-[#1b3b2f]/15 pt-8 sm:mt-14" aria-labelledby="gagaku-approach-title">
-        <h2 id="gagaku-approach-title" className="text-2xl font-semibold tracking-[-0.035em] sm:text-3xl">From Set to Screen</h2>
+        <h2 id="gagaku-approach-title" className="text-2xl font-semibold tracking-[-0.035em] sm:text-3xl">Behind the Scenes</h2>
         <div className="mt-6 grid gap-8 sm:gap-10">
           {Object.values(gagakuCarrierCase.scenes).map((scene) => (
-            <article key={scene.title}>
+            <article key={scene.id}>
               <h3 className="text-lg font-semibold">{scene.title}</h3>
               <p className="mb-4 mt-2 max-w-3xl leading-relaxed text-[var(--muted)]">{scene.description}</p>
-              <SceneFrames scene={scene} />
+              <SceneFrames
+                scene={scene}
+                onSetLabel={`Behind the Scenes · ${scene.behindTheScenes.duration}`}
+                onSetPreview={(
+                  <ServiceVideoPreview
+                    title={`${scene.title} behind the scenes`}
+                    src={scene.behindTheScenes.src}
+                    poster={scene.onSet.src}
+                    lazyPoster
+                    casePlayback={{ slug: gagakuCarrierCase.slug, version: `bts-${scene.id}`, placement: "case_page" }}
+                  />
+                )}
+              />
             </article>
           ))}
         </div>
