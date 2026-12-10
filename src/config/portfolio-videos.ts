@@ -33,7 +33,18 @@ const catalog = Object.entries(videos).map(([slug, [title, category, type]]) => 
 
 export const portfolioVideoSource = (slug: keyof typeof videos) => videoPath(slug);
 
-const productCatalog = [...newPortfolioVideos, ...catalog];
+const productCatalog = [
+  {
+    title: "Backyard Swing & Slide Set",
+    category: "video-kids",
+    types: ["advertising"],
+    src: "/works/video/portfolio-2026-11-28/backyard-swing-set-v1.mp4",
+    poster: "/media/backyard-swing-set-v1.webp",
+    anchorId: "backyard-swing-set",
+  } as const,
+  ...newPortfolioVideos,
+  ...catalog,
+];
 
 export const portfolioVideoSources = (category: string) =>
   productCatalog.filter((video) => video.category === category).map((video) => video.src);
