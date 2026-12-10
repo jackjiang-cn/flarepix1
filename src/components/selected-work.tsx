@@ -6,7 +6,8 @@ import Link from "next/link";
 import { resolvePosterUrl } from "@/config/cdn";
 import { homepageVideos } from "@/config/homepage-videos";
 import { newPortfolioVideo } from "@/config/new-portfolio-videos";
-import CompanionCaseCard from "./companion-case-card";
+import { gagakuCarrierCase } from "@/config/gagaku-carrier-case";
+import FilmedCaseCard from "./filmed-case-card";
 import Lightbox from "./lightbox";
 import VideoDialogPlayer from "./video-dialog-player";
 
@@ -50,7 +51,13 @@ export default function SelectedWork() {
           </div>
         </div>
         <div id="filmed-case-study" className="mt-6 scroll-mt-24">
-          <CompanionCaseCard />
+          <FilmedCaseCard
+            href={`${gagakuCarrierCase.href}#behind-the-scenes`}
+            title={gagakuCarrierCase.title}
+            slug={gagakuCarrierCase.slug}
+            placement="homepage_filmed_case"
+            scene={gagakuCarrierCase.scenes.livingRoom}
+          />
         </div>
         <div className="mt-5 border-t border-foreground/15 pt-2">
           <Link
