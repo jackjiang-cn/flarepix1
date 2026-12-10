@@ -48,7 +48,7 @@ export default function WorkVideoGallery({ videos, initialFilter }: {
         </p>
         <div className="mt-5 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
           {visible.map((video) => (
-            <article key={video.src}>
+            <article key={video.src} id={video.anchorId} className={video.anchorId ? "scroll-mt-24" : undefined}>
               <ServiceVideoPreview title={video.title} src={video.src} poster={video.poster} lazyPoster />
               <div className="mt-4 flex items-start justify-between gap-4">
                 <h3 className="text-lg font-semibold tracking-[-0.025em]">{video.title}</h3>
