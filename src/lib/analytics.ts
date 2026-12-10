@@ -17,6 +17,12 @@ export function trackEvent(name: string, params: Record<string, unknown> = {}) {
   window.gtag("event", name, params);
 }
 
+export type WorkCasePlayback = { slug: string; version: string; placement: string };
+
+export function trackWorkCasePlayback({ slug, version, placement }: WorkCasePlayback) {
+  trackEvent("work_case_video_start", { case_study: slug, video_version: version, placement });
+}
+
 /**
  * Fire a lead conversion. Call this when a visitor submits the contact form.
  *
@@ -26,7 +32,7 @@ export function trackEvent(name: string, params: Record<string, unknown> = {}) {
  *  2. Direct Google Ads conversion: set
  *     NEXT_PUBLIC_GADS_CONVERSION_ID + NEXT_PUBLIC_GADS_LEAD_LABEL in .env.local.
  */
-export function trackLead(valueUsd?: number) {
+export function trackLead(valueUsd?: number, caseStudy?: string) {
   const valueParams =
     typeof valueUsd === "number" ? { value: valueUsd, currency: "USD" } : {};
 
@@ -35,6 +41,7 @@ export function trackLead(valueUsd?: number) {
       send_to: GA_MEASUREMENT_ID,
       form_type: "contact",
       lead_source: "website",
+      ...(caseStudy && { case_study: caseStudy }),
       ...valueParams,
     });
   }

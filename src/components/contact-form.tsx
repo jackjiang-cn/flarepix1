@@ -5,6 +5,7 @@ import { useRef, useState, type FormEvent } from "react";
 import { trackLead } from "@/lib/analytics";
 import { getLeadAttribution } from "@/lib/lead-attribution";
 import { contact } from "@/config/contact";
+import { gagakuCarrierCase } from "@/config/gagaku-carrier-case";
 
 const projectTypes = [
   "Commercials & Brand Films",
@@ -70,7 +71,8 @@ export default function ContactForm() {
     setStatus("sent");
 
     try {
-      trackLead();
+      const caseStudy = new URLSearchParams(window.location.search).get("case_study");
+      trackLead(undefined, caseStudy === gagakuCarrierCase.slug ? caseStudy : undefined);
     } catch {
       console.warn("Could not record the contact conversion.");
     }
