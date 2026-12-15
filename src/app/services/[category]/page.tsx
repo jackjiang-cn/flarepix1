@@ -144,6 +144,11 @@ export default async function CategoryPage({
               <Link href="/pricing#filmed-production" className="font-semibold underline underline-offset-4">See what changes the quote</Link>{" "}
               or check our <Link href="/services/product-video-production#sample-shipping" className="font-semibold underline underline-offset-4">sample shipping process</Link>.
             </p>
+            <p className="mt-3">
+              <Link href="/blog/appliance-product-video-shot-list" className="font-semibold underline underline-offset-4">
+                Watch both demos with timecodes and copy the five-shot brief
+              </Link>
+            </p>
           </section>
         )}
 

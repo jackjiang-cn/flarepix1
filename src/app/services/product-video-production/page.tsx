@@ -185,7 +185,9 @@ export default function ProductVideoProductionPage() {
           </div>
           <p className="mt-4 max-w-2xl leading-relaxed text-[var(--muted)]">
             Filming an appliance? Explore our{" "}
-            <Link className="font-semibold underline underline-offset-4" href="/services/home-kitchen">kitchen and cleaning appliance demos</Link>.
+            <Link className="font-semibold underline underline-offset-4" href="/services/home-kitchen">kitchen and cleaning appliance demos</Link>{" "}
+              or use the{" "}
+              <Link className="font-semibold underline underline-offset-4" href="/blog/appliance-product-video-shot-list">five-shot planning guide</Link>.
           </p>
           <div className="mt-6 grid gap-8 sm:grid-cols-2">
             <article className="min-w-0">
