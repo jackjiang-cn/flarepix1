@@ -16,18 +16,18 @@ type Entry = {
 const staticPages: Entry[] = [
   { path: "", priority: 1.0, changeFrequency: "weekly" },
   { path: "services", priority: 0.9, changeFrequency: "monthly" },
-  { path: "product-categories", priority: 0.7, changeFrequency: "monthly" },
+  { path: "product-categories", lastModified: "2026-12-15", priority: 0.7, changeFrequency: "monthly" },
   { path: "how-we-work", priority: 0.7, changeFrequency: "monthly" },
   { path: "services/ai-imagery", priority: 0.8, changeFrequency: "monthly" },
   { path: "services/ai-video", priority: 0.8, changeFrequency: "monthly" },
-  { path: "services/brand-film", priority: 0.8, changeFrequency: "monthly" },
-  { path: "services/product-video-production", priority: 0.8, changeFrequency: "monthly", lastModified: "2026-12-01" },
+  { path: "services/brand-film", lastModified: "2026-12-15", priority: 0.8, changeFrequency: "monthly" },
+  { path: "services/product-video-production", priority: 0.8, changeFrequency: "monthly", lastModified: "2026-12-15" },
   { path: "work", priority: 0.9, changeFrequency: "weekly" },
   { path: "about", priority: 0.7, changeFrequency: "monthly" },
   { path: "pricing", priority: 0.8, changeFrequency: "monthly" },
   { path: "contact", priority: 0.8, changeFrequency: "monthly" },
   { path: "faq", priority: 0.7, changeFrequency: "monthly" },
-  { path: "blog", priority: 0.7, changeFrequency: "weekly" },
+  { path: "blog", lastModified: "2026-12-15", priority: 0.7, changeFrequency: "weekly" },
   { path: "ai-tools", priority: 0.8, changeFrequency: "monthly" },
   { path: "privacy-policy", priority: 0.5, changeFrequency: "yearly" },
   { path: "terms", priority: 0.5, changeFrequency: "yearly" },
@@ -40,6 +40,7 @@ const photoServicePages: Entry[] = photoCategories.map((c) => ({
 }));
 
 const videoServicePages: Entry[] = videoProductionCategories.map((c) => ({
+  ...(c.slug === "home-kitchen" ? { lastModified: "2026-12-15" } : {}),
   path: `services/${c.slug}`,
   priority: 0.8,
   changeFrequency: "monthly",

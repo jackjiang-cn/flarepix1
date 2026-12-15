@@ -33,6 +33,66 @@ export type BlogPost = {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: "appliance-product-video-shot-list",
+    title: "How to Plan an Appliance Product Video in Five Shots",
+    date: "2026-12-15",
+    excerpt: "Watch a food dehydrator and a cordless vacuum in action, then use a five-shot checklist to brief your next product demo for a listing or launch.",
+    heroImage: "/works/video/portfolio-2026-11-28/fendia-food-dehydrator-v1.webp",
+    heroAlt: "A presenter positions the stainless steel Fendia food dehydrator on a kitchen counter.",
+    author: "FlarePix Studio",
+    authorRole: "Product video production",
+    authorBio: "FlarePix plans, films and edits product demonstrations and launch films for consumer brands.",
+    readTime: "3 min read",
+    relatedPostSlugs: ["amazon-product-video-requirements-guide", "arboleaf-product-video-case-study"],
+    content: [
+      {
+        type: "paragraph",
+        text: "A shopper looking at a food dehydrator might ask, “Can I slide a full tray back in without disturbing the one above it?” A photograph of the closed door leaves that question open. A hand sliding a loaded tray between two shelves can answer it in seconds.",
+      },
+      {
+        type: "paragraph",
+        text: "Start your brief with one question from a review, a return request or a support conversation. Then describe the action that would answer it with the sound off. Here are two ways to do that, followed by a shot list you can send to a studio.",
+      },
+      { type: "heading", level: 2, id: "dehydrator", text: "Fendia food dehydrator: make the spacing visible" },
+      {
+        type: "paragraph",
+        text: "Pause around 0:10. The frame holds the edge of the tray, the hand and the shelves above and below. At about 0:14, the view moves to the controls. These shots answer different questions. The first gives you a sense of the space inside. The second shows where you set the machine.",
+      },
+      { type: "video", src: "https://media.flarepix.com/works/video/portfolio-2026-11-28/fendia-food-dehydrator-v1.mp4", title: "Fendia food dehydrator demonstration" },
+      {
+        type: "paragraph",
+        text: "For a new shoot, send the tray dimensions and a photo of a typical load. Ask the crew to keep the shelf guides visible as the tray goes in. If the food changes between shots, label the elapsed time so viewers can tell when the result was filmed.",
+      },
+      { type: "heading", level: 2, id: "vacuum", text: "Dreame R20: separate the mechanism from the cleaning pass" },
+      {
+        type: "paragraph",
+        text: "Around 0:14, a close view draws attention to the brush mechanism. Around 0:26, a low angle shows the light spreading across the floor. Watch how much floor is visible ahead of the head. That space is what lets you see the effect of the light.",
+      },
+      { type: "video", src: "https://media.flarepix.com/works/video/portfolio-2026-11-28/dreame-r20-tanglex-cordless-vacuum-v1.mp4", title: "Dreame R20 TangleX cordless vacuum commercial" },
+      {
+        type: "paragraph",
+        text: "If your main selling point is pickup, plan a separate continuous pass. Agree on a surface, the material to pick up and the power mode. Keep the camera still and let the vacuum exit the frame. A viewer can then compare the same patch of floor before and after the pass.",
+      },
+      { type: "heading", level: 2, id: "five-shots", text: "A five-shot brief for a 15-second product demo" },
+      { type: "paragraph", text: "Here is a sample edit for a cordless vacuum. Adjust the timing to fit the real action. A slow movement may need more screen time than a button press." },
+      { type: "list", ordered: true, items: [
+        "0–2 seconds. Establish the task. Show crumbs along the edge of a kitchen cabinet.",
+        "2–4 seconds. Show the setup. Frame the selected attachment and the hand choosing the mode.",
+        "4–9 seconds. Film the pass. Keep the same strip of floor visible as the head moves through the frame.",
+        "9–12 seconds. Hold on the result. Leave enough time to inspect the edge of the cabinet.",
+        "12–15 seconds. Identify the model. Pull back to show the full appliance and the attachment used.",
+      ] },
+      { type: "heading", level: 2, id: "sample-brief", text: "What to send before you ship a sample" },
+      { type: "quote", text: "We need a 15-second demo for our product page and a vertical edit for social. The question is whether the floor head reaches the cabinet edge. We can supply the retail unit, the standard head and our approved product copy. Please quote the two edits separately and flag any shots that need a second setup." },
+      { type: "paragraph", text: "Add a product link, target date and any claims that need approval. Include a phone photo of the actual sample so the crew can check the model, plug, accessories and markings against your listing before filming." },
+      { type: "link", href: "/services/home-kitchen", label: "Explore kitchen and cleaning appliance video production" },
+    ],
+    relatedServices: [
+      { label: "Product video production", href: "/services/product-video-production" },
+      { label: "Brand films", href: "/services/brand-film" },
+    ],
+  },
+  {
     slug: "ai-product-images-vs-traditional-photography-amazon",
     relatedPostSlugs: [
       "how-we-keep-ai-product-images-accurate",

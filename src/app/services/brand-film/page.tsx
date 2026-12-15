@@ -12,9 +12,9 @@ import { brandFilm02Web } from "@/config/cdn";
 import { brandFilmWorkVideos } from "@/config/work-videos";
 import { homepageVideos } from "@/config/homepage-videos";
 
-const title = "Brand Film Production & Commercial Video | FlarePix";
+const title = "Brand Film Production for Consumer Brands | FlarePix";
 const description =
-  "Brand film production for consumer brands and product launches. FlarePix develops the concept, films in Qingdao, and delivers the main film and agreed channel edits.";
+  "See a consumer brand film from set to final cut. Plan your product launch film, vertical edits and shoot with FlarePix, from the first brief to delivery.";
 
 export const metadata: Metadata = {
   title,
@@ -104,8 +104,7 @@ export default function BrandFilmPage() {
               Brand Film Production
             </h1>
             <p className="mt-5 max-w-lg text-base leading-relaxed text-[var(--muted)] sm:text-lg">
-              Commercials and brand films for consumer brands launching a product or building a campaign.
-              We develop the story, plan the shoot, and edit the film for the places it will run.
+              We plan and film product launches for consumer brands. Tell us where the film will run, and we’ll plan the main story and the shorter edits around the shots each channel needs.
             </p>
             <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
               <CtaButton href="/contact">Discuss a Brand Film</CtaButton>
@@ -144,6 +143,10 @@ export default function BrandFilmPage() {
               Browse brand films in Work
             </Link>
           </div>
+          <p className="mt-5 max-w-3xl leading-relaxed text-[var(--muted)]">
+            In the companion robot film, the kitchen scene keeps the actor’s reaction and the robot’s display in the same frame.
+            For a vertical cut, we’d check whether both still fit before wrapping the shoot. A separate close-up can preserve the exchange on a narrow screen.
+          </p>
           <FilmedCaseCard
             href={companionRobotCase.href}
             title={companionRobotCase.title}
@@ -171,6 +174,11 @@ export default function BrandFilmPage() {
 
         <section className="mt-16">
           <h2 className="text-2xl font-semibold tracking-[-0.035em] sm:text-3xl">Production scope and deliverables</h2>
+          <p className="mt-4 max-w-3xl leading-relaxed text-[var(--muted)]">
+            If your buyer needs to see a specific action, start with a{" "}
+            <Link href="/blog/appliance-product-video-shot-list" className="font-semibold underline underline-offset-4">five-shot appliance demo</Link>.
+            For a launch film, send the product link, the audience and the moment you want them to remember.
+          </p>
           <div className="mt-6 grid gap-8 sm:grid-cols-2">
             <div>
               <p className="text-[var(--muted)]">
