@@ -183,6 +183,10 @@ export default function ProductVideoProductionPage() {
               Browse product demonstrations
             </Link>
           </div>
+          <p className="mt-4 max-w-2xl leading-relaxed text-[var(--muted)]">
+            Filming an appliance? Explore our{" "}
+            <Link className="font-semibold underline underline-offset-4" href="/services/home-kitchen">kitchen and cleaning appliance demos</Link>.
+          </p>
           <div className="mt-6 grid gap-8 sm:grid-cols-2">
             <article className="min-w-0">
               <ServiceVideoPreview title={arboleafCaseStudy.title} src={arboleafCaseStudy.video.src} poster={arboleafCaseStudy.video.poster} lazyPoster />

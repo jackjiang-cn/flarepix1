@@ -5,7 +5,6 @@ import { useRef, useState, type FormEvent } from "react";
 import { trackLead } from "@/lib/analytics";
 import { getLeadAttribution } from "@/lib/lead-attribution";
 import { contact } from "@/config/contact";
-import { gagakuCarrierCase } from "@/config/gagaku-carrier-case";
 
 const projectTypes = [
   "Commercials & Brand Films",
@@ -20,7 +19,7 @@ const inputClass =
   "mt-2 block min-h-12 w-full rounded-md border border-[#1b3b2f]/20 bg-white px-4 py-3 text-sm text-[var(--foreground)] placeholder:text-[#78857d] focus:border-[#896333] focus:outline-2 focus:outline-offset-1 focus:outline-[#896333] disabled:opacity-50";
 const labelClass = "block text-sm font-semibold text-[var(--foreground)]";
 
-export default function ContactForm() {
+export default function ContactForm({ caseSlugs }: { caseSlugs: string[] }) {
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [errorMsg, setErrorMsg] = useState("");
   const submitting = useRef(false);
@@ -52,10 +51,10 @@ export default function ContactForm() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),
       });
-      if (!response.ok) {
-        if (response.status === 400) {
-          const body = await response.json().catch(() => null);
-          if (typeof body?.error === "string") setErrorMsg(body.error);
+      const body = await response.json().catch(() => null);
+      if (!response.ok || body?.success !== true) {
+        if (response.status === 400 && typeof body?.error === "string") {
+          setErrorMsg(body.error);
         }
         setStatus("error");
         return;
@@ -72,7 +71,7 @@ export default function ContactForm() {
 
     try {
       const caseStudy = new URLSearchParams(window.location.search).get("case_study");
-      trackLead(undefined, caseStudy === gagakuCarrierCase.slug ? caseStudy : undefined);
+      trackLead(undefined, caseStudy && caseSlugs.includes(caseStudy) ? caseStudy : undefined);
     } catch {
       console.warn("Could not record the contact conversion.");
     }

@@ -20,8 +20,10 @@ function loadGoogleTag(gaId: string, adsId: string) {
 
   googleTagInitialized = true;
   window.dataLayer = window.dataLayer || [];
-  window.gtag = (...args: unknown[]) => {
-    window.dataLayer.push(args);
+  // Google tag consumes the arguments object. Arrays are interpreted differently.
+  window.gtag = function gtag() {
+    // eslint-disable-next-line prefer-rest-params
+    window.dataLayer.push(arguments);
   };
   window.gtag("js", new Date());
   if (gaId) window.gtag("config", gaId);

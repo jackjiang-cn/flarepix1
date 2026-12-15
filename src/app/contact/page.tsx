@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
+import { workCaseStudies } from "@/config/work-case-studies";
 import ContactForm from "@/components/contact-form";
 import { contact } from "@/config/contact";
 
@@ -81,7 +82,7 @@ export default function ContactPage() {
                 </div>
                 <p className="text-xs text-[var(--muted)]">* Required fields</p>
               </div>
-              <ContactForm />
+              <ContactForm caseSlugs={workCaseStudies.map(({ slug }) => slug)} />
             </div>
 
             <aside className="rounded-md bg-[#17382d] p-7 text-[#f4f2ec] sm:p-9" aria-labelledby="brief-help-title">

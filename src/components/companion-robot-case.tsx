@@ -69,7 +69,7 @@ export default function CompanionRobotCase() {
         <p className="text-sm leading-relaxed text-[var(--muted)]">
           Filming and editing by FlarePix. Original production credited to This is it.
         </p>
-        <CtaButton href="/contact" className="min-h-11 focus-visible:outline-2 focus-visible:outline-offset-4">Discuss a Brand Film</CtaButton>
+        <CtaButton href={`/contact?case_study=${companionRobotCase.slug}`} className="min-h-11 focus-visible:outline-2 focus-visible:outline-offset-4">Discuss a Brand Film</CtaButton>
       </div>
     </main>
   );

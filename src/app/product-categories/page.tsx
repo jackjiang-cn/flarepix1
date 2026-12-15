@@ -108,6 +108,11 @@ export default function ProductCategoriesPage() {
                   <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">{category.formats}</p>
                 </div>
                 <div className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-4">
+                  {category.id === "small-appliances" && (
+                    <Link href="/services/home-kitchen" className="inline-flex min-h-9 items-center border-b border-current text-sm font-semibold hover:text-[#896333]">
+                      Kitchen and cleaning appliance videos
+                    </Link>
+                  )}
                   <Link href={category.workHref} className="inline-flex min-h-9 items-center gap-2 border-b border-[var(--foreground)] text-sm font-semibold transition-colors hover:text-[#896333] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--foreground)]">
                     View Video Work <span aria-hidden="true">↗</span>
                   </Link>
