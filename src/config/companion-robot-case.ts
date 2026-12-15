@@ -45,7 +45,7 @@ export const companionRobotCase = {
     poster: `${media}/desk-finished-film-poster.webp`,
     ...filmDimensions,
     durationSeconds: 170,
-    publishedAt: "2026-12-01",
+    publishedAt: "2026-12-01T06:18:43Z",
   },
   behindTheScenes: {
     src: cdnUrl("/works/video/case-studies/companion-robot-behind-the-scenes-v1.mp4"),

@@ -16,7 +16,7 @@ export const gagakuCarrierCase = {
     width: 1600,
     height: 900,
     durationSeconds: 42,
-    publishedAt: "2026-12-10",
+    publishedAt: "2026-12-10T07:10:54Z",
   },
   scenes: {
     livingRoom: {
