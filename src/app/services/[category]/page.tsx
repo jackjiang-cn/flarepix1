@@ -127,6 +127,26 @@ export default async function CategoryPage({
         </h1>
         <p className="mt-4 max-w-2xl text-[var(--muted)]">{cat.description}</p>
 
+        {category === "home-kitchen" && (
+          <section className="mt-10 max-w-3xl" aria-labelledby="appliance-examples">
+            <h2 id="appliance-examples" className="text-xl font-semibold">Kitchen and cleaning appliance demos</h2>
+            <p className="mt-3 leading-relaxed text-[var(--muted)]">
+              Which step does a shopper need to see? For a food dehydrator, that might be how the trays load.
+              For a cordless vacuum, it might be how the head moves under furniture.
+              Choose one action to show in your main edit and tell us where the video will run.
+            </p>
+            <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold underline-offset-4">
+              <Link className="inline-flex min-h-11 items-center underline" href="/work#fendia-food-dehydrator">Fendia Food Dehydrator</Link>
+              <Link className="inline-flex min-h-11 items-center underline" href="/work#dreame-r20-tanglex-cordless-vacuum">Dreame R20 Cordless Vacuum</Link>
+            </div>
+            <p className="mt-3 leading-relaxed text-[var(--muted)]">
+              A single-product demo with a simple studio setup starts at $720.{" "}
+              <Link href="/pricing#filmed-production" className="font-semibold underline underline-offset-4">See what changes the quote</Link>{" "}
+              or check our <Link href="/services/product-video-production#sample-shipping" className="font-semibold underline underline-offset-4">sample shipping process</Link>.
+            </p>
+          </section>
+        )}
+
         {/* Gallery */}
         <section className="mt-12">
           <h2 className="text-xl font-semibold">

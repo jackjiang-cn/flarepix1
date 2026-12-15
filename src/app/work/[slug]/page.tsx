@@ -155,7 +155,7 @@ export default async function WorkCaseStudyPage({ params }: Props) {
         )}
 
         <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3">
-          <CtaButton href={isGagakuCarrier ? `/contact?case_study=${project.slug}` : "/contact"}>Discuss a Product Video</CtaButton>
+          <CtaButton href={`/contact?case_study=${project.slug}`}>Discuss a Product Video</CtaButton>
           <Link href="/services/product-video-production" className="inline-flex min-h-10 items-center text-sm font-semibold underline underline-offset-4 hover:text-[#896333]">
             Explore product video production
           </Link>

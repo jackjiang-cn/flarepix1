@@ -52,7 +52,7 @@ export default function Home() {
         <FaqSection />
         <TrustSignals />
       </main>
-      <Footer />
+      <Footer reserveChatSpace />
       <WhatsAppLink placement="floating" />
     </>
   );

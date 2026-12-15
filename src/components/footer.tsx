@@ -29,10 +29,10 @@ const socialLinks = [
   },
 ] as const;
 
-export default function Footer() {
+export default function Footer({ reserveChatSpace = false }: { reserveChatSpace?: boolean }) {
   return (
     <footer className="border-t border-black/[0.08] bg-[var(--surface)]">
-      <div className="mx-auto max-w-7xl px-6 py-16">
+      <div className={`mx-auto max-w-7xl px-6 pt-16 ${reserveChatSpace ? "pb-[calc(6rem+env(safe-area-inset-bottom))]" : "pb-16"}`}>
         <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-4">
           {/* Brand */}
           <div className="lg:pr-8">

@@ -45,7 +45,10 @@ const newVideos = {
 export function newPortfolioVideo(slug: keyof typeof newVideos) {
   const [title, category, types, videoVersion = 1] = newVideos[slug];
   const file = `/works/video/portfolio-2026-11-28/${slug}`;
-  return { title, category, types, src: `${file}-v${videoVersion}.mp4`, poster: `${file}-v1.webp` };
+  const anchorId = slug === "dreame-r20-tanglex-cordless-vacuum" || slug === "fendia-food-dehydrator"
+    ? slug
+    : undefined;
+  return { title, category, types, anchorId, src: `${file}-v${videoVersion}.mp4`, poster: `${file}-v1.webp` };
 }
 
 export const newPortfolioVideos = (Object.keys(newVideos) as Array<keyof typeof newVideos>).map(newPortfolioVideo);
