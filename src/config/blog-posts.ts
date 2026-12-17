@@ -33,6 +33,132 @@ export type BlogPost = {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: "appliance-video-production-cost",
+    title: "How Much Does an Appliance Product Video Cost? Three Briefs for the Same Product",
+    date: "2026-12-17",
+    excerpt: "Compare a $720 filmed demo, a $1,500 ad and a $3,300 brand film using one food dehydrator. Copy a five-point brief to request comparable quotes.",
+    heroImage: "/works/video/portfolio-2026-11-28/fendia-food-dehydrator-v1.webp",
+    heroAlt: "A presenter positions the stainless steel Fendia food dehydrator on a kitchen counter.",
+    author: "FlarePix Studio",
+    authorRole: "Product video production",
+    authorBio: "FlarePix plans, films and edits product demonstrations and launch films for consumer brands.",
+    readTime: "3 min read",
+    content: [
+      {
+        type: "paragraph",
+        text: "Imagine a kitchen brand launching a food dehydrator. The ecommerce manager wants to show how a loaded tray slides into the rack. The paid social team needs a vertical ad. The founder wants a launch film that tells the story behind the product."
+      },
+      {
+        type: "paragraph",
+        text: "The same sample can appear in all three shoots. The budgets change because each team needs a different finished piece."
+      },
+      {
+        type: "heading",
+        level: 2,
+        text: "One product question · filmed demos from $720"
+      },
+      {
+        type: "paragraph",
+        text: "A shopper is looking at the gap between two trays. Will the top shelf disturb the food on the tray below?"
+      },
+      {
+        type: "paragraph",
+        text: "A clear brief might read, “Show a loaded tray sliding into the middle slot. Keep the shelf above it visible until the tray is fully seated.”"
+      },
+      {
+        type: "paragraph",
+        text: "FlarePix’s starting scope covers one product, a simple studio setup and one edited demonstration. A model, a location or a more involved demonstration needs a separate quote. If the product comes in three sizes, name the one you want filmed and flag any versions that need their own footage."
+      },
+      {
+        type: "heading",
+        level: 2,
+        text: "One ad with shorter versions · advertising creatives from $1,500"
+      },
+      {
+        type: "paragraph",
+        text: "Now the social team wants viewers to see the finished snack first, then the tray being loaded. The opening needs to work on a phone, even with the sound off."
+      },
+      {
+        type: "paragraph",
+        text: "The typical starting scope includes a focused shoot, one 30–60 second ad and three vertical cutdowns. Ask which moments will appear in each cutdown. If you need three different opening ideas filmed from scratch, flag that before the quote. Three shorter edits and three new concepts take different amounts of production time."
+      },
+      {
+        type: "heading",
+        level: 2,
+        text: "One launch story · commercials and brand films from $3,300"
+      },
+      {
+        type: "paragraph",
+        text: "Suppose the launch centers on a family turning a weekend farmers’ market haul into snacks for the week. Before filming, the team needs to decide who appears, where the story happens and how to show the passage of time."
+      },
+      {
+        type: "paragraph",
+        text: "The typical starting scope covers a concept and script, one shoot day, a main film and agreed cutdowns. Confirm casting, locations and usage in the written quote. A story that needs more than one shoot day changes the budget."
+      },
+      {
+        type: "heading",
+        level: 2,
+        text: "What to send before requesting a quote"
+      },
+      {
+        type: "paragraph",
+        text: "Copy this short brief into your project email."
+      },
+      {
+        type: "list",
+        items: [
+          "Product and sample — One dehydrator, US model, with its standard trays",
+          "Question to answer — Can I insert a loaded tray without disturbing the shelf above?",
+          "Shot that proves it — Hold the shelf guides in frame through the full insertion",
+          "Delivery — One landscape listing demo. Price vertical versions separately.",
+          "Approval — Our product manager will confirm the load and tray position before filming."
+        ]
+      },
+      {
+        type: "paragraph",
+        text: "For a cordless vacuum, replace the tray question with the detail you need to show. A shot of the floor light can demonstrate visibility. To show pickup, specify the surface, debris and power mode, and request an uninterrupted pass."
+      },
+      {
+        type: "paragraph",
+        text: "All starting budgets are in US dollars. Your final quote depends on the agreed scope."
+      },
+      {
+        type: "link",
+        href: "/services/home-kitchen",
+        label: "Explore kitchen and cleaning appliance video production"
+      },
+      {
+        type: "link",
+        href: "/blog/amazon-product-video-requirements-guide",
+        label: "Check Amazon video requirements before choosing your deliverables"
+      },
+      {
+        type: "link",
+        href: "/pricing",
+        label: "Compare current production budgets"
+      },
+      {
+        type: "link",
+        href: "/contact",
+        label: "Send your product link and the question your video needs to answer"
+      }
+    ],
+    relatedServices: [
+      {
+        label: "Product videos and demonstrations",
+        href: "/services/product-video-production"
+      },
+      {
+        label: "Commercials and brand films",
+        href: "/services/brand-film"
+      }
+    ],
+    relatedPostSlugs: [
+      "appliance-product-video-shot-list",
+      "amazon-product-video-requirements-guide"
+    ]
+  },
+  {
     slug: "appliance-product-video-shot-list",
     title: "How to Plan an Appliance Product Video in Five Shots",
     date: "2026-12-15",
