@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "node scripts/preview-qa.mjs && next build",
     "start": "next start",
     "lint": "eslint src next.config.ts eslint.config.mjs postcss.config.mjs",
     "check:content": "node scripts/validate-content.mjs",

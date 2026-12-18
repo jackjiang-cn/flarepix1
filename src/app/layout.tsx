@@ -100,8 +100,8 @@ export default function RootLayout({
           }}
         />
         {children}
-        <Analytics />
-        <AnalyticsConsent gaId={gaId} adsId={adsId} />
+        {process.env.VERCEL_ENV !== "preview" && <Analytics />}
+        {process.env.VERCEL_ENV !== "preview" && <AnalyticsConsent gaId={gaId} adsId={adsId} />}
       </body>
     </html>
   );

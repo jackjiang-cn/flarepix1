@@ -1,0 +1,120 @@
+<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>FlarePix Preview QA</title>
+<style>body{font:16px system-ui;margin:24px;background:#f6faf9;color:#14392e}button,a{padding:10px;margin:3px}pre{white-space:pre-wrap}iframe,video{width:860px;height:470px;border:none}</style>
+<h2>FlarePix Preview QA</h2>
+<div id="buttons"></div><a id="save" hidden>Save QA JSON</a><pre id="out">Ready for QA</pre><div id="screen"></div>
+<script src="/qa-hls.js"></script>
+<script>
+'use strict'
+if(!location.hostname.endsWith('.vercel.app') && location.hostname!=='127.0.0.1')throw Error('Preview only')
+const data={"paths": ["/", "/services", "/product-categories", "/how-we-work", "/services/ai-imagery", "/services/ai-video", "/services/brand-film", "/services/product-video-production", "/work", "/about", "/pricing", "/contact", "/faq", "/blog", "/ai-tools", "/privacy-policy", "/terms", "/services/womens-fashion", "/services/mens", "/services/kids", "/services/accessories", "/services/products", "/services/other", "/services/womens-underwear", "/services/sports", "/services/others", "/services/home-kitchen", "/services/video-kids", "/services/electronics", "/services/video-sports", "/services/fashion", "/services/pet-products", "/services/health-mobility", "/blog/appliance-video-production-cost", "/blog/appliance-product-video-shot-list", "/blog/ai-product-images-vs-traditional-photography-amazon", "/blog/how-we-keep-ai-product-images-accurate", "/blog/ai-product-videos-cannot-be-fully-automated", "/blog/hybrid-production-behind-the-scenes", "/blog/ai-product-images-convert-better-2026", "/blog/ghost-mannequin-vs-flat-lay", "/blog/prepare-products-for-photo-shoot", "/blog/amazon-product-video-requirements-guide", "/blog/amazon-product-photography-requirements-2026", "/blog/arboleaf-product-video-case-study", "/work/gagaku-baby-carrier", "/work/companion-robot-brand-film", "/work/arboleaf-body-composition-scale", "/work/momcozy-d8-baby-bottle-washer", "/sitemap.xml", "/robots.txt"], "files": [["/media/quick-n-body/v1/index-1080p.m3u8", 1093, "04344b171f04af0b34b472b7d56127f6464ea1b313edb0c9897ceb68a3bb1c47", "application/vnd.apple.mpegurl"], ["/media/quick-n-body/v1/index-480p.m3u8", 1069, "8b878d6f2b621b087ba925bcd12182994868c540e258642806e274b4d13c289a", "application/vnd.apple.mpegurl"], ["/media/quick-n-body/v1/index-720p.m3u8", 1069, "5368769d4aa31117a0363faa3ffb32e8cab04688de3967f0641a59275c27383e", "application/vnd.apple.mpegurl"], ["/media/quick-n-body/v1/init-1080p.mp4", 1516, "137d6aa2e413f871f446eee668b0ae963f0502edc8c2c62e2f84ebbd5fb56c3a", "video/mp4"], ["/media/quick-n-body/v1/init-480p.mp4", 1518, "299c72e20af2cad72962f8e3534fd9a73a75376661e8eb694c213bf1750405fe", "video/mp4"], ["/media/quick-n-body/v1/init-720p.mp4", 1513, "95f9a4b6e335494dc8645cd91dd253df42ce61acfb553fb4b9ca4bb6166e9c42", "video/mp4"], ["/media/quick-n-body/v1/master.m3u8", 415, "003f5a04af6738023fd5055f215a30ce79d74c09ce2dc31f69621b613cd34d5c", "application/vnd.apple.mpegurl"], ["/media/quick-n-body/v1/segment-1080p-000.m4s", 2402389, "d52c2d20e784fc1491b33a6945409c0d759c794599f19481aef82e3773a3b289", "video/iso.segment"], ["/media/quick-n-body/v1/segment-1080p-001.m4s", 2894894, "9d68fd50af7f0e85bcfb287ec0fa799dd3d1c2d975660faf922952bbd2a00a05", "video/iso.segment"], ["/media/quick-n-body/v1/segment-1080p-002.m4s", 3311048, "3fa97098fb0ba83dd960e46d874d447bea8f0f9d83a381c5e2990d6fe7b42f5d", "video/iso.segment"], ["/media/quick-n-body/v1/segment-1080p-003.m4s", 1950816, "ca38442647044b66fad2cce328ce7fe4ccfc704c323d5aec1673e4c44ca3bb91", "video/iso.segment"], ["/media/quick-n-body/v1/segment-1080p-004.m4s", 2532271, "3cfaf4a84e1eae0fa2896702e4af3ee40b12e719aed0e42d648428e5fdbe0add", "video/iso.segment"], ["/media/quick-n-body/v1/segment-1080p-005.m4s", 3842608, "77e0961d66de76803a0a382cf6a15bf3c8ffd5a144037e2c42c67a9b60ef03e4", "video/iso.segment"], ["/media/quick-n-body/v1/segment-1080p-006.m4s", 2861112, "c58b96e55308acd1ae7d5b2438d6cc7c7b43e14b746bae89538c5bd479d1a5f4", "video/iso.segment"], ["/media/quick-n-body/v1/segment-1080p-007.m4s", 4288633, "65a74150a185a2aa3dd13f3e67ce1f8658b05bd6b07b3c8e2dca6b3c55e85864", "video/iso.segment"], ["/media/quick-n-body/v1/segment-1080p-008.m4s", 3292705, "9aae8e7cee59f34b92ffabc1519db65a638fdcb17a6bda328a02e7980a4ffc93", "video/iso.segment"], ["/media/quick-n-body/v1/segment-1080p-009.m4s", 3359814, "09adc52d072a8b211af43ca802a8d6a5a00a1df456516341f76ad3ec23a922ed", "video/iso.segment"], ["/media/quick-n-body/v1/segment-1080p-010.m4s", 3247351, "ff1c07c98b2a4916762937be39a89e83549d5f7f15c5959d975215e74178a5d1", "video/iso.segment"], ["/media/quick-n-body/v1/segment-1080p-011.m4s", 3248722, "5c1a8bd49c1ffde398b54af07d2737aa045f7c86414d429736b5c848e54ce7a2", "video/iso.segment"], ["/media/quick-n-body/v1/segment-1080p-012.m4s", 3140811, "6f24ba788374c932939dc25d2499a93f9737d2c2064ee4d38bdc394125be1a2b", "video/iso.segment"], ["/media/quick-n-body/v1/segment-1080p-013.m4s", 3549420, "55ec4b3e3eb1ba6120393acfe73b13cb41a27f9a786549467748ecd22d3fe0c5", "video/iso.segment"], ["/media/quick-n-body/v1/segment-1080p-014.m4s", 3124494, "93dddae4c7b430bf990d73a50800a82156d8daff1cdf4a21b4bf91f08f790003", "video/iso.segment"], ["/media/quick-n-body/v1/segment-1080p-015.m4s", 2874307, "0e0816587f864d22202da948259ecd73cfcfe21cb5301b342ecea8f09f95291e", "video/iso.segment"], ["/media/quick-n-body/v1/segment-1080p-016.m4s", 3607618, "b5d0c04d0d75f8fee8255e38a840de56ce09638fd47c3b10ba7268d613046f9a", "video/iso.segment"], ["/media/quick-n-body/v1/segment-1080p-017.m4s", 3025738, "c5872c95051ebb707495086ed490690b7f113ad493b64e14c3ca616970abc052", "video/iso.segment"], ["/media/quick-n-body/v1/segment-1080p-018.m4s", 2895195, "6a7c65d15faa313af458cd5659a8c8c3a651709e136552e27dae81e726d6277b", "video/iso.segment"], ["/media/quick-n-body/v1/segment-1080p-019.m4s", 3217919, "f074d6164f0e69c1bb4d466a2e4b5dbdffa843ea4d4bf4dfc11fe9aa2c7a4645", "video/iso.segment"], ["/media/quick-n-body/v1/segment-1080p-020.m4s", 3043548, "c520fa0ae66b53559c2495dc0188a09c9c56dfaa9fd47728081774d90f7ebb09", "video/iso.segment"], ["/media/quick-n-body/v1/segment-1080p-021.m4s", 2415484, "705d0d48a58e2a73c07fb729106d27738177dc861074085091d8a8c405d69fa0", "video/iso.segment"], ["/media/quick-n-body/v1/segment-1080p-022.m4s", 1395335, "00e175fb3fbbed38a04067f5cade349d3e9abbec7248ddd5629de3b9adb25cb0", "video/iso.segment"], ["/media/quick-n-body/v1/segment-480p-000.m4s", 816999, "219fbb3f052819c9bf55750484dd405dfc8d25134fabe6fdabfff057f056af93", "video/iso.segment"], ["/media/quick-n-body/v1/segment-480p-001.m4s", 822840, "b78c64c4cf0d62c60cd33a3b6b07d30b9f65516e462e6030792425e986f92160", "video/iso.segment"], ["/media/quick-n-body/v1/segment-480p-002.m4s", 710659, "e4314a53e24e055f6dbf4ab61baf1b9b6c2288d4f447e7cb9e7d0189ac54711c", "video/iso.segment"], ["/media/quick-n-body/v1/segment-480p-003.m4s", 707983, "53e6c27962bbd4c79a67af19cda6735210b6817e02a581166dbb46fc0a59fd75", "video/iso.segment"], ["/media/quick-n-body/v1/segment-480p-004.m4s", 819584, "90d35eb5d1e4365daf10ddf5194718bfae916c8cec85dc6abcd304eec1a0907e", "video/iso.segment"], ["/media/quick-n-body/v1/segment-480p-005.m4s", 1049540, "e60e32c1706a3e239273a20bd786e1e12296efa90070aa94306edf120a03f606", "video/iso.segment"], ["/media/quick-n-body/v1/segment-480p-006.m4s", 728057, "da1cac5e3a2d02ef820ac7d5d1b3ae48143dedc54a6656c601085ea96e3e9c9a", "video/iso.segment"], ["/media/quick-n-body/v1/segment-480p-007.m4s", 984115, "2118b29eb0f3bdc87a851d2dc6db8c349a731e014e93c6dd6eae0716fcd83970", "video/iso.segment"], ["/media/quick-n-body/v1/segment-480p-008.m4s", 647632, "43c0071839a31da9906265354f53fff1366e060b8e56fa533f16053fcd4e2695", "video/iso.segment"], ["/media/quick-n-body/v1/segment-480p-009.m4s", 698961, "f4f9f840f04d3131f69215827091802d31ed6efb0f4cea017bbc796fd36f5d2b", "video/iso.segment"], ["/media/quick-n-body/v1/segment-480p-010.m4s", 637507, "e3ba0a9bba4cfd56e0a48192ad6ddf7a189f5b8fd4a2f9102cc9c64de73f5bb9", "video/iso.segment"], ["/media/quick-n-body/v1/segment-480p-011.m4s", 752333, "1bae70e5bd4dd2d48a9dd08a816c572cd0c476baad5b1e113ac5a5f24e616f82", "video/iso.segment"], ["/media/quick-n-body/v1/segment-480p-012.m4s", 729506, "af82ede8282c3bf6056e7caeb64891dea63577c15aa56218ef8986232c9ca830", "video/iso.segment"], ["/media/quick-n-body/v1/segment-480p-013.m4s", 808859, "f12bd9141e5674fb011cfa6c055fecfff0904a4ec7eca7ffd6f7072500391a75", "video/iso.segment"], ["/media/quick-n-body/v1/segment-480p-014.m4s", 683606, "b512b515dc7392b1f43080e60a4aba593538487bed05a0e33d041f3e3d89a796", "video/iso.segment"], ["/media/quick-n-body/v1/segment-480p-015.m4s", 685122, "acf6e60e81111998f7c21047aab9d963afb46ee23fa02d92e6e91297bfe35c2f", "video/iso.segment"], ["/media/quick-n-body/v1/segment-480p-016.m4s", 873685, "38f493c3bc2c57fc871dac1149d17387da6f1a117f42fcfa27ffeaec060d978b", "video/iso.segment"], ["/media/quick-n-body/v1/segment-480p-017.m4s", 712268, "7f29a893ea8d730f07c73b223ece3440e36d083e06623d832e4c89384d8209f8", "video/iso.segment"], ["/media/quick-n-body/v1/segment-480p-018.m4s", 702638, "1df5988cbbfb1b3e16a842e18cb8f7d0e93d95465c4c684b18b38f3c1d36866c", "video/iso.segment"], ["/media/quick-n-body/v1/segment-480p-019.m4s", 833811, "bd6b053930d4083e0d40b23e9b9098ab96089cc2817acac7a811ea59259680df", "video/iso.segment"], ["/media/quick-n-body/v1/segment-480p-020.m4s", 699652, "3a3650f7dad561ba40859c71b21599f5759abf3746f434de3e7f46a395bad414", "video/iso.segment"], ["/media/quick-n-body/v1/segment-480p-021.m4s", 621005, "6f94a74b7d5a6a0e5a7d275a378686d37af89b41279160478a2cf407977fcda3", "video/iso.segment"], ["/media/quick-n-body/v1/segment-480p-022.m4s", 205760, "175107c9690091a6305431fa6c79a9010a3452ab8f407bd95c5ebddc8d2ebc2f", "video/iso.segment"], ["/media/quick-n-body/v1/segment-720p-000.m4s", 1706973, "2b348ed23689f377614b00ad723c9dbaa6fbb08c6cb8f5f9953fba93ff3368ad", "video/iso.segment"], ["/media/quick-n-body/v1/segment-720p-001.m4s", 1727142, "f23d03c798ed1ce9f090438099c7b363f5b03363bfe07ad0196c076edf25cc9c", "video/iso.segment"], ["/media/quick-n-body/v1/segment-720p-002.m4s", 1412895, "6507d3d045f8dac2fd73b14d71263745e683b2a69cb91db802b87187035e8ec9", "video/iso.segment"], ["/media/quick-n-body/v1/segment-720p-003.m4s", 1327609, "80ba42d80856ccfb5da9c18a7c7d0a8c1fdf72e3fa80c46af353b72b527069ff", "video/iso.segment"], ["/media/quick-n-body/v1/segment-720p-004.m4s", 1655191, "6bb7ac554b1d6bd198020a4b798e7819d92015df1708a70c392765c7f12a1f42", "video/iso.segment"], ["/media/quick-n-body/v1/segment-720p-005.m4s", 2125284, "434f49e8ce46ecd9e8900cd47f9437684a0cf34f5edf9a0796ec717d33956f46", "video/iso.segment"], ["/media/quick-n-body/v1/segment-720p-006.m4s", 1436672, "878fb0dff29482e7df9ff8ec3fec4bc5d9eb45aec66966e8edb5f61503795b4f", "video/iso.segment"], ["/media/quick-n-body/v1/segment-720p-007.m4s", 2066417, "a143fa472584243c10fbbb7323b9791bffce6df37016f643877051cf0676255b", "video/iso.segment"], ["/media/quick-n-body/v1/segment-720p-008.m4s", 1338111, "1fa400a4afab922df8557a50758a65580b662ffa411811605d651ccc823809e4", "video/iso.segment"], ["/media/quick-n-body/v1/segment-720p-009.m4s", 1439940, "c2b88d15275a8269eb7f88f45075218f6fa05a4332d4f684c44d6d87b4a5a435", "video/iso.segment"], ["/media/quick-n-body/v1/segment-720p-010.m4s", 1390435, "88fbdc5ecc4b1bb94300c246e0f5939af7b960d44b95ea4f08f5d830c205df3e", "video/iso.segment"], ["/media/quick-n-body/v1/segment-720p-011.m4s", 1527316, "c7ec0fc9f0cdf844ecc5de1a9d93aeba923b5989b716519323c59230484a5c51", "video/iso.segment"], ["/media/quick-n-body/v1/segment-720p-012.m4s", 1501880, "d16d79cf44de866724135b810a4f6741169e2a907aec26a408b558db653d46f1", "video/iso.segment"], ["/media/quick-n-body/v1/segment-720p-013.m4s", 1662571, "38b49d41828b517496a82c9f4f4e98d13739842b9cebbbc16f95ff967d633981", "video/iso.segment"], ["/media/quick-n-body/v1/segment-720p-014.m4s", 1415788, "e06d3e8da5ded789016bd6621344730eed4785306313ae77bff8987ec7374e03", "video/iso.segment"], ["/media/quick-n-body/v1/segment-720p-015.m4s", 1405930, "df1809d2ea710e9c3c3968bb7a8df391c1c8fd2163dd66e2571eefe471487550", "video/iso.segment"], ["/media/quick-n-body/v1/segment-720p-016.m4s", 1774379, "f8b7f5ef1f20f94ae98630461ff40439cb8c35fefc87bed45e21fa1489b5730c", "video/iso.segment"], ["/media/quick-n-body/v1/segment-720p-017.m4s", 1439142, "c69c45bd964f04c6447201787e2fd58a79fb6fe4d11d54b02bd6baee55cbb11c", "video/iso.segment"], ["/media/quick-n-body/v1/segment-720p-018.m4s", 1438247, "fd7f15ae31d50de73a505be1c5a8d423f1121d9d7d10becebab68ad7ddc33044", "video/iso.segment"], ["/media/quick-n-body/v1/segment-720p-019.m4s", 1645038, "1401628f5be407e5ba659e9505f93e57ed9361b4dd489f311b2d62ead5f837eb", "video/iso.segment"], ["/media/quick-n-body/v1/segment-720p-020.m4s", 1451943, "e910aaa62c3175b5cb1c704b2393c23e3d135c1c88e7adf7af5c2b6295e53f88", "video/iso.segment"], ["/media/quick-n-body/v1/segment-720p-021.m4s", 1266591, "8748cc281e6260dc8e6067f11a1ed6c965c109fbbc9945224f2695fa08a1a239", "video/iso.segment"], ["/media/quick-n-body/v1/segment-720p-022.m4s", 517570, "de00d8752b74e45c8739ff7027bb4c3e6b7a687a816ef1e71e83ca2861ce5b2d", "video/iso.segment"]], "big": "/media/quick-n-body/v1/segment-1080p-007.m4s"},root='/media/quick-n-body/',mp='quiikbody-fitness-commercial-4k-hls-v1.mp4'
+const el=id=>document.getElementById(id),now=()=>Math.round(performance.now()), delay=n=>new Promise(r=>setTimeout(r,n))
+const sha=async a=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',a)),b=>b.toString(16).padStart(2,'0')).join('')
+const note=s=>el('out').textContent='QA '+s
+const log={host:location.hostname,tests:[]}
+function action(name,fn){
+ const b=document.createElement('button');b.textContent=name;el('buttons').append(b)
+ b.onclick=async()=>{
+  const items=Array.from(document.querySelectorAll('button'));items.forEach(x=>x.disabled=true)
+  const record={name,at:new Date().toISOString()};log.tests.push(record)
+  note('running '+name)
+  try{await fn(record)}catch(e){record.error=String(e)}
+  el('screen').replaceChildren()
+  const save=el('save')
+  if(save.href) URL.revokeObjectURL(save.href)
+  save.href=URL.createObjectURL(new Blob([JSON.stringify(log)],{type:'application/json'}))
+  save.download='flarepix-stage3-'+Date.now()+'.json';save.hidden=false
+  items.forEach(x=>x.disabled=false)
+  const {events,rows,assets,...brief}=record
+  note('done '+JSON.stringify(brief))
+ }
+}
+async function pool(list,n,fn){
+ let i=0
+ await Promise.all(Array.from({length:n},async()=>{while(i<list.length){let k=i++;await fn(list[k],k)}}))
+}
+action('SEO 49',async r=>{
+ r.rows=[]
+ await pool(data.paths,4,async path=>{
+  const res=await fetch(path,{signal:AbortSignal.timeout(22000)})
+  const raw=await res.text(),row={path,status:res.status,noindex:res.headers.get('x-robots-tag'),final:new URL(res.url).pathname}
+  if(path.endsWith('.txt')||path.endsWith('.xml'))row.content=raw
+  else{
+   const doc=new DOMParser().parseFromString(raw,'text/html')
+   const all=(sel,fn)=>[...doc.querySelectorAll(sel)].map(fn)
+   row.title=doc.title;row.h1=all('h1',x=>x.textContent)
+   row.meta=all('meta[name],meta[property]',x=>[x.name||x.getAttribute('property'),x.content])
+   row.links=all('link[rel=canonical],link[rel=alternate]',x=>[x.rel,x.getAttribute('href')])
+   row.ld=all('script[type="application/ld+json"]',x=>JSON.parse(x.textContent))
+   row.video=all('video,video source',x=>[x.getAttribute('src'),x.getAttribute('poster')])
+  }
+  r.rows.push(row);note('SEO '+r.rows.length)
+ })
+ r.ok=r.rows.filter(x=>x.status===200).length;r.protected=r.rows.filter(x=>x.noindex?.includes('noindex')).length
+})
+async function probe(path,range){
+ let t=now()
+ const res=await fetch(path,{headers:range?{Range:'bytes='+range}:{},cache:'no-store',signal:AbortSignal.timeout(30000)})
+ const hdr=k=>res.headers.get(k)
+ let a=await res.arrayBuffer()
+ return {path,status:res.status,bytes:a.byteLength,ms:now()-t,mime:hdr('content-type'),cache:hdr('x-vercel-cache'),cc:hdr('cache-control'),cr:hdr('content-range'),sha:await sha(a)}
+}
+action('Audit 76',async r=>{
+ r.assets=[]
+ await pool(data.files,3,async ([path,size,hash,type])=>{
+  try{let a=await probe(path);a.ok=a.bytes===size&&a.sha===hash&&a.status===200&&a.mime?.split(';')[0]===type;r.assets.push(a)}
+  catch(e){r.assets.push({path,error:String(e)})}
+  note('objects '+r.assets.length)
+ })
+ r.ok=r.assets.filter(x=>x.ok).length;r.hit=r.assets.filter(x=>x.cache==='HIT').length
+})
+action('Cache + Range',async r=>{
+ r.assets=[]
+ const path=data.big
+ for(let [p,range] of [[path],[path],[path,'0-63'],[path,'9999999-'],[root+'v1/segment-720p-099.m4s'],[root+'v2/'+mp,'0-1496'],[root+'v2/'+mp,'152204512-162102211']]){
+  let a=await probe(p,range);r.assets.push(a)
+ }
+ r.results=r.assets.map(x=>[x.status,x.cache,x.bytes,x.ms])
+})
+async function waitFor(fn,ms){
+ const t=now()
+ while(!fn()){if(now()-t>ms)throw Error('Timeout '+ms);await delay(30)}
+}
+async function play(r,path,lag,mode){
+ let win=window,v,h,t=now(),box=el('screen'),start=t
+ r.events=[]
+ function event(k,a){r.events.push([now()-t,k,a])}
+ try{
+ if(path){
+  const frame=document.createElement('iframe');frame.allow='autoplay';frame.src=path;box.append(frame)
+  const btn=()=>frame.contentDocument?.querySelector(path==='/'?'button[aria-label="Play Commercials & Brand Films sample"]':'button[aria-label*="Quick N Body" i]')
+  await waitFor(()=>btn()&&frame.contentDocument.readyState!=='loading',25000)
+  await delay(1400);win=frame.contentWindow;start=now();btn().click()
+  const find=()=>frame.contentDocument.querySelector('video[aria-label*="Quick N Body" i]')
+  await waitFor(find,8000);v=find()
+ }else{
+  v=document.createElement('video');v.muted=true;v.controls=true;box.append(v)
+  h=new Hls(mode==='bounded'?{startLevel:0,maxBufferLength:8,maxMaxBufferLength:12}:mode==='4K'?{startLevel:3,maxBufferLength:8,maxMaxBufferLength:12}:{})
+  for(let k of ['FRAG_LOADING','FRAG_LOADED','FRAG_LOAD_EMERGENCY_ABORTED','ERROR','LEVEL_SWITCHED'])h.on(Hls.Events[k],(_,d)=>event(k,[d.frag?.level,d.frag?.sn,d.details||d.level]))
+  if(mode==='4K')h.on(Hls.Events.MANIFEST_PARSED,()=>{h.loadLevel=3})
+  if(mode==='bounded')h.autoLevelCapping=2
+  h.loadSource(root+'v2/master.m3u8');h.attachMedia(v)
+ }
+ v.muted=true
+ for(let k of ['playing','waiting','stalled','seeked','error','resize'])v.addEventListener(k,()=>event(k,[v.currentTime,v.videoWidth]))
+ v.play().catch(e=>event('play',e.name))
+ await waitFor(()=>v.videoWidth&&!v.paused&&v.currentTime>0,75000)
+ r.startMs=now()-start;r.width=v.videoWidth;r.kind=v.currentSrc.startsWith('blob:')?'HLS':'file'
+ note('playing '+r.width+' at '+r.startMs)
+ await waitFor(()=>v.currentTime>=lag,16000)
+ let seek=now();v.currentTime=61;v.play().catch(()=>{})
+ await waitFor(()=>v.currentTime>61.3&&!v.paused&&!v.seeking&&v.readyState>=2,32000)
+ r.seekMs=now()-seek;r.after=v.videoWidth;r.frames=v.getVideoPlaybackQuality().totalVideoFrames;r.dropped=v.getVideoPlaybackQuality().droppedVideoFrames
+ }finally{
+  if(v)v.pause()
+  if(h)h.destroy()
+  r.assets=win.performance.getEntriesByType('resource').filter(x=>/quick-n-body|quiikbody/.test(x.name)&& (path||x.startTime>=t-1)).map(x=>[x.name.split('/').pop(),x.responseStatus,x.transferSize,x.encodedBodySize,Math.round(x.duration)])
+  r.bytes=r.assets.reduce((a,x)=>a+x[2],0);r.requests=r.assets.length
+ }
+}
+for(const [name,path,lag,mode] of [['Home fast','/',.35],['Film normal','/services/brand-film',4.5],['Services MP4','/services',.35],['Force 4K','',.35,'4K'],['Bounded HD','',.35,'bounded'],['Auto','',.35,'auto']])action(name,r=>play(r,path,lag,mode))
+</script>
