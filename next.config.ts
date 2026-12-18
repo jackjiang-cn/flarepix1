@@ -12,14 +12,14 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     return [
-      {
-        source: "/media/quick-n-body/v1/:file*",
+      // Do not mark missing or failed R2 objects immutable.
+      ...[
+        "master.m3u8", "index-480p.m3u8", "index-720p.m3u8", "index-1080p.m3u8",
+        "init-480p.mp4", "init-720p.mp4", "init-1080p.mp4",
+      ].map((file) => ({
+        source: "/media/quick-n-body/v1/" + file,
         headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
-      },
-      {
-        source: "/media/quick-n-body/v1/:segment(segment-[^/]+\\.m4s)",
-        headers: [{ key: "Content-Type", value: "video/iso.segment" }],
-      },
+      })),
     ];
   },
   async redirects() {
