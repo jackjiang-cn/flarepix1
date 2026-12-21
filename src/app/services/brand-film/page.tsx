@@ -181,11 +181,17 @@ export default function BrandFilmPage() {
           </p>
           <div className="mt-6 grid gap-8 sm:grid-cols-2">
             <div>
-              <p className="text-[var(--muted)]">
-                We start with your audience, message, and intended channels. Before filming, we agree on the story, shoot plan, review stages, and deliverables.
+              <h3 className="text-lg font-semibold">Plan the main film and shorter edits together</h3>
+              <p className="mt-3 leading-relaxed text-[var(--muted)]">
+                We produce live-action brand films for consumer brands and ecommerce teams from our studio in Qingdao, China. We work with clients remotely and agree on the story, the shoot plan and the finished videos before production.
               </p>
-              <p className="mt-4 text-[var(--muted)]">
-                Depending on the brief, we plan studio or location filming, talent, motion graphics, and sound. We list the main film, cutdowns, usage terms, and agreed formats in the proposal.
+              <p className="mt-4 leading-relaxed text-[var(--muted)]">
+                If a launch needs a main film, a vertical ad and a silent retail edit, tell us before filming. We can plan wide shots and close-ups around the different placements. Depending on the brief, we also plan talent, locations, graphics, sound and voice-over. Brand films start at $3,300 in US dollars. The proposal covers the agreed edits, review stages, formats and usage terms.
+              </p>
+              <p className="mt-4 text-sm leading-relaxed text-[var(--muted)]">
+                <Link href="/blog/one-product-shoot-multiple-marketing-videos" className="font-semibold underline underline-offset-4 hover:text-[#896333]">See how to plan multiple videos from one product shoot</Link>{" "}
+                and{" "}
+                <Link href="/pricing#filmed-production" className="font-semibold underline underline-offset-4 hover:text-[#896333]">compare the starting production budgets</Link>.
               </p>
             </div>
             <div>

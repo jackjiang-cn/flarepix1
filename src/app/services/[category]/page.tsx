@@ -139,8 +139,12 @@ export default async function CategoryPage({
               <Link className="inline-flex min-h-11 items-center underline" href="/work#fendia-food-dehydrator">Fendia Food Dehydrator</Link>
               <Link className="inline-flex min-h-11 items-center underline" href="/work#dreame-r20-tanglex-cordless-vacuum">Dreame R20 Cordless Vacuum</Link>
             </div>
+            <h3 className="mt-5 text-lg font-semibold">How can a US appliance brand film a demo with a sample from China?</h3>
             <p className="mt-3 leading-relaxed text-[var(--muted)]">
-              A single-product demo with a simple studio setup starts at $720.{" "}
+              If your supplier is in China, they can send an approved sample to our Qingdao studio once we confirm the receiving details. If the sample is coming from overseas, agree on the shipping arrangements with us first. Send the product link, the exact US retail model, its plug and accessories, and the feature you want shoppers to understand. Let us know where the finished video will appear and any product claims your team has approved.
+            </p>
+            <p className="mt-3 leading-relaxed text-[var(--muted)]">
+              A single-product demo with a simple studio setup starts at $720 in US dollars. We agree on the shoot, finished edits and schedule in your proposal.{" "}
               <Link href="/pricing#filmed-production" className="font-semibold underline underline-offset-4">See what changes the quote</Link>{" "}
               or check our <Link href="/services/product-video-production#sample-shipping" className="font-semibold underline underline-offset-4">sample shipping process</Link>.
             </p>
@@ -148,6 +152,10 @@ export default async function CategoryPage({
               <Link href="/blog/appliance-product-video-shot-list" className="font-semibold underline underline-offset-4">
                 Watch both demos with timecodes and copy the five-shot brief
               </Link>
+            </p>
+            <p className="mt-3 leading-relaxed text-[var(--muted)]">
+              Need a listing demo and shorter ads from the same shoot?{" "}
+              <Link href="/blog/one-product-shoot-multiple-marketing-videos" className="font-semibold underline underline-offset-4">Plan the different edits before we film.</Link>
             </p>
           </section>
         )}

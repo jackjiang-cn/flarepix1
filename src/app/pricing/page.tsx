@@ -179,6 +179,13 @@ export default function PricingPage() {
             </div>
             <div>
               <p className="text-base leading-relaxed text-[var(--muted)]">The starting prices above describe a focused scope. Your quote sets out the final deliverables, shoot needs, review rounds, and usage requirements. Talent, locations, props, complex setups, and sample shipping are priced when your project needs them.</p>
+              <p className="mt-4 text-base leading-relaxed text-[var(--muted)]">
+                Say you need one close-up of a food dehydrator’s tray for your product listing, plus a shorter edit for a retail screen. We can often film the shared action together. We price separate edits and any extra setups in the proposal. Send the list of finished videos, where each will run, your target date and the sample availability so we can scope the work.
+              </p>
+              <div className="mt-5 flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold underline-offset-4">
+                <Link href="/blog/appliance-video-production-cost" className="underline hover:text-[#896333]">Compare three filmed appliance video budgets</Link>
+                <Link href="/blog/one-product-shoot-multiple-marketing-videos" className="underline hover:text-[#896333]">Plan several marketing videos from one shoot</Link>
+              </div>
               <Link href="/contact" className="mt-7 inline-flex min-h-12 items-center justify-center rounded-md bg-[var(--amber)] px-6 text-sm font-semibold text-[#142e25] transition-colors hover:bg-[#c8aa70] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--foreground)]">
                 Get a Project Quote <span className="ml-3" aria-hidden="true">↗</span>
               </Link>

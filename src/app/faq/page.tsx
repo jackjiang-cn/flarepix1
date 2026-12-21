@@ -97,6 +97,18 @@ export default function FaqPage() {
                     <p className="max-w-2xl pb-6 pr-10 text-sm leading-relaxed text-[var(--muted)] sm:text-base">{faq.a}</p>
                   </details>
                 ))}
+                {group.id === "projects-and-pricing" && (
+                  <Link href="/pricing" className="mt-5 inline-flex min-h-10 items-center text-sm font-semibold underline underline-offset-4 hover:text-[#896333]">
+                    See the starting budgets and typical production scope
+                  </Link>
+                )}
+                {group.id === "production-and-delivery" && (
+                  <div className="mt-5 flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold underline-offset-4">
+                    <Link href="/services/product-video-production" className="underline hover:text-[#896333]">Product videos and sample shipping</Link>
+                    <Link href="/services/brand-film" className="underline hover:text-[#896333]">Brand film production and deliverables</Link>
+                    <Link href="/blog/one-product-shoot-multiple-marketing-videos" className="underline hover:text-[#896333]">Planning multiple videos from one shoot</Link>
+                  </div>
+                )}
               </div>
             </div>
           </section>

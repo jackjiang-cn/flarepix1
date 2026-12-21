@@ -10,7 +10,7 @@ export const faqGroups = [
     id: "projects-and-pricing",
     number: "01",
     title: "Projects & Pricing",
-    intro: "What we make and how to start a project.",
+    intro: "Filmed product demos start at $720, advertising creatives at $1,500, and commercials and brand films at $3,300. These starting budgets are in US dollars. We confirm the price for your brief before production.",
     questions: [
       {
         q: "What do you produce?",
@@ -55,6 +55,10 @@ export const faqGroups = [
       {
         q: "Can I use the finished content in advertising?",
         a: "Your proposal sets out the intended usage and any terms for music, talent, or other licensed assets.",
+      },
+      {
+        q: "Can FlarePix produce several video edits from one shoot?",
+        a: "Often, yes. Tell us which shots you need to demonstrate the product, where each video will run, and whether you need vertical footage, a silent retail edit or English voice-over. We’ll plan the shared shots and any extra setups before filming. Your proposal lists each finished edit, review round, format and usage term.",
       },
     ],
   },

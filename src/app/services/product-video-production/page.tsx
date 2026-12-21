@@ -232,6 +232,9 @@ export default function ProductVideoProductionPage() {
 
         <section id="deliverables" className="mt-14 scroll-mt-24 border-t border-[#1b3b2f]/15 pt-10 sm:mt-16" aria-labelledby="deliverables-title">
           <h2 id="deliverables-title" className="text-2xl font-semibold tracking-[-0.035em] sm:text-3xl">Video files you receive</h2>
+          <p className="mt-4 max-w-3xl text-base leading-relaxed text-[var(--muted)]">
+            A listing demo might need a wide view of the product in use, while a vertical ad needs the controls close to the center of the frame. If you also need a silent retail edit, let us know before filming so we can plan shots that make sense without sound. Tell us each placement and its specifications. We’ll agree on the finished versions and the review stages in the proposal.
+          </p>
           <div className="mt-6 grid gap-6 md:grid-cols-3 md:gap-9">
             {deliverables.map((item) => (
               <div key={item.title}>
@@ -240,6 +243,9 @@ export default function ProductVideoProductionPage() {
               </div>
             ))}
           </div>
+          <Link href="/blog/one-product-shoot-multiple-marketing-videos" className="mt-5 inline-flex min-h-9 items-center text-sm font-semibold underline underline-offset-4 hover:text-[#896333]">
+            See how we plan multiple video edits from one shoot
+          </Link>
         </section>
 
         <section id="quote" className="mt-14 scroll-mt-24 border-t border-[#1b3b2f]/15 pt-10 sm:mt-16" aria-labelledby="quote-title">
