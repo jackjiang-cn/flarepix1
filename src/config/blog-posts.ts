@@ -33,6 +33,168 @@ export type BlogPost = {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: "one-product-shoot-multiple-marketing-videos",
+    title: "How to Get Multiple Marketing Videos from One Product Shoot",
+    date: "2026-12-21",
+    excerpt: "Plan a product shoot for an Amazon demo, brand film, silent retail video and English voice-over edit. See what footage to share and what to film separately.",
+    heroImage: "/works/video/portfolio-2026-11-28/fendia-food-dehydrator-v1.webp",
+    heroAlt: "A presenter positions the stainless steel Fendia food dehydrator on a kitchen counter.",
+    author: "FlarePix Studio",
+    authorRole: "Product video production",
+    authorBio: "FlarePix plans, films and edits product demonstrations and launch films for consumer brands.",
+    readTime: "4 min read",
+    relatedServices: [
+      {
+        label: "Product videos and demonstrations",
+        href: "/services/product-video-production"
+      },
+      {
+        label: "Kitchen and cleaning appliance videos",
+        href: "/services/home-kitchen"
+      },
+      {
+        label: "Commercials and brand films",
+        href: "/services/brand-film"
+      },
+      {
+        label: "Production pricing",
+        href: "/pricing"
+      }
+    ],
+    relatedPostSlugs: [
+      "appliance-video-production-cost",
+      "appliance-product-video-shot-list",
+      "amazon-product-video-requirements-guide"
+    ],
+    content: [
+      {
+        type: "paragraph",
+        text: "Imagine you’ve just developed a new food dehydrator. Your Amazon listing needs a demonstration video, your marketing team wants a launch commercial, and a retailer has asked for a short video that works without sound."
+      },
+      {
+        type: "paragraph",
+        text: "Can you get all three from the same shoot? Often, yes. We’d start by agreeing on what each video has to show, which shots they can share, and what has to be filmed separately."
+      },
+      {
+        type: "heading",
+        level: 2,
+        id: "shared-shot-list",
+        text: "Think beyond the main video"
+      },
+      {
+        type: "paragraph",
+        text: "Take a look at our Fendia food dehydrator example. Around 0:10, a hand slides a tray into the cabinet with the shelves still in view. A few seconds later, the camera shows the controls. These are small details, but they answer useful questions for someone comparing appliances online."
+      },
+      {
+        type: "paragraph",
+        text: "That tray shot could also appear in a launch film or a short retail edit. In a product demonstration, we’d hold it long enough for shoppers to understand how the tray fits. A commercial might use a shorter moment and carry on to the finished food."
+      },
+      {
+        type: "paragraph",
+        text: "For a brief like this, here’s what we’d want to capture while the kitchen set is ready."
+      },
+      {
+        type: "list",
+        items: [
+          "A wide shot of the appliance in the kitchen.",
+          "Hands preparing food and loading the trays.",
+          "Close-ups of the tray guides, controls and display.",
+          "The appliance operating and the finished result.",
+          "A clean product shot with room for text."
+        ]
+      },
+      {
+        type: "paragraph",
+        text: "Those shots could serve a few different videos. We’d verify that the model, controls, accessories and demonstrated functions match the approved retail sample. If one of the ads needs an entirely different opening or performance, we’ll plan the extra setup before the shoot."
+      },
+      {
+        type: "link",
+        href: "/blog/appliance-product-video-shot-list",
+        label: "Watch our Fendia and Dreame R20 demonstrations"
+      },
+      {
+        type: "heading",
+        level: 2,
+        id: "vertical-video",
+        text: "Plan for vertical video while you’re filming"
+      },
+      {
+        type: "paragraph",
+        text: "Cropping a horizontal video into a vertical format sounds simple until half the product disappears from the frame. With a kitchen appliance, you might need to see both a hand operating the controls and what is happening inside the machine."
+      },
+      {
+        type: "paragraph",
+        text: "If the brand needs a vertical ad, we recommend deciding which shots matter most before filming. Sometimes leaving a little extra space in the frame is enough. For a close-up where the hand enters from the side, a separate vertical take may work better."
+      },
+      {
+        type: "paragraph",
+        text: "Tell the crew where each version will run. An Amazon product detail page, an ad and an in-store screen may have different delivery specifications."
+      },
+      {
+        type: "link",
+        href: "/blog/amazon-product-video-requirements-guide",
+        label: "Check the Amazon video requirements before agreeing on the formats"
+      },
+      {
+        type: "heading",
+        level: 2,
+        id: "silent-and-voiceover",
+        text: "Test the video with the sound turned off"
+      },
+      {
+        type: "paragraph",
+        text: "Retail screens and social feeds can play videos without sound. Here’s a simple test. Watch the edit on mute. Can you identify the product, follow the demonstrated action and read the important words before the next shot appears?"
+      },
+      {
+        type: "paragraph",
+        text: "If a product feature is hard to understand, the edit might need a closer view of the action or a little more time on it. The same thinking applies to English voice-over. If the script explains a control or a feature, the viewer should see it on screen while the narrator talks. Approve the claims, product-name pronunciation and voice-over requirements early so the right footage is available."
+      },
+      {
+        type: "heading",
+        level: 2,
+        id: "production-budget",
+        text: "What does this mean for your budget?"
+      },
+      {
+        type: "paragraph",
+        text: "Filming several versions together can save production time because the product, set and lighting are already prepared. A 15-second cutdown from an existing commercial is a different editing job from producing three ads with different creative concepts."
+      },
+      {
+        type: "paragraph",
+        text: "At FlarePix, filmed product demonstrations start at $720, advertising creatives at $1,500, and commercial brand films at $3,300. All starting budgets are in US dollars. We confirm the shoot requirements, the number of finished edits, review rounds and usage terms in the proposal. A silent retail edit, English voice-over or additional aspect ratio should be included in your brief if you need it."
+      },
+      {
+        type: "link",
+        href: "/blog/appliance-video-production-cost",
+        label: "See how the three appliance video budgets compare"
+      },
+      {
+        type: "heading",
+        level: 2,
+        id: "before-filming",
+        text: "What we need before filming"
+      },
+      {
+        type: "paragraph",
+        text: "If you’re planning a new product launch, send us your product link, the feature you want shoppers to understand, the places where the videos will appear, the required lengths and formats, and your target delivery date. If you already have an example of a retailer’s screen layout or an approved voice-over script, include it."
+      },
+      {
+        type: "paragraph",
+        text: "If your supplier is in China, they may be able to ship an approved sample directly to our studio in Qingdao once we’ve agreed on the receiving details. Our team works remotely with consumer brands and ecommerce teams. The earlier we know how the footage will be used, the better we can plan the shoot around your finished videos."
+      },
+      {
+        type: "link",
+        href: "/services/product-video-production",
+        label: "See how product sample shipping and video delivery work"
+      },
+      {
+        type: "link",
+        href: "/contact",
+        label: "Have a project in mind? Tell us about your product"
+      }
+    ]
+  },
+  {
     slug: "appliance-video-production-cost",
     title: "How Much Does an Appliance Product Video Cost? Three Briefs for the Same Product",
     date: "2026-12-17",
@@ -154,6 +316,7 @@ export const blogPosts: BlogPost[] = [
       }
     ],
     relatedPostSlugs: [
+      "one-product-shoot-multiple-marketing-videos",
       "appliance-product-video-shot-list",
       "amazon-product-video-requirements-guide"
     ]
@@ -169,7 +332,7 @@ export const blogPosts: BlogPost[] = [
     authorRole: "Product video production",
     authorBio: "FlarePix plans, films and edits product demonstrations and launch films for consumer brands.",
     readTime: "3 min read",
-    relatedPostSlugs: ["amazon-product-video-requirements-guide", "arboleaf-product-video-case-study"],
+    relatedPostSlugs: ["one-product-shoot-multiple-marketing-videos", "amazon-product-video-requirements-guide", "arboleaf-product-video-case-study"],
     content: [
       {
         type: "paragraph",
