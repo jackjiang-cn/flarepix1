@@ -38,6 +38,7 @@ const nextConfig: NextConfig = {
   },
   images: {
     remotePatterns: [
+      new URL("https://www.flarepix.com/media/cases/gagaku-baby-carrier/gagaku-baby-carrier-kitchen-finished-v1.webp"),
       {
         protocol: "https",
         hostname: "media.flarepix.com",

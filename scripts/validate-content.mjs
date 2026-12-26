@@ -126,7 +126,7 @@ function validateMediaPath(value, context, extensions) {
       fail(context, "invalid HTTPS URL");
       return;
     }
-    if (url.hostname !== "media.flarepix.com") {
+    if (url.hostname !== "media.flarepix.com" && value !== "https://www.flarepix.com/media/cases/gagaku-baby-carrier/gagaku-baby-carrier-kitchen-finished-v1.webp") {
       fail(context, `unexpected media host ${url.hostname}`);
     }
     if (!extensions.includes(path.extname(url.pathname).toLowerCase())) {

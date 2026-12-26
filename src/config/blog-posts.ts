@@ -33,6 +33,145 @@ export type BlogPost = {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: "casting-international-models-in-china",
+    title: "Casting International Models in China for Product Ads",
+    date: "2026-12-26",
+    excerpt: "Ask for a short, unedited screen test before you book a model in China. See how to check hand movements, spoken lines and vertical framing from overseas.",
+    heroImage: "https://www.flarepix.com/media/cases/gagaku-baby-carrier/gagaku-baby-carrier-kitchen-finished-v1.webp",
+    heroAlt: "A mother wearing a GAGAKU baby carrier stirs food in a glass bowl, with her hands and the carrier in the same shot.",
+    author: "FlarePix Studio",
+    authorRole: "Product video production",
+    authorBio: "FlarePix is a production studio in Qingdao, China. We plan and film product demonstrations and commercials for consumer brands.",
+    readTime: "3 min read",
+    relatedServices: [
+      {
+        label: "Product video production",
+        href: "/services/product-video-production"
+      },
+      {
+        label: "Commercials and brand films",
+        href: "/services/brand-film"
+      },
+      {
+        label: "How we work with overseas teams",
+        href: "/how-we-work"
+      }
+    ],
+    relatedPostSlugs: [
+      "one-product-shoot-multiple-marketing-videos",
+      "appliance-product-video-shot-list"
+    ],
+    content: [
+      {
+        type: "paragraph",
+        text: "A casting photo won’t tell you whether a shopper can see the buckle."
+      },
+      {
+        type: "paragraph",
+        text: "Imagine you’re casting a baby carrier commercial in China. You ask a model to tighten a strap and turn toward the camera. The movement looks natural. Then you replay the clip on your phone. Just as the buckle clicks shut, the model’s hand covers it."
+      },
+      {
+        type: "paragraph",
+        text: "Before you book a model, ask for a short, unedited phone video of the hardest action in the ad. Watch it once without sound, cropped to the final aspect ratio. Can you tell what the person did and what changed on the product?"
+      },
+      {
+        type: "heading",
+        level: 2,
+        text: "What should you ask a model to do on camera?",
+        id: "screen-test"
+      },
+      {
+        type: "paragraph",
+        text: "When an overseas brand asks us to find an international model in China, we start with the job the person has to do on screen. A presenter talking to the camera and a parent demonstrating a carrier need different auditions."
+      },
+      {
+        type: "paragraph",
+        text: "For a speaking role, send a line from the script that includes the product name. If the wording is flexible, ask for a second take in the model’s own words. Have someone from the target market listen to both. Which version sounds like something a customer in that market would say?"
+      },
+      {
+        type: "paragraph",
+        text: "For a hands-on demo, give every candidate the same starting position and the same task. Here’s a brief you could send for the buckle shot:"
+      },
+      {
+        type: "quote",
+        text: "Start with the buckle open and both hands in view. Fasten it at your normal pace, then move your fingers away so we can see the closed buckle. Keep the camera still and send one continuous take."
+      },
+      {
+        type: "paragraph",
+        text: "A similar prop is enough to see how someone follows direction. To judge fit or how easily the buckle closes, use the approved product sample."
+      },
+      {
+        type: "heading",
+        level: 2,
+        text: "What the GAGAKU baby carrier shoot shows about framing",
+        id: "gagaku"
+      },
+      {
+        type: "paragraph",
+        text: "In FlarePix’s GAGAKU baby carrier commercial, a wide shot follows a mother walking through a room. On the sofa, a tighter frame shows the baby’s reaction and the front of the carrier together. In the kitchen, we cut closer as the mother stirs food in a glass bowl. You can see both hands and the carrier without losing track of what she’s doing."
+      },
+      {
+        type: "link",
+        label: "Watch the GAGAKU commercial and compare the on-set footage with the finished shots",
+        href: "/work/gagaku-baby-carrier"
+      },
+      {
+        type: "paragraph",
+        text: "Try the same comparison when you review a screen test. If a hand hides the product, move the camera slightly to one side and watch the action again. If the new angle solves the problem, keep the performance and change the shot."
+      },
+      {
+        type: "heading",
+        level: 2,
+        text: "How to review a screen test from overseas",
+        id: "remote-review"
+      },
+      {
+        type: "paragraph",
+        text: "A note like “make it feel more natural” leaves the crew guessing. Give the person approving the shoot two short clips and a specific choice:"
+      },
+      {
+        type: "quote",
+        text: "Take A keeps the model’s face in frame. Take B shows the buckle closing. Which shot should open the product page video?"
+      },
+      {
+        type: "paragraph",
+        text: "Show both takes in the intended crop. If the brand also needs a vertical ad, check whether the hand stays in frame as it reaches for the strap. For a Gulf campaign with an Arabic headline, place the approved copy beside the product on a test frame. Does the text cover the buckle?"
+      },
+      {
+        type: "paragraph",
+        text: "Agree on who can approve the test and when that person will be available. If your team can only review one action before the crew moves on, choose the one that would be hardest to reshoot."
+      },
+      {
+        type: "heading",
+        level: 2,
+        text: "What to include in your casting brief",
+        id: "casting-brief"
+      },
+      {
+        type: "paragraph",
+        text: "Send the producer these details before asking for a shortlist of models in China:"
+      },
+      {
+        type: "list",
+        items: [
+          "A product photo, the action to demonstrate and the detail that must stay visible.",
+          "The audience, the language of any dialogue and a line from the script.",
+          "The required video formats, including any vertical crops or space for text.",
+          "Where the ad will run, how long you’ll use it and whether you need stills for paid ads."
+        ]
+      },
+      {
+        type: "paragraph",
+        text: "Ask the producer to confirm the model’s availability and the agreed usage in writing before booking. If the sample is still at the factory, flag that in the brief so the team knows which parts of the test have to wait."
+      },
+      {
+        type: "link",
+        label: "Send FlarePix your product reference and the action you need to show",
+        href: "/contact"
+      }
+    ]
+  },
+  {
     slug: "one-product-shoot-multiple-marketing-videos",
     title: "How to Get Multiple Marketing Videos from One Product Shoot",
     date: "2026-12-21",
@@ -63,6 +202,7 @@ export const blogPosts: BlogPost[] = [
     ],
     relatedPostSlugs: [
       "appliance-video-production-cost",
+      "casting-international-models-in-china",
       "appliance-product-video-shot-list",
       "amazon-product-video-requirements-guide"
     ],
@@ -332,7 +472,12 @@ export const blogPosts: BlogPost[] = [
     authorRole: "Product video production",
     authorBio: "FlarePix plans, films and edits product demonstrations and launch films for consumer brands.",
     readTime: "3 min read",
-    relatedPostSlugs: ["one-product-shoot-multiple-marketing-videos", "amazon-product-video-requirements-guide", "arboleaf-product-video-case-study"],
+    relatedPostSlugs: [
+      "one-product-shoot-multiple-marketing-videos",
+      "casting-international-models-in-china",
+      "amazon-product-video-requirements-guide",
+      "arboleaf-product-video-case-study"
+    ],
     content: [
       {
         type: "paragraph",
