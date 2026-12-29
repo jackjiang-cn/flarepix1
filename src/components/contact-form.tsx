@@ -1,28 +1,35 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { trackLead } from "@/lib/analytics";
 import { getLeadAttribution } from "@/lib/lead-attribution";
 import { contact } from "@/config/contact";
-
-const projectTypes = [
-  "Commercials & Brand Films",
-  "Advertising Creatives",
-  "Product Videos & Demos",
-  "AI Video",
-  "Photography",
-  "Not sure yet",
-] as const;
+import { projectTypes, type ProjectReference, type ServiceId } from "@/config/brief-options";
 
 const inputClass =
-  "mt-2 block min-h-12 w-full rounded-md border border-[#1b3b2f]/20 bg-white px-4 py-3 text-sm text-[var(--foreground)] placeholder:text-[#78857d] focus:border-[#896333] focus:outline-2 focus:outline-offset-1 focus:outline-[#896333] disabled:opacity-50";
+  "mt-2 block min-h-12 w-full rounded-md border border-[#1b3b2f]/20 bg-white px-4 py-3 text-base sm:text-sm text-[var(--foreground)] placeholder:text-[#66736b] focus:border-[#896333] focus:outline-2 focus:outline-offset-1 focus:outline-[#896333] disabled:opacity-50";
 const labelClass = "block text-sm font-semibold text-[var(--foreground)]";
 
-export default function ContactForm({ caseSlugs }: { caseSlugs: string[] }) {
+type Props = {
+  reference?: ProjectReference;
+  initialService?: ServiceId;
+  initialAgency: boolean;
+};
+
+export default function ContactForm({ reference, initialService, initialAgency }: Props) {
+  const [selected, setSelected] = useState(reference);
+  const [agency, setAgency] = useState(initialAgency);
+  const [services, setServices] = useState<ServiceId[]>(initialService ? [initialService] : []);
+  const selectedServices = projectTypes.filter(({ id }) => services.includes(id));
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [errorMsg, setErrorMsg] = useState("");
   const submitting = useRef(false);
+  const confirmation = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (status === "sent") confirmation.current?.focus();
+  }, [status]);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -37,7 +44,10 @@ export default function ContactForm({ caseSlugs }: { caseSlugs: string[] }) {
       name: form.get("name")?.toString() ?? "",
       email: form.get("email")?.toString() ?? "",
       brand: form.get("brand")?.toString() ?? "",
-      services: form.getAll("services").map(String),
+      services: selectedServices.map(({ label }) => label),
+      caseStudy: selected?.kind === "case" ? selected.id : undefined,
+      example: selected?.kind === "video" ? selected.id : undefined,
+      agency,
       message: form.get("message")?.toString() ?? "",
       targetDate: form.get("targetDate")?.toString() ?? "",
       referenceLink: form.get("referenceLink")?.toString() ?? "",
@@ -45,6 +55,7 @@ export default function ContactForm({ caseSlugs }: { caseSlugs: string[] }) {
     };
 
     let accepted = false;
+    let submissionId: string | undefined;
     try {
       const response = await fetch("/api/contact", {
         method: "POST",
@@ -59,6 +70,7 @@ export default function ContactForm({ caseSlugs }: { caseSlugs: string[] }) {
         setStatus("error");
         return;
       }
+      submissionId = typeof body.submissionId === "string" ? body.submissionId : undefined;
       accepted = true;
     } catch {
       setStatus("error");
@@ -70,8 +82,7 @@ export default function ContactForm({ caseSlugs }: { caseSlugs: string[] }) {
     setStatus("sent");
 
     try {
-      const caseStudy = new URLSearchParams(window.location.search).get("case_study");
-      trackLead(undefined, caseStudy && caseSlugs.includes(caseStudy) ? caseStudy : undefined);
+      trackLead({ submissionId, caseStudy: data.caseStudy, example: data.example, agency });
     } catch {
       console.warn("Could not record the contact conversion.");
     }
@@ -79,10 +90,10 @@ export default function ContactForm({ caseSlugs }: { caseSlugs: string[] }) {
 
   if (status === "sent") {
     return (
-      <div role="status" className="rounded-md border-l-2 border-[var(--amber)] bg-[var(--surface)] px-6 py-10 sm:px-9">
+      <div ref={confirmation} tabIndex={-1} role="status" className="scroll-mt-24 rounded-md border-l-2 border-[var(--amber)] bg-[var(--surface)] px-6 py-10 sm:px-9">
         <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#896333]">Brief Received</p>
-        <h3 className="mt-3 text-2xl font-semibold tracking-[-0.035em]">Thanks—your brief has been sent.</h3>
-        <p className="mt-3 max-w-md text-base leading-relaxed text-[var(--muted)]">We&apos;ll review it and reply by email.</p>
+        <h3 className="mt-3 text-2xl font-semibold tracking-[-0.035em]">Thanks, we received your request.</h3>
+        <p className="mt-3 max-w-md text-base leading-relaxed text-[var(--muted)]">We’ll review your project and reply by email. Please wait for shipping instructions before sending any samples.</p>
       </div>
     );
   }
@@ -90,7 +101,16 @@ export default function ContactForm({ caseSlugs }: { caseSlugs: string[] }) {
   const sending = status === "sending";
 
   return (
-    <form className="space-y-7" onSubmit={handleSubmit}>
+    <form method="post" className="space-y-5" onSubmit={handleSubmit}>
+      {selected && (
+        <div className="flex items-center justify-between gap-3 rounded-md border-l-4 border-amber bg-[#f3ead9] px-4 py-3">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#77542d]">Video reference</p>
+            <p className="mt-1 font-semibold">{selected.title}</p>
+          </div>
+          <button type="button" disabled={sending} className="min-h-11 shrink-0 text-sm font-medium underline underline-offset-4" onClick={() => setSelected(undefined)}>Remove</button>
+        </div>
+      )}
       <div className="grid gap-6 sm:grid-cols-2">
         <label className={labelClass}>
           Name *
@@ -103,38 +123,59 @@ export default function ContactForm({ caseSlugs }: { caseSlugs: string[] }) {
       </div>
 
       <label className={labelClass}>
-        Brand / Company <span className="font-normal text-[var(--muted)]">(optional)</span>
-        <input className={inputClass} type="text" name="brand" autoComplete="organization" maxLength={160} disabled={sending} placeholder="Your brand or company" />
+        What would you like us to make? *
+        <span className="mt-1 block text-sm font-normal leading-relaxed text-[var(--muted)]">
+          {agency
+            ? "Share the product category, the shots or edits you need and the deadline. You can leave out the client’s name."
+            : "Share a product link, model or short description and one thing you want viewers to see."}
+        </span>
+        <textarea className={`${inputClass} min-h-28 resize-y`} name="message" rows={4} maxLength={5000} required disabled={sending}
+          placeholder={agency ? "We need five close-ups of a coffee maker for a client’s launch. Our team will edit." : "We’d like a 30-second Amazon video showing how to empty our vacuum with one hand."} />
       </label>
-
-      <fieldset disabled={sending}>
-        <legend className={labelClass}>What do you need? <span className="font-normal text-[var(--muted)]">(select any)</span></legend>
-        <div className="mt-3 grid gap-2 sm:grid-cols-2">
-          {projectTypes.map((type) => (
-            <label key={type} className="flex min-h-12 cursor-pointer items-center gap-3 rounded-md border border-[#1b3b2f]/20 bg-white px-4 py-3 text-sm leading-snug text-[var(--foreground)] transition-colors hover:border-[#896333] has-[:checked]:border-[#896333] has-[:checked]:bg-[#f3ead9]">
-              <input type="checkbox" name="services" value={type} className="h-4 w-4 shrink-0 accent-[#896333]" />
-              <span>{type}</span>
+      <details className="group border-y border-foreground/15">
+        <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 py-3 text-sm font-semibold [&::-webkit-details-marker]:hidden">
+          <span>
+            {selectedServices.length ? selectedServices.map(({ label }) => label).join(" · ") : "Add project details (optional)"}
+            <span className="mt-1 block font-normal text-muted">{selectedServices.length ? "Change services or add a link and timing" : "Services, company, reference link and timing"}</span>
+          </span>
+          <span aria-hidden="true" className="text-2xl font-normal group-open:rotate-45">+</span>
+        </summary>
+        <div className="space-y-5 pb-6 pt-2">
+          <fieldset disabled={sending}>
+            <legend className={labelClass}>Services <span className="font-normal text-muted">(select any)</span></legend>
+            <div className="mt-3 grid gap-2 sm:grid-cols-2">
+              {projectTypes.map(({ id, label }) => (
+                <label key={id} className="flex min-h-12 cursor-pointer items-center gap-3 rounded-md border border-foreground/20 bg-white px-3 py-2 text-sm leading-snug hover:border-[#896333] has-[:checked]:border-[#896333] has-[:checked]:bg-[#f3ead9]">
+                  <input type="checkbox" name="services" value={label} checked={services.includes(id)}
+                    onChange={(event) => setServices(event.target.checked
+                      ? id === "unsure" ? [id] : [...services.filter(item => item !== "unsure"), id]
+                      : services.filter(item => item !== id))}
+                    className="h-4 w-4 shrink-0 accent-[#896333]" />
+                  <span>{label}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <label className={labelClass}>
+              Brand or company
+              <input className={inputClass} type="text" name="brand" autoComplete="organization" maxLength={160} disabled={sending} placeholder="Your company" />
             </label>
-          ))}
+            <label className={labelClass}>
+              Target date
+              <input className={inputClass} type="text" name="targetDate" maxLength={120} disabled={sending} placeholder="Launch date or flexible" />
+            </label>
+          </div>
+          <label className={labelClass}>
+            Product or reference link
+            <input className={inputClass} type="text" name="referenceLink" inputMode="url" maxLength={1000} disabled={sending} placeholder="Product page, brief or visual examples" />
+          </label>
         </div>
-      </fieldset>
-
-      <label className={labelClass}>
-        Project brief *
-        <span className="mt-1 block text-sm font-normal leading-relaxed text-[var(--muted)]">Tell us about the product, audience, channels, and what you want to deliver.</span>
-        <textarea className={`${inputClass} min-h-40 resize-y`} name="message" rows={6} maxLength={5000} required disabled={sending} placeholder="What are you looking to create?" />
+      </details>
+      <label className="flex min-h-11 cursor-pointer items-center gap-3 text-sm font-medium">
+        <input type="checkbox" name="agency" checked={agency} disabled={sending} onChange={(event) => setAgency(event.target.checked)} className="h-4 w-4 accent-[#896333]" />
+        I’m requesting white-label production for an agency.
       </label>
-
-      <div className="grid gap-6 sm:grid-cols-2">
-        <label className={labelClass}>
-          Target date <span className="font-normal text-[var(--muted)]">(optional)</span>
-          <input className={inputClass} type="text" name="targetDate" maxLength={120} disabled={sending} placeholder="Launch date or flexible" />
-        </label>
-        <label className={labelClass}>
-          Reference link <span className="font-normal text-[var(--muted)]">(optional)</span>
-          <input className={inputClass} type="text" name="referenceLink" inputMode="url" maxLength={1000} disabled={sending} placeholder="Website, brief, or visual examples" />
-        </label>
-      </div>
 
       {status === "error" && (
         <div role="alert" className="rounded-md border border-red-600/30 bg-red-50 px-4 py-3 text-sm leading-relaxed text-red-800">
@@ -144,8 +185,8 @@ export default function ContactForm({ caseSlugs }: { caseSlugs: string[] }) {
       )}
 
       <div className="space-y-3">
-        <button type="submit" disabled={sending} className="inline-flex min-h-12 items-center justify-center rounded-md bg-[var(--amber)] px-7 text-sm font-semibold text-[#142e25] transition-colors hover:bg-[#c8aa70] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--foreground)] disabled:cursor-not-allowed disabled:opacity-60">
-          {sending ? "Sending…" : "Send Project Brief"}
+        <button type="submit" disabled={sending} className="inline-flex min-h-12 w-full items-center justify-center sm:w-auto rounded-md bg-[var(--amber)] px-7 text-sm font-semibold text-[#142e25] transition-colors hover:bg-[#c8aa70] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--foreground)] disabled:cursor-not-allowed disabled:opacity-60">
+          {sending ? "Sending…" : "Request a Quote"}
           {!sending && <span className="ml-3" aria-hidden="true">↗</span>}
         </button>
         <p className="text-sm leading-relaxed text-[var(--muted)]">

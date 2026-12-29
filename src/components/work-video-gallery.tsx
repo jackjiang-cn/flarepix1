@@ -1,5 +1,6 @@
 "use client";
 
+import { VideoQuoteLink } from "@/components/quote-link";
 import { useState } from "react";
 import ServiceVideoPreview from "@/components/service-video-preview";
 import type { WorkVideo } from "@/config/work-videos";
@@ -57,6 +58,7 @@ export default function WorkVideoGallery({ videos, initialFilter }: {
                   {video.types.includes("ai") && <span className="block">AI Video</span>}
                 </span>
               </div>
+              <VideoQuoteLink video={video} filter={filter} />
             </article>
           ))}
         </div>

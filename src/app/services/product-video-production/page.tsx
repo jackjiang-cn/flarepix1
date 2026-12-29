@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
-import CtaButton from "@/components/cta-button";
+import QuoteLink from "@/components/quote-link";
 import ServiceFaq from "@/components/service-faq";
 import ServiceVideoPreview from "@/components/service-video-preview";
 import { homepageVideos } from "@/config/homepage-videos";
+import { productDemoPricing } from "@/config/product-demo-pricing";
 import { arboleafCaseStudy, momcozyCaseStudy, workCasePath } from "@/config/work-case-studies";
 
 const url = "https://www.flarepix.com/services/product-video-production";
@@ -125,7 +126,7 @@ export default function ProductVideoProductionPage() {
   return (
     <>
       <Header />
-      <main className="mx-auto max-w-7xl px-6 pb-20 pt-16 sm:pb-24 sm:pt-24">
+      <main className="mx-auto max-w-7xl px-6 pb-20 pt-7 sm:pb-24 sm:pt-12">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
         <Link href="/services" className="text-sm text-[var(--muted)] underline-offset-4 hover:underline">
           All services
@@ -133,27 +134,33 @@ export default function ProductVideoProductionPage() {
 
         <section className="mt-7 grid gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-center lg:gap-14" aria-labelledby="product-video-title">
           <div>
-            <h1 id="product-video-title" className="max-w-2xl text-[clamp(2.65rem,5vw,4.5rem)] font-semibold leading-[1.04] tracking-[-0.06em]">
+            <h1 id="product-video-title" className="max-w-2xl text-balance text-[clamp(2.15rem,4.3vw,4rem)] font-semibold leading-[1.04] tracking-[-0.06em]">
               Product Video Production for Amazon &amp; Ecommerce
             </h1>
             <p className="mt-5 max-w-lg text-base leading-relaxed text-[var(--muted)] sm:text-lg">
-              If your supplier is in China, they can send an approved sample to our Qingdao studio. We film how your product works and edit it for your Amazon listing, ecommerce product page, or ads.
+              Your supplier can send an approved sample directly to our Qingdao studio. Tell us what shoppers need to see, and we’ll plan the shots with you.
             </p>
-            <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
-              <CtaButton href="/contact">Discuss a Product Video</CtaButton>
-              <Link href="#product-video-examples" className="text-sm font-semibold underline underline-offset-4 hover:text-[#896333]">
-                Watch examples
-              </Link>
-              <Link href="#sample-shipping" className="text-sm font-semibold underline underline-offset-4 hover:text-[#896333]">
+            <div className="mt-6 max-w-lg border-l-2 border-amber pl-4">
+              <p className="text-lg font-semibold tracking-tight">Studio demos from {productDemoPricing.price} USD</p>
+              <p className="mt-1 text-sm leading-relaxed">{productDemoPricing.scope.join(" · ")}</p>
+              <p className="mt-1 text-sm leading-relaxed text-muted">{productDemoPricing.note}</p>
+            </div>
+            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
+              <QuoteLink placement="service" service="demo">Get a quote for my product</QuoteLink>
+              <Link href="#sample-shipping" className="inline-flex min-h-11 items-center text-sm font-semibold underline underline-offset-4 hover:text-[#896333]">
                 How to send a sample
               </Link>
+            </div>
+            <div className="mt-1 flex flex-wrap gap-x-5 text-sm font-medium">
+              <Link href="#product-video-examples" className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-[#896333]">Watch examples</Link>
+              <Link href="/blog/appliance-video-production-cost" className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-[#896333]">Compare three budgets</Link>
             </div>
           </div>
           <figure className="min-w-0">
             <ServiceVideoPreview {...homepageVideos.momcozyD8} />
             <figcaption className="mt-3 text-sm leading-relaxed text-[var(--muted)]">
               <strong className="font-semibold text-[var(--foreground)]">Momcozy D8 Baby Bottle Washer</strong>
-              <span className="mt-1 block">Loading close-ups and graphics show how the washer fits into a kitchen routine and what happens during the wash cycle.</span>
+              <span className="mt-1 block">Close-ups show how to load the washer. A cutaway animation shows the water flow inside. We quote the kitchen setup and animation separately from a basic studio demo.</span>
               <Link href={workCasePath(momcozyCaseStudy.slug)} className="mt-2 inline-flex min-h-9 items-center font-semibold text-[var(--foreground)] underline underline-offset-4 hover:text-[#896333]">
                 View the Momcozy D8 case study
               </Link>
@@ -273,7 +280,7 @@ export default function ProductVideoProductionPage() {
             <h2 id="product-video-contact-title" className="text-2xl font-semibold">Have a product ready to film?</h2>
             <p className="mt-2 text-base text-[#d5ddd5]">Tell us where the sample is, what the video needs to show, and when you plan to launch.</p>
           </div>
-          <CtaButton href="/contact">Discuss a Product Video</CtaButton>
+          <QuoteLink placement="service" service="demo">Discuss a Product Video</QuoteLink>
         </section>
       </main>
       <Footer />

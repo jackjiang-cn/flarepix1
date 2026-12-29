@@ -18,6 +18,7 @@ export const navigation = {
     { label: "Work", href: "/work" },
     { label: "About", href: "/about" },
     { label: "How We Work", href: "/how-we-work" },
+    { label: "For Agencies", href: "/agency-partners" },
     { label: "Pricing", href: "/pricing" },
     { label: "Blog", href: "/blog" },
     { label: "FAQ", href: "/faq" },

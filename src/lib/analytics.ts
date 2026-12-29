@@ -32,7 +32,15 @@ export function trackWorkCasePlayback({ slug, version, placement }: WorkCasePlay
  *  2. Direct Google Ads conversion: set
  *     NEXT_PUBLIC_GADS_CONVERSION_ID + NEXT_PUBLIC_GADS_LEAD_LABEL in .env.local.
  */
-export function trackLead(valueUsd?: number, caseStudy?: string) {
+export function trackLead({
+  submissionId, caseStudy, example, agency, valueUsd,
+}: {
+  submissionId?: string;
+  caseStudy?: string;
+  example?: string;
+  agency?: boolean;
+  valueUsd?: number;
+}) {
   const valueParams =
     typeof valueUsd === "number" ? { value: valueUsd, currency: "USD" } : {};
 
@@ -41,7 +49,10 @@ export function trackLead(valueUsd?: number, caseStudy?: string) {
       send_to: GA_MEASUREMENT_ID,
       form_type: "contact",
       lead_source: "website",
+      ...(submissionId && { submission_id: submissionId }),
       ...(caseStudy && { case_study: caseStudy }),
+      ...(example && { video_example: example }),
+      ...(agency && { project_type: "agency" }),
       ...valueParams,
     });
   }
@@ -49,7 +60,7 @@ export function trackLead(valueUsd?: number, caseStudy?: string) {
   if (GADS_CONVERSION_ID && GADS_LEAD_LABEL) {
     trackEvent("conversion", {
       send_to: `${GADS_CONVERSION_ID}/${GADS_LEAD_LABEL}`,
-      transaction_id: crypto.randomUUID(),
+      transaction_id: submissionId ?? crypto.randomUUID(),
       ...valueParams,
     });
   }

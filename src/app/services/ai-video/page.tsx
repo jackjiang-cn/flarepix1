@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
-import CtaButton from "@/components/cta-button";
+import QuoteLink from "@/components/quote-link";
 import GalleryLightbox from "@/components/gallery-lightbox";
 import ServiceFaq from "@/components/service-faq";
 import { premiumAiVideo } from "@/config/ai-video-pricing";
@@ -86,7 +86,7 @@ export default function AiVideoPage() {
         </p>
 
         <div className="mt-6 flex gap-4">
-          <CtaButton href="/contact">Discuss a Project</CtaButton>
+          <QuoteLink placement="service" service="ai">Discuss a Project</QuoteLink>
         </div>
 
         {/* Video gallery */}

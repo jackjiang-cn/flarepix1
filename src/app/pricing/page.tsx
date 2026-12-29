@@ -1,3 +1,5 @@
+import QuoteLink from "@/components/quote-link";
+import type { ServiceId } from "@/config/brief-options";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -5,6 +7,7 @@ import Header from "@/components/header";
 import Footer from "@/components/footer";
 import ServiceVideoPreview from "@/components/service-video-preview";
 import { premiumAiVideo } from "@/config/ai-video-pricing";
+import { productDemoPricing } from "@/config/product-demo-pricing";
 
 const description =
   "Explore starting prices for FlarePix commercials, advertising creatives, product videos, AI video production, and product photography. Final quotes are tailored to your brief.";
@@ -38,6 +41,7 @@ const pricingSchema = {
 
 const filmedServices = [
   {
+    service: "film",
     title: "Commercials & Brand Films",
     price: "$3,300",
     description: "A focused brand or launch film, shaped around the story you want people to remember.",
@@ -45,6 +49,7 @@ const filmedServices = [
     note: "Multi-day campaigns start from $6,000 and are scoped individually.",
   },
   {
+    service: "ads",
     title: "Advertising Creatives",
     price: "$1,500",
     description: "Short-form video content planned for paid campaigns and social channels.",
@@ -52,19 +57,18 @@ const filmedServices = [
     note: "Additional concepts, hooks, and formats are priced to the brief.",
   },
   {
+    service: "demo",
     title: "Product Videos & Demonstrations",
-    price: "$720",
+    ...productDemoPricing,
     description: "Show how a product works and make its most useful details easy to understand.",
-    scope: ["One product", "Simple studio setup", "One edited demonstration"],
-    note: "Models, locations, and more involved demonstrations are quoted separately.",
   },
 ] as const;
 
-function QuoteLink() {
+function PricingLink({ service }: { service: ServiceId }) {
   return (
-    <Link href="/contact" className="mt-auto inline-flex min-h-10 items-center gap-2 self-start border-b border-[var(--foreground)] pt-7 text-sm font-semibold transition-colors hover:text-[#896333] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--foreground)]">
-      Discuss this project <span aria-hidden="true">↗</span>
-    </Link>
+    <QuoteLink placement="pricing" service={service} className="mt-auto inline-flex min-h-10 items-center gap-2 self-start border-b border-[var(--foreground)] pt-7 text-sm font-semibold transition-colors hover:text-[#896333] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--foreground)]">
+      Request a quote <span aria-hidden="true">↗</span>
+    </QuoteLink>
   );
 }
 
@@ -82,7 +86,7 @@ export default function PricingPage() {
               Clear starting prices. A quote built around your brief<span className="text-[#b8975c]">.</span>
             </h1>
             <p className="max-w-md text-base leading-relaxed text-[var(--muted)] sm:text-lg lg:pb-2">
-              Use these starting budgets to plan your project. We confirm the deliverables, production needs, and final price with you before work begins.
+              Choose the closest starting point. We’ll confirm the deliverables, review rounds and final price in writing before production.
             </p>
           </div>
           <div className="mt-12 flex flex-wrap gap-x-8 gap-y-2 border-t border-[#1b3b2f]/20 pt-5 text-xs font-semibold uppercase tracking-[0.15em] text-[var(--muted)]">
@@ -119,7 +123,7 @@ export default function PricingPage() {
                     </ul>
                     <p className="mt-4 text-xs leading-relaxed text-[var(--muted)]">{service.note}</p>
                   </div>
-                  <QuoteLink />
+                  <PricingLink service={service.service} />
                 </article>
               ))}
             </div>
@@ -148,7 +152,7 @@ export default function PricingPage() {
                   <p className="mt-3 text-sm leading-relaxed">For {premiumAiVideo.startingScope}.</p>
                   <p className="mt-3 text-xs leading-relaxed text-[var(--muted)]">{premiumAiVideo.proposalNote}</p>
                 </div>
-                <QuoteLink />
+                <PricingLink service="ai" />
               </div>
             </article>
             <article className="flex flex-col border border-[#1b3b2f]/15 bg-[#fbfaf6]">
@@ -165,7 +169,7 @@ export default function PricingPage() {
                   <p className="mt-1 text-4xl font-semibold tracking-[-0.055em]">$10 <span className="text-lg font-medium tracking-normal text-[var(--muted)]">/ image</span></p>
                   <p className="mt-3 text-sm leading-relaxed">One finished white-background image of one product from one angle, with basic color correction. Lifestyle, model, and complex product shoots are quoted separately.</p>
                 </div>
-                <QuoteLink />
+                <PricingLink service="photo" />
               </div>
             </article>
           </div>
@@ -186,9 +190,9 @@ export default function PricingPage() {
                 <Link href="/blog/appliance-video-production-cost" className="underline hover:text-[#896333]">Compare three filmed appliance video budgets</Link>
                 <Link href="/blog/one-product-shoot-multiple-marketing-videos" className="underline hover:text-[#896333]">Plan several marketing videos from one shoot</Link>
               </div>
-              <Link href="/contact" className="mt-7 inline-flex min-h-12 items-center justify-center rounded-md bg-[var(--amber)] px-6 text-sm font-semibold text-[#142e25] transition-colors hover:bg-[#c8aa70] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--foreground)]">
+              <QuoteLink placement="pricing" className="mt-7 inline-flex min-h-12 items-center justify-center rounded-md bg-[var(--amber)] px-6 text-sm font-semibold text-[#142e25] transition-colors hover:bg-[#c8aa70] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--foreground)]">
                 Get a Project Quote <span className="ml-3" aria-hidden="true">↗</span>
-              </Link>
+              </QuoteLink>
             </div>
           </div>
         </section>

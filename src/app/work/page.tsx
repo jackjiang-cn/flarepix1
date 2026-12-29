@@ -1,3 +1,4 @@
+import QuoteLink, { VideoQuoteLink } from "@/components/quote-link";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
@@ -39,6 +40,7 @@ const featuredWork = [
   {
     ...homepageVideos.boardGameTable,
     type: "Product demonstration",
+    service: "demo",
     description:
       "A modular board game table switches from a lit play surface to a dining table. The film shows how the storage trays and removable panels work.",
     approach:
@@ -48,6 +50,7 @@ const featuredWork = [
   {
     ...newPortfolioVideo("sweekar-interactive-digital-pet"),
     type: "Product commercial",
+    service: "ads",
     description:
       "Three owners get to know Sweekar, a pocket-sized digital pet that grows through everyday interactions.",
     approach:
@@ -116,9 +119,9 @@ export default async function WorkPage({ searchParams }: { searchParams: Promise
                 Commercials, advertising creatives, product demonstrations, AI video, and photography created for consumer brands.
               </p>
             </div>
-            <Link href="/contact" className="inline-flex min-h-12 shrink-0 items-center justify-center self-start rounded-md bg-[var(--amber)] px-6 text-sm font-semibold text-[#142e25] transition-colors hover:bg-[#c8aa70] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--foreground)]">
+            <QuoteLink placement="work" className="inline-flex min-h-12 shrink-0 items-center justify-center self-start rounded-md bg-[var(--amber)] px-6 text-sm font-semibold text-[#142e25] transition-colors hover:bg-[#c8aa70] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--foreground)]">
               Discuss a Project <span className="ml-3" aria-hidden="true">↗</span>
-            </Link>
+            </QuoteLink>
           </div>
         </section>
 
@@ -146,6 +149,9 @@ export default async function WorkPage({ searchParams }: { searchParams: Promise
                             <dd className="mt-2 text-sm text-[var(--foreground)]">{project.featuredCut}</dd>
                           </div>
                         </dl>
+                        <QuoteLink placement="work_feature" example={project.title} service={project.service} className="mt-3 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#77542d] underline decoration-[#b8975c] underline-offset-4 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4">
+                          Plan a similar shoot <span aria-hidden="true">↗</span>
+                        </QuoteLink>
                       </div>
                       <div>
                         <ServiceVideoPreview title={project.title} src={project.src} poster={project.poster} lazyPoster />
@@ -224,10 +230,11 @@ export default async function WorkPage({ searchParams }: { searchParams: Promise
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#896333]">Start a Project</p>
               <h2 className="mt-3 max-w-2xl text-3xl font-semibold tracking-[-0.045em] sm:text-4xl">Have a project in mind?</h2>
+              <Link href="/agency-partners" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#77542d] underline decoration-[#b8975c] underline-offset-4 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4">Explore white-label production for agencies ↗</Link>
             </div>
-            <Link href="/contact" className="inline-flex min-h-12 shrink-0 items-center justify-center self-start rounded-md bg-[var(--amber)] px-6 text-sm font-semibold text-[#142e25] transition-colors hover:bg-[#c8aa70] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--foreground)]">
+            <QuoteLink placement="work" className="inline-flex min-h-12 shrink-0 items-center justify-center self-start rounded-md bg-[var(--amber)] px-6 text-sm font-semibold text-[#142e25] transition-colors hover:bg-[#c8aa70] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--foreground)]">
               Discuss a Project <span className="ml-3" aria-hidden="true">↗</span>
-            </Link>
+            </QuoteLink>
           </div>
         </section>
       </main>
@@ -304,6 +311,7 @@ function ArchiveView({ archive, params }: { archive: "video" | "photo" | "ai"; p
                       <span className="text-xs text-[var(--muted)]">AI Video</span>
                     )}
                   </div>
+                  <VideoQuoteLink video={video} filter={aiOnly ? "ai" : "all"} />
                 </div>
               ))}
             </div>
@@ -338,7 +346,11 @@ function ArchiveView({ archive, params }: { archive: "video" | "photo" | "ai"; p
             {(aiCategory === "all" || aiCategory === "ai-videos") && (
               <div className="mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                 {aiWorkVideos.map((video) => (
-                  <ServiceVideoPreview key={video.src} title={video.title} src={video.src} poster={video.poster} lazyPoster />
+                  <div key={video.src}>
+                    <ServiceVideoPreview title={video.title} src={video.src} poster={video.poster} lazyPoster />
+                    <p className="mt-3 text-sm font-semibold">{video.title}</p>
+                    <VideoQuoteLink video={video} filter="ai" />
+                  </div>
                 ))}
               </div>
             )}

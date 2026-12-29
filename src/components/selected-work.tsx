@@ -1,5 +1,6 @@
 "use client";
 
+import QuoteLink from "@/components/quote-link";
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -87,7 +88,12 @@ export default function SelectedWork() {
         closeLabel="Close video"
       >
         {activeVideo && (
-          <VideoDialogPlayer key={activeVideo.src} {...activeVideo} />
+          <div className="my-auto w-full max-w-[1100px]">
+            <VideoDialogPlayer key={activeVideo.src} {...activeVideo} />
+            <div className="mt-3 flex justify-end">
+              <QuoteLink placement="home_video" example={activeVideo.title} service={activeVideo.category === "Product demonstration" ? "demo" : "ads"}>Plan a similar shoot ↗</QuoteLink>
+            </div>
+          </div>
         )}
       </Lightbox>
     </section>

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import CtaButton from "@/components/cta-button";
+import QuoteLink from "@/components/quote-link";
 import SceneFrames from "@/components/scene-frames";
 import ServiceVideoPreview from "@/components/service-video-preview";
 import { companionRobotCase } from "@/config/companion-robot-case";
@@ -69,7 +69,7 @@ export default function CompanionRobotCase() {
         <p className="text-sm leading-relaxed text-[var(--muted)]">
           Filming and editing by FlarePix. Original production credited to This is it.
         </p>
-        <CtaButton href={`/contact?case_study=${companionRobotCase.slug}`} className="min-h-11 focus-visible:outline-2 focus-visible:outline-offset-4">Discuss a Brand Film</CtaButton>
+        <QuoteLink placement="case" caseStudy={companionRobotCase.slug} service="film">Get a quote for a similar film</QuoteLink>
       </div>
     </main>
   );

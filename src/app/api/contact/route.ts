@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
+import { projectTypes } from "@/config/brief-options";
+import { resolveReference } from "@/lib/brief-reference";
 
 const attributionLabels = {
   gclid: "Google click ID",
@@ -17,14 +19,7 @@ const attributionLabels = {
 
 type AttributionKey = keyof typeof attributionLabels;
 
-const projectTypes = new Set([
-  "Commercials & Brand Films",
-  "Advertising Creatives",
-  "Product Videos & Demos",
-  "AI Video",
-  "Photography",
-  "Not sure yet",
-]);
+const allowedServices = new Set<string>(projectTypes.map(({ label }) => label));
 
 const resend = process.env.RESEND_API_KEY
   ? new Resend(process.env.RESEND_API_KEY)
@@ -49,6 +44,8 @@ export async function POST(request: Request) {
   const message = readText(body.message);
   const targetDate = readText(body.targetDate);
   const referenceLink = readText(body.referenceLink);
+  const reference = resolveReference("case", body.caseStudy) ?? resolveReference("video", body.example);
+  const agency = body.agency === true;
   const attribution = sanitizeAttribution(body.attribution);
 
   if (!name || !email || !message) {
@@ -74,6 +71,7 @@ export async function POST(request: Request) {
     return deliveryFailure();
   }
 
+  const submissionId = crypto.randomUUID();
   const subject = `New FlarePix project brief from ${name.replace(/[\r\n]/g, " ")}`;
   const html = `
     <div style="font-family: -apple-system, system-ui, sans-serif; max-width: 560px; color: #1a1a1a;">
@@ -82,10 +80,13 @@ export async function POST(request: Request) {
         <tr><td style="padding: 6px 12px 6px 0; color: #666; font-size: 14px;">Name</td><td style="padding: 6px 0; font-size: 14px;">${escapeHtml(name)}</td></tr>
         <tr><td style="padding: 6px 12px 6px 0; color: #666; font-size: 14px;">Email</td><td style="padding: 6px 0; font-size: 14px;"><a href="mailto:${escapeHtml(email)}">${escapeHtml(email)}</a></td></tr>
         <tr><td style="padding: 6px 12px 6px 0; color: #666; font-size: 14px;">Brand / Company</td><td style="padding: 6px 0; font-size: 14px;">${escapeHtml(brand) || "—"}</td></tr>
+        ${agency ? "<tr><td>Project route</td><td><strong>Agency / white-label inquiry</strong></td></tr>" : ""}
+        ${reference ? `<tr><td>FlarePix reference</td><td>${escapeHtml(reference.title)}</td></tr>` : ""}
         <tr><td style="padding: 6px 12px 6px 0; color: #666; font-size: 14px;">Project type</td><td style="padding: 6px 0; font-size: 14px;">${escapeHtml(services.join(", ")) || "Not specified"}</td></tr>
         <tr><td style="padding: 6px 12px 6px 0; color: #666; font-size: 14px;">Target date</td><td style="padding: 6px 0; font-size: 14px;">${escapeHtml(targetDate) || "—"}</td></tr>
         <tr><td style="padding: 6px 12px 6px 0; color: #666; font-size: 14px;">Reference link</td><td style="padding: 6px 0; font-size: 14px; word-break: break-all;">${escapeHtml(referenceLink) || "—"}</td></tr>
       </table>
+      <p style="font-size: 12px; color: #666;">Submission ID: ${submissionId}</p>
       ${renderAttribution(attribution)}
       <h3 style="margin: 20px 0 8px; font-size: 14px; color: #666;">Project brief</h3>
       <div style="padding: 12px; background: #f5f5f5; border-radius: 6px; font-size: 14px; white-space: pre-wrap;">${escapeHtml(message)}</div>
@@ -107,7 +108,7 @@ export async function POST(request: Request) {
       return deliveryFailure();
     }
 
-    return NextResponse.json({ success: true });
+    return NextResponse.json({ success: true, submissionId });
   } catch (err) {
     console.error("[Contact] Unexpected error:", err);
     return deliveryFailure();
@@ -124,7 +125,7 @@ function readText(value: unknown): string {
 
 function normalizeServices(value: unknown, legacyValue: unknown): string[] {
   if (Array.isArray(value)) {
-    return [...new Set(value.filter((item): item is string => typeof item === "string" && projectTypes.has(item)))];
+    return [...new Set(value.filter((item): item is string => typeof item === "string" && allowedServices.has(item)))];
   }
   const legacy = readText(legacyValue);
   return legacy ? [legacy.slice(0, 120)] : [];

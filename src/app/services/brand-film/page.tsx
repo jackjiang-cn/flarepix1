@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
-import CtaButton from "@/components/cta-button";
+import QuoteLink from "@/components/quote-link";
 import FilmedCaseCard from "@/components/filmed-case-card";
 import { companionRobotCase } from "@/config/companion-robot-case";
 import GalleryLightbox from "@/components/gallery-lightbox";
@@ -107,7 +107,7 @@ export default function BrandFilmPage() {
               We plan and film product launches for consumer brands. Tell us where the film will run, and we’ll plan the main story and the shorter edits around the shots each channel needs.
             </p>
             <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
-              <CtaButton href="/contact">Discuss a Brand Film</CtaButton>
+              <QuoteLink placement="service" service="film">Discuss a Brand Film</QuoteLink>
               <Link href="#brand-film-examples" className="text-sm font-semibold underline underline-offset-4 hover:text-[#896333]">
                 Watch brand film examples
               </Link>
@@ -260,7 +260,7 @@ export default function BrandFilmPage() {
             <h2 id="brand-film-contact-title" className="text-2xl font-semibold">Planning a launch or campaign?</h2>
             <p className="mt-2 text-base text-[#d5ddd5]">Share the story, where the film will run, and your target launch date.</p>
           </div>
-          <CtaButton href="/contact">Discuss a Brand Film</CtaButton>
+          <QuoteLink placement="service" service="film">Discuss a Brand Film</QuoteLink>
         </section>
       </main>
       <Footer />

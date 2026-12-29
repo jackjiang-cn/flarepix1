@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import CompanionRobotCase from "@/components/companion-robot-case";
-import CtaButton from "@/components/cta-button";
+import QuoteLink from "@/components/quote-link";
 import Footer from "@/components/footer";
 import GagakuCarrierDetails from "@/components/gagaku-carrier-details";
 import ServiceVideoPreview from "@/components/service-video-preview";
@@ -155,7 +155,7 @@ export default async function WorkCaseStudyPage({ params }: Props) {
         )}
 
         <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3">
-          <CtaButton href={`/contact?case_study=${project.slug}`}>Discuss a Product Video</CtaButton>
+          <QuoteLink placement="case" caseStudy={project.slug} service={isGagakuCarrier ? "film" : "demo"}>Get a quote for a similar shoot</QuoteLink>
           <Link href="/services/product-video-production" className="inline-flex min-h-10 items-center text-sm font-semibold underline underline-offset-4 hover:text-[#896333]">
             Explore product video production
           </Link>
