@@ -7,7 +7,7 @@ import { trackEvent } from "@/lib/analytics";
 import type { WorkVideo, WorkVideoType } from "@/config/work-videos";
 
 type Props = {
-  placement: "hero" | "home_video" | "work_feature" | "work_gallery" | "case" | "pricing" | "agency" | "service" | "work";
+  placement: "hero" | "home_video" | "work_feature" | "work_gallery" | "case" | "pricing" | "agency" | "agency_pilot" | "service" | "work";
   service?: ServiceId;
   example?: string;
   caseStudy?: string;
